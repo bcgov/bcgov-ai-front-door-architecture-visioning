@@ -1,0 +1,68 @@
+flowchart LR
+    %% ── Zone 1: Anonymous Public ──
+    subgraph Z1["Zone 1: Anonymous Public"]
+        A["<b>Anonymous Citizen</b>"]
+        PF["<b>Public Front Door</b><br/>Foundry"]
+        BP1["<b>Entra Agent Blueprint</b><br/>Zone 1"]
+        PR[("<b>Zone 1 AI Search</b><br/>+ Public Manifests")]
+        PK["<b>Public Read-Only</b><br/>RAG & MCP Tools"]
+
+        A --> PF
+        BP1 -. "scoped identity" .-> PF
+        PF --> PR --> PK
+    end
+
+    %% ── Zone 2: Authenticated Citizen ──
+    subgraph Z2["Zone 2: Authenticated Citizen"]
+        C["<b>Authenticated Citizen</b><br/>BC Services Card OIDC + Entra External ID"]
+        AF["<b>Authenticated Service Boundary</b>"]
+        BP2["<b>Entra Agent Blueprint</b><br/>Zone 2 (OBO Mode)"]
+        AR[("<b>Zone 2 Authorized</b><br/>Capabilities")]
+        CD["<b>Citizen-Specific Data</b><br/>& HITL Transactions"]
+
+        C --> AF
+        BP2 -. "propagates LoA 2/3 claims" .-> AF
+        AF --> AR --> CD
+    end
+
+    %% ── Zone 3: Government Employee ──
+    subgraph Z3["Zone 3: Government Employee"]
+        E["<b>Government Employee</b><br/>Workforce Entra ID"]
+        EF["<b>Internal Boundary</b><br/>Separate Foundry Project / Copilot Studio"]
+        BP3["<b>Entra Agent Blueprint</b><br/>Zone 3"]
+        ER[("<b>Internal Approved</b><br/>Capabilities")]
+        ID["<b>Internal M365</b><br/>& Protected B Workflows"]
+
+        E --> EF
+        BP3 -. "scoped identity" .-> EF
+        EF --> ER --> ID
+    end
+
+    %% ── Cross-Zone Policy Enforcement ──
+    Policy["<b>Deterministic Policy & APIM Product Enforcement</b><br/>blueprint, audience, LoA, classification, approval"]
+
+    Policy -. "filters" .-> PR
+    Policy -. "filters" .-> AR
+    Policy -. "filters" .-> ER
+
+    %% ── Hard Isolation Boundaries (Denied Cross-Zone Access) ──
+    PR -.-x CD
+    PR -.-x ID
+    AR -.-x ID
+
+    %% ── Styling ──
+    classDef z1 fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef z2 fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef z3 fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef bp fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef policy fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,color:#78281F
+
+    class A,PF,PR,PK z1
+    class C,AF,AR,CD z2
+    class E,EF,ER,ID z3
+    class BP1,BP2,BP3 bp
+    class Policy policy
+
+    style Z1 fill:#F6FCF8,stroke:#82E0AA,stroke-width:1px
+    style Z2 fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style Z3 fill:#FEFDF5,stroke:#F9E79F,stroke-width:1px

@@ -1,0 +1,83 @@
+flowchart LR
+    %% ── 1. Edge & Ingress ──
+    subgraph EdgeLayer["1. Edge & Ingress (Request Path)"]
+        ExtAgent["<b>External Citizen AI Agents</b><br/>Grok, Muse, Duet, Autopilot"]
+        AFD["<b>Azure Front Door</b><br/>WAF + DDoS"]
+        WebApp["<b>BC.Gov Web App</b><br/>Azure Container Apps"]
+        ExtID["<b>Entra External ID</b><br/>Federated to BC Services Card"]
+    end
+
+    %% ── 2. Foundry & Orchestration ──
+    subgraph OrchestrationLayer["2. Foundry & Orchestration (Request Path)"]
+        FD_Orch["<b>BC.Gov Front Door</b><br/>Foundry Hosted Agent / MAF"]
+        Dom_Orch["<b>Domain Front Doors</b><br/>Foundry Prompt / Hosted Agents"]
+        Spec_Agent["<b>Specialist Agents</b><br/>Foundry Agent Service + A2A v1.0"]
+    end
+
+    %% ── 3. Discovery & Knowledge ──
+    subgraph DiscoveryData["3. Discovery & Knowledge (Data Plane)"]
+        AISearch[("<b>Azure AI Search</b><br/>Capability Index + Authoritative RAG")]
+        Cosmos[("<b>Azure Cosmos DB</b><br/>Signed Manifests + Session State")]
+        Blob[("<b>Azure Storage (Blob)</b><br/>Versioned, Signed AGENT.md / SKILL.md / Refs")]
+    end
+
+    %% ── 4. Tool & Workflow Plane ──
+    subgraph IntegrationLayer["4. Tool & Workflow Plane (Integration Plane)"]
+        APIM["<b>Azure API Management</b><br/>AI Gateway + Remote MCP (/mcp)"]
+        Funcs["<b>Azure Functions / Container Apps</b><br/>MCP Servers & Deterministic APIs"]
+        SB["<b>Azure Service Bus / Event Grid</b><br/>Async Escalation & Events"]
+    end
+
+    %% ── 5. Control, Security & Observability ──
+    subgraph GovPlane["5. Control, Security & Observability (Out-of-Band)"]
+        EntraID["<b>Microsoft Entra Agent ID</b><br/>1 Blueprint per Trust Boundary"]
+        A365["<b>Microsoft Agent 365</b><br/>M365 Admin Registry & Cost/Risk"]
+        DefPur["<b>Defender for Cloud / XDR for AI</b><br/>+ Microsoft Purview"]
+        Mon["<b>Azure Monitor / App Insights</b><br/>OpenTelemetry + Evals"]
+        NoteCS["<i>Note: Copilot Studio restricted to<br/>Zone 3 internal M365 / Teams</i>"]
+    end
+
+    %% ── Request & Data Flows ──
+    ExtAgent -- "A2A v1.0 / Rate-Limited" --> AFD
+    AFD --> WebApp
+    AFD -- "A2A Ingress" --> FD_Orch
+    WebApp --> FD_Orch
+    WebApp -. "OIDC PKCE (Zone 2)" .-> ExtID
+    ExtAgent -. "Delegated OAuth/OIDC" .-> ExtID
+
+    FD_Orch <--> AISearch
+    FD_Orch <--> Cosmos
+    FD_Orch -- "A2A v1.0" --> Dom_Orch
+    Dom_Orch -- "A2A v1.0" --> Spec_Agent
+
+    Spec_Agent --> Blob
+    Spec_Agent -- "Streamable HTTP /mcp" --> APIM --> Funcs
+    Spec_Agent --> SB
+
+    %% ── Governance & Telemetry Flows ──
+    EntraID -. "Managed / Ephemeral Tokens" .-> OrchestrationLayer
+    EntraID -. "Token Validation" .-> APIM
+    A365 -. "Inventory & Lifecycle" .-> OrchestrationLayer
+    DefPur -. "Runtime Protection & Audit" .-> OrchestrationLayer
+    Mon -. "Traces & Evals" .-> OrchestrationLayer
+
+    %% ── Styling ──
+    classDef edge fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef orch fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef data fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef integ fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef gov fill:#F4F6F7,stroke:#5D6D7E,stroke-width:1.5px,color:#212F3C
+    classDef note fill:#FFFDF0,stroke:#B7950B,stroke-width:1px,stroke-dasharray: 4 3,color:#5D4E03
+
+    class ExtAgent,AFD,WebApp,ExtID edge
+    class FD_Orch,Dom_Orch,Spec_Agent orch
+    class AISearch,Cosmos,Blob data
+    class APIM,Funcs,SB integ
+    class EntraID,A365,DefPur,Mon gov
+    class NoteCS note
+
+    style EdgeLayer fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
+    style OrchestrationLayer fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style DiscoveryData fill:#F6FCF8,stroke:#82E0AA,stroke-width:1px
+    style IntegrationLayer fill:#FEFDF5,stroke:#F9E79F,stroke-width:1px
+    style GovPlane fill:#F8F9F9,stroke:#AEB6BF,stroke-width:1px

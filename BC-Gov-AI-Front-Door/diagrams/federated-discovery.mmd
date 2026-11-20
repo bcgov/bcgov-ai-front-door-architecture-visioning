@@ -1,0 +1,106 @@
+flowchart TB
+    %% 1. Provincial Entry
+    subgraph L1["1. Provincial Entry (LLM Hop 1 — Hybrid)"]
+        BC["<b>BC.Gov Front Door</b><br/>Hybrid: Rules + Semantic + LLM"]
+        BCR[("<b>Provincial Capability Index</b><br/>Azure AI Search (Cosmos DB Stage 2+)")]
+        Note1["<i>Parent sees compact signed<br/>manifests + exclusions only</i>"]
+
+        BC --> BCR
+        Note1 -.-> BCR
+    end
+
+    %% 2. Domain Scopes (Deterministic Rule / Registry Nodes)
+    subgraph L2["2. Domain Scopes (Deterministic Rule / Registry Nodes)"]
+        direction LR
+        C["<b>Courts Domain Node</b>"]
+        H["<b>Housing Domain Node</b>"]
+        B["<b>Benefits Domain Node</b>"]
+    end
+
+    BCR -- "Rule / Registry Lookup" --> C
+    BCR -- "Rule / Registry Lookup" --> H
+    BCR -- "Rule / Registry Lookup" --> B
+
+    %% 3. Courts Routing
+    subgraph L3["3. Courts Domain (CEIS / CSO for Civil, Probate & Family; JUSTIN for Criminal)"]
+        CR[("<b>Courts Capability Scope</b>")]
+        Note2["<i>Each domain owns its manifests<br/>in GitOps CI/CD</i>"]
+        PC["<b>Provincial Court Scope</b><br/>Small Claims, Family (FLA), Traffic, Criminal"]
+        SCrt["<b>Supreme Court Scope</b><br/>Probate &amp; Estates, Civil (&gt; $35k), Divorce"]
+        CoA["<b>Court of Appeal Scope</b><br/>Notices &amp; Leave to Appeal"]
+        CT["<b>Civil Resolution Tribunal</b><br/>(&lt;= $5k Small Claims, Strata, MVA)"]
+
+        Note2 -.-> CR
+        CR --> PC
+        CR --> SCrt
+        CR --> CoA
+        CR --> CT
+    end
+
+    C --> CR
+
+    %% 4. Provincial & Supreme Court Leaf Specialists (A2A v1.0 — LLM Hop 2)
+    subgraph L4["4. Court Leaf Specialists (A2A v1.0 — LLM Hop 2)"]
+        PCR[("<b>Court Specialist Scope</b>")]
+        SC["<b>Small Claims Specialist</b><br/>($5k–$35k, CEIS/CSO)"]
+        Prob["<b>Probate &amp; Estates Specialist</b><br/>(Supreme Court P1–P25, CSO)"]
+        F["<b>Family Specialist</b><br/>(FLA vs. Divorce)"]
+        T["<b>Traffic &amp; Tickets Specialist</b><br/>(Violation Disputes)"]
+
+        PCR -- "A2A v1.0 (<= 2 LLM Hops)" --> SC
+        PCR -- "A2A v1.0 (<= 2 LLM Hops)" --> Prob
+        PCR -- "A2A v1.0 (<= 2 LLM Hops)" --> F
+        PCR -- "A2A v1.0 (<= 2 LLM Hops)" --> T
+    end
+
+    PC --> PCR
+    SCrt --> PCR
+
+    %% 5. Leaf Skills
+    subgraph L5["5. Small Claims Skills"]
+        direction LR
+        S1["<b>Start a claim</b><br/>skill"]
+        S2["<b>Respond to a claim</b><br/>skill"]
+        S3["<b>Settlement conference</b><br/>skill"]
+        Note3["<i>SKILL.md pre-loaded &amp; verified in-process<br/>(Key Vault JWS); MCP tools via APIM</i>"]
+
+        Note3 -.-> S2
+    end
+
+    SC --> S1
+    SC --> S2
+    SC --> S3
+
+    %% 6. Grounding, Tools & Escalation
+    subgraph L6["6. Grounding, Tools & Escalation"]
+        direction LR
+        R[("<b>Authoritative Knowledge</b><br/>Prompt Shields Scanned RAG")]
+        M["<b>Spoke APIM Gateway</b><br/>MCP &amp; API Tools (<=15s CRL)"]
+        P["<b>Human Escalation</b><br/>Deep-Link (Z1) / Service Bus (Z2+)"]
+    end
+
+    S2 --> R
+    S2 -- "Streamable HTTP /mcp" --> M
+    S2 --> P
+
+    %% Styling
+    classDef frontdoor fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef index fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef router fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef skill fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef tool fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,color:#78281F
+    classDef note fill:#FFFDF0,stroke:#B7950B,stroke-width:1px,stroke-dasharray: 4 3,color:#5D4E03
+
+    class BC,C,H,B frontdoor
+    class BCR,CR,PCR index
+    class PC,SCrt,CT,SC,F,T router
+    class S1,S2,S3 skill
+    class R,M,P tool
+    class Note1,Note2,Note3 note
+
+    style L1 fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
+    style L2 fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
+    style L3 fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style L4 fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style L5 fill:#FEFDF5,stroke:#F9E79F,stroke-width:1px
+    style L6 fill:#FDF6F6,stroke:#F5B7B1,stroke-width:1px

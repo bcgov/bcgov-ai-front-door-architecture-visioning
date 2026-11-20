@@ -1,0 +1,44 @@
+schemaVersion: bcgov.ai/handoff/v1alpha1
+handoffId: example-correlation-id
+createdAt: 2026-11-19T23:20:52Z
+from: bcgov.front-door
+to: justice.courts.front-door
+
+intent:
+  label: court.small-claims.respond
+  confidence: 0.86
+  citizenGoal: Understand what to do after receiving claim papers
+  routingRationale: >
+    Citizen described being sued for $18,000 in BC; Courts is the eligible
+    public domain capability. Exact court and matter type require confirmation.
+
+context:
+  summary: Citizen received court papers and wants next-step information.
+  citizenSuppliedFacts:
+    amount: 18000
+    currency: CAD
+    location: BC
+  # Do not copy the full conversation unless explicitly required and approved.
+  provenance:
+    - field: amount
+      source: citizen
+    - field: location
+      source: citizen
+
+identity:
+  audience: public
+  authenticationState: anonymous
+  assuranceLevel: none
+
+consent:
+  shareWithDestination: true
+  permittedPurpose: route and provide public court-process information
+
+constraints:
+  classification: PUBLIC
+  noLegalAdvice: true
+  allowedDataUse: current-interaction-only
+
+requestedOutcome:
+  type: guidance-and-next-step
+  humanEscalationAllowed: true

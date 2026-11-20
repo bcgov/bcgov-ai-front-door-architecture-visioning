@@ -1,0 +1,48 @@
+apiVersion: bcgov.ai/v1alpha1
+kind: AgentCapability
+metadata:
+  id: justice.courts.small-claims
+  name: Small Claims Capability
+  owner: Court Services Branch
+  version: 0.1.0
+  status: draft
+discovery:
+  description: >
+    Helps people understand and navigate BC Provincial Court Small Claims
+    matters. Use for starting, responding to, preparing for, or progressing a
+    small claim within the approved service scope.
+  intents:
+    - start a small claim
+    - respond to a notice of claim
+    - prepare for a settlement conference
+    - understand next procedural steps
+  examples:
+    - I received papers saying someone is suing me for $18,000.
+    - How do I start a small claim in BC?
+  exclusions:
+    - Supreme Court civil claims
+    - family matters
+    - criminal matters
+    - legal representation or legal advice
+  jurisdictions:
+    province: BC
+    court: Provincial Court
+  audiences: [public]
+  languages: [en-CA]
+  parentRegistry: agent://justice.courts.front-door
+policy:
+  classification: PUBLIC
+  authentication: anonymous
+  minimumIdentityAssurance: none
+  approvalStatus: draft
+invocation:
+  protocol: a2a
+  endpoint: agent://justice.courts.small-claims
+  instructions: ./small-claims-AGENT.example.md
+  inputSchema: ./schemas/court-handoff-input.json
+  outputSchema: ./schemas/court-handoff-output.json
+assurance:
+  authoritativeSources:
+    - TO-BE-CONFIRMED: official BC Provincial Court Small Claims sources
+  escalation: human://court-services/small-claims
+  lastReviewed: 2026-11-19

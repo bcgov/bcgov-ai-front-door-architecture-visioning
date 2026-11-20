@@ -1,0 +1,29 @@
+# Technology architecture and BC Gov Azure Landing Zone (TOGAF Phase D)
+
+Defines the Azure hosting topology, network isolation, identity blueprints, and security controls within the **BC Government OCIO Public Cloud Azure Landing Zone** (verify exact policy names against current BC Gov Public Cloud docs). See [technology-landing-zone.mmd](../diagrams/technology-landing-zone.mmd).
+
+## 1. Regional residency, edge security, and fallback
+- **Primary region & model policy:** Azure **Canada Central** (with **Canada East** for static-fallback DR in Stage 1; multi-region agent DR in Stage 2+). Only **Regional Standard or Provisioned (Canada Central)** model deployments are permitted—**Global Standard** and cross-region routing are blocked by Azure Policy.
+- **Edge protection:** **Azure Front Door Premium + WAF + DDoS Protection** terminates TLS, connects to **spoke APIM, ACA Web App, and Storage static-fallback origins via Private Link**, enforces **log scrubbing**, excludes A2A/MCP paths from browser JS/CAPTCHA challenges, and enforces separate custom domains/routes for Tier A vs. Tier B (`mTLS` / `RFC 9421`) external agents.
+- **Independent WORM Static Fallback:** Dedicated, **WORM-locked** Storage accounts (`$web` static website + signed `agent-card.json`) in Canada Central and Canada East behind AFD Private Link (`web`/`web_secondary`), using **10s AFD probes (`3/2` → ~20s)** + an in-app ACA circuit breaker to meet the `<= 30s` fallback SLO.
+- **AI safety & guardrails:** **Azure AI Content Safety** (**Prompt Shields** with S0 quota uplift `>= 500–1,000 RPS`, **Text Blocklists**, and **Groundedness detection**) verified for Canada Central availability (`Q4`).
+
+## 2. BC Gov Azure Landing Zone (Hub-and-Spoke / vWAN)
+- **Platform-provisioned Spoke VNets (`*-vwan-spoke`) & Zone 3 Isolation:** Workloads MUST use platform-provisioned, hub-peered VNets (never create custom VNets; blocked by `Deny-VNet-Creation`). **Zone 3 (Protected B/Internal)** sits in a **dedicated Azure Subscription and Spoke VNet** with zero routing from Zone 1/2. **APIM lives in each zone's workload spoke** (not the platform-managed hub).
+- **Per-Zone Physical Resource Separation:** Deploy **separate Key Vaults, Storage accounts, Cosmos DB accounts, AI Search services, Foundry Projects, and Spoke APIMs per trust zone**, with deny-by-default intra-spoke NSGs isolating compute and PE subnets.
+- **Hub VNet / vWAN (Platform-Managed):** Shared Azure Firewall/NVA, Hub DNS Resolver, and **ExpressRoute / 3PG** to on-premises and OpenShift Private Cloud (Silver/Gold/Emerald IMIT 6.13 SDN zones).
+- **Private Endpoints & Hub DNS:** Public network access MUST be disabled on all PaaS. Connect via **Private Endpoints** and do **not** attach a local `private_dns_zone_group` (hub policy creates the A record). Include Private ACR and **Foundry "standard setup"** PEs in the IP budget.
+- **Atomic Subnet NSGs & Private Subnets:** Every subnet MUST be a Private Subnet (`defaultOutboundAccess = false`) with its own NSG attached in the same API call (`azapi_resource` with `locks` and serialized sibling-subnet `depends_on`).
+- **IP Budget & `/24` Subnet Planning:** Each Landing Zone Project Set receives a single `/24` (251 usable IPs unsplit; 5 reserved per subnet). Account for Foundry/ACA subnets (`/27` min, `/24`+ for large Hosted Agent pools), spoke APIM (`/27`–`/28`), PE subnet (Search, Storage, Key Vault, ACR, Functions, Content Safety, Foundry ×3 + standard-setup PEs), and runner subnet—request a **second `/24`** before Stage 1 pilot. Track PE IPs in [architecture-registry.json](architecture-registry.json) via `managing-architecture-registry`.
+
+## 3. Identity, cryptographic trust, and security operations
+- **Microsoft Entra External ID:** Federates citizen authentication to **BC Services Card (OIDC PKCE)** with LoA 2/3 claims (deferred to `WP-05`).
+- **Microsoft Entra Agent ID:** One **Agent Identity Blueprint** per trust zone with distinct least-privilege `AgentIdentity` registrations per domain (authorized by exact `oid`, never Blueprint-wide).
+- **Workload & Pipeline Identity:** Prefer **Managed Identity**, then **GitHub OIDC federated credentials** scoped to least-privilege deployment roles (never RG-wide `Contributor` sharing Key Vault/WORM fallback). Emergency revocation signing keys live in an isolated **Platform Security Key Vault HSM**.
+- **Microsoft Defender for Cloud / XDR for AI & Microsoft Purview:** Runtime threat detection, DLP, and audit logging; **Agent 365** out-of-band governance deferred to `WP-06`.
+
+## 4. Scaling, load balancing, and high availability
+- **Edge & Surge Caching (`AFD Premium`):** Edge-cache wildfire/benefit surge notices and Tier A structured responses (`TCP_HIT`) to cut surge LLM/Search load by 70–90%.
+- **Front Door & Web App (`ACA Dedicated` / `Foundry`):** Run Zone 1 Web App + Front Door router on **ACA Dedicated Workload Profile (`minReplicas >= 2`, KEDA HTTP concurrency)** for predictable burst scaling (restricting per-session Hosted Agent sandboxes to stateful Zone 2 or after `Q1` validation). Keep core MCP Functions warm (`minInstances >= 1–2`).
+- **Gateway & LLM Throughput (`APIM` & `Foundry`):** Separate human vs. external-agent PTU/TPM pools in Canada Central; bring forward baseline PTUs for Front Door + top domains ahead of `WP-06`; set APIM diagnostic `payloadBytes = 0`.
+- **Registry & Vector DBs (`AI Search` & `Cosmos DB`):** Pin Zone 1 AI Search at `minReplicas >= 2–3`, `semanticMaxWaitInMilliseconds = 250`, and `semanticErrorHandling = partial`; plan S1→S2 split before ~20 domains (avoiding S3 HD where Shared Private Links are needed). In Stage 2+, Cosmos DB uses Autoscale RU/s with container-specific partition keys (`/domain_id` for registry, `/task_id` for tasks—no `/trust_zone` key across separate zone accounts).

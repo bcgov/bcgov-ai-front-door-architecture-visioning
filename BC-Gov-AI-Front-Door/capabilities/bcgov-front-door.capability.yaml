@@ -1,0 +1,37 @@
+apiVersion: bcgov.ai/v1alpha1
+kind: AgentCapability
+metadata:
+  id: bcgov.front-door
+  name: BC.Gov Front Door
+  owner: TO-BE-CONFIRMED
+  version: 0.1.0
+  status: draft
+discovery:
+  description: >
+    Unified public entry point that interprets a citizen goal, clarifies broad
+    intent, discovers an eligible provincial domain capability, and delegates
+    through a typed handoff. It does not contain detailed domain procedures.
+  intents:
+    - find a BC government service
+    - get help with a government task
+    - determine which government domain can help
+  exclusions:
+    - emergency response
+    - unapproved internal government services
+  jurisdictions:
+    province: BC
+  audiences: [public]
+  languages: [en-CA]
+  channels: [web]
+policy:
+  classification: PUBLIC
+  authentication: anonymous
+  minimumIdentityAssurance: none
+  approvalStatus: draft
+invocation:
+  protocol: https
+  endpoint: https://TO-BE-CONFIRMED.gov.bc.ca/ai-front-door
+  instructions: ./bcgov-front-door-AGENT.md
+assurance:
+  escalation: human://servicebc/general-enquiries
+  lastReviewed: 2026-11-19

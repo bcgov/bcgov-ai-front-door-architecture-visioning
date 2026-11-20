@@ -1,0 +1,74 @@
+flowchart LR
+    %% ── 1. Callers ──
+    subgraph Callers["1. Callers (Experience Plane)"]
+        Human["<b>Human Citizen / Business</b><br/>BC.Gov Web & Mobile"]
+        ExtTierA["<b>External Agents — Tier A (Anonymous)</b><br/>Cached Structured JSON / Public MCP"]
+        ExtTierB["<b>External Agents — Tier B (Verified)</b><br/>mTLS + RFC 9421 + Registered Client"]
+    end
+
+    %% ── 2. Edge, BFF & Identity ──
+    subgraph Ingress["2. Edge, BFF & Identity"]
+        AFD["<b>Azure Front Door Premium</b><br/>WAF + DDoS"]
+        WebApp["<b>BC.Gov Web App</b><br/>ACA Confidential BFF, Circuit Breaker"]
+        EdgeAPIM["<b>Spoke APIM (Edge A2A/MCP Gateway)</b><br/>Strips Inbound Envelope, Admission Pools"]
+        Fallback[("<b>WORM Static Fallback ($web)</b><br/>Canada Central & East")]
+        ExtID["<b>Entra External ID + RFC 8693 STS</b><br/>Zone 2 BCSC OIDC — WP-05"]
+    end
+
+    %% ── 3. Orchestration & Guardrails ──
+    subgraph Orchestration["3. Orchestration & Guardrails (≤ 2 LLM Hops)"]
+        Shields["<b>Prompt Shields + Sanitizer</b><br/>Mandatory LLM / RAG / MCP Boundary"]
+        FD["<b>BC.Gov Front Door</b><br/>Foundry Hosted / ACA Plan B<br/>Pre-loads & Verifies SKILL.md In-Process"]
+        RuleNodes["<b>Deterministic Rule / Registry Nodes</b><br/>Courts (CRT/Prov/Supreme), Housing/RTB, Benefits"]
+        LeafSpec["<b>Leaf Specialist Agents</b><br/>Foundry Prompt Agents (Small Claims, Probate, Family, RTB)"]
+        CopilotZ3["<b>Copilot Studio</b><br/>Zone 3 Internal M365 Only"]
+    end
+
+    %% ── 4. Tool & Action Systems ──
+    subgraph Integration["4. Tool & Action Systems"]
+        APIM["<b>Spoke APIM (MCP /mcp)</b><br/>Revocation ≤ 15s, JSON-RPC Allowlist"]
+        MCPFuncs["<b>Warm MCP Functions / ACA</b><br/>Deterministic Calculators & Proxies"]
+        SB["<b>Azure Service Bus</b><br/>Zone 2+ Consented Escalation Only"]
+    end
+
+    %% ── 5. Systems of Record & Human Services ──
+    subgraph SystemsOfRecord["5. Ministry Systems & Human Services"]
+        LOB[("<b>Ministry LOB Systems</b><br/>CEIS / Court Services Online, Housing, Benefits")]
+        Contact["<b>Court Registry / RTB / SDPR</b><br/>Zone 1: Deep-Link + Carried Summary"]
+    end
+
+    %% ── Flows ──
+    Human --> AFD --> WebApp --> Shields --> FD
+    ExtTierA -- "Read-Only MCP / Static" --> AFD
+    ExtTierB -- "A2A v1.0 (mTLS / RFC 9421)" --> AFD
+    AFD --> EdgeAPIM --> Shields
+
+    AFD -. "≤ 30s Failover" .-> Fallback
+    WebApp -. "Zone 2 BFF Auth" .-> ExtID
+    ExtTierB -. "RFC 9396 / CIBA" .-> ExtID
+
+    FD --> RuleNodes -- "A2A v1.0 (≤ 2 Hops)" --> LeafSpec
+    LeafSpec -- "Streamable HTTP /mcp" --> APIM --> MCPFuncs --> LOB
+    LeafSpec -. "Zone 1 Deep-Link" .-> Contact
+    LeafSpec -- "Zone 2+ Consented" --> SB --> Contact
+
+    %% ── Styling ──
+    classDef callers fill:#F4F6F7,stroke:#5D6D7E,stroke-width:1.5px,color:#212F3C
+    classDef ingress fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef orch fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef integ fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef sor fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef fallback fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,color:#78281F
+
+    class Human,ExtTierA,ExtTierB callers
+    class AFD,WebApp,EdgeAPIM,ExtID ingress
+    class Fallback fallback
+    class Shields,FD,RuleNodes,LeafSpec,CopilotZ3 orch
+    class APIM,MCPFuncs,SB integ
+    class LOB,Contact sor
+
+    style Callers fill:#F8F9F9,stroke:#AEB6BF,stroke-width:1px
+    style Ingress fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
+    style Orchestration fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style Integration fill:#FEFDF5,stroke:#F9E79F,stroke-width:1px
+    style SystemsOfRecord fill:#F6FCF8,stroke:#82E0AA,stroke-width:1px

@@ -1,0 +1,57 @@
+# Architecture principles
+
+> **Status:** Core working principles for the BC Government AI Front Door architecture. Every proposed component or design trade-off should be evaluated against these principles; they do not by themselves constitute enterprise approval.
+
+## 1. AI-native by design: citizen and external-agent intent first; no wrong door
+
+Design government services natively for AI-mediated interaction—serving both human citizens/businesses and their authorized external AI agents (e.g., Grok, Muse, Duet, Autopilot) without requiring anyone to understand ministries, branches, forms, or systems.
+
+**Implication:** Expose governed, machine-readable A2A v1.0 entry points alongside human web/mobile channels, preserve conversational continuity, and measure success by citizen effort, routing correctness, and service outcomes—not channel containment.
+
+## 2. Progressive disclosure is the core scalability mechanism
+
+Keep always-available routing context small and load deeper detail only after each routing boundary narrows: `compact signed manifest → AGENT.md / SKILL.md → applicable references → scoped MCP tools/APIs → execution`.
+
+**Implication:** Parent routers index only declarative discovery metadata (purpose, intents, exclusions, trust zone, protocol) and never load descendant instructions, RAG sources, or tool catalogues until selected.
+
+## 3. Centralized governance; federated domain discovery and execution
+
+Apply enterprise-wide inventory, identity, lifecycle, security, privacy, and assurance controls centrally while domains own their recursive registries, routing rules, specialist behavior, and evaluation sets.
+
+**Implication:** The front-door pattern repeats at domain boundaries (BC.Gov → Courts → Provincial Court → Small Claims), preserving domain SME accountability without requiring one central runtime or monolith.
+
+## 4. Separate discovery from authorization; enforce trust boundaries outside prompts
+
+Semantic relevance answers "what might help?"—never "what may this caller access?" Anonymous public (Zone 1), authenticated citizen (Zone 2), and government employee (Zone 3) boundaries are enforced in infrastructure and policy, not prompt text.
+
+**Implication:** Deterministic policy filters (trust zone, audience, identity assurance, approval, health) run before semantic ranking and again at invocation via **one Entra Agent Identity Blueprint per trust boundary** (with distinct `AgentIdentity` registrations per domain), **separate Azure AI Search services across trust zones** (separate indexes within Zone 1 initially), and separate APIM products. External agent payloads are treated as untrusted input with out-of-band confirmation for Zone 2 writes.
+
+## 5. Typed, minimal-context handoffs
+
+Delegate across A2A v1.0 boundaries using a versioned, structured envelope containing only the required intent, goal, verified facts, provenance, consent, identity assurance, constraints, and correlation ID—never the full transcript by default.
+
+**Implication:** Typed handoffs improve data minimization, interoperability, testability, auditability, and safe retries.
+
+## 6. Make uncertainty explicit
+
+Do not route arbitrarily when confidence is low, inputs are ambiguous, or statutory thresholds are unclear.
+
+**Implication:** Deterministic rules enforce hard legal boundaries (e.g., CRT <= $5,000 vs. Small Claims $5,001–$35,000), and ambiguous cases trigger focused clarifying questions, explicit choices, or human escalation.
+
+## 7. Humans remain part of the service system
+
+People remain available for complex, sensitive, novel, high-impact, or citizen-requested cases, as well as quality assurance, exception handling, and incident response.
+
+**Implication:** Every capability declares escalation triggers and a warm human route (e.g., via Service Bus) with enough context so citizens do not have to start over; state-changing actions require explicit confirmation and policy-defined HITL gates.
+
+## 8. Keep architectural concerns separate
+
+Treat **agents** (reasoning/coordinating actors), **skills/instructions** (procedures), **knowledge/references** (authoritative RAG/rules), **MCP/tools/APIs** (scoped actions/data), **runtime services** (hosting, state, gateways), and the **governance/control plane** (Agent 365, Entra, Defender, Purview) as distinct layers.
+
+**Implication:** Avoid conflating administrative inventory (Agent 365) with runtime discovery (AI Search + Cosmos DB), or mixing agent-to-agent delegation (A2A v1.0) with agent-to-tool access (MCP over Streamable HTTP `/mcp`).
+
+## 9. Build incrementally and organically; scale by registration
+
+Grow the ecosystem organically from bounded, high-value domains—proving routing, controls, and citizen outcomes first, then expanding as ministries register new capabilities conforming to shared manifest, handoff, and evaluation contracts.
+
+**Implication:** Avoid big-bang, all-of-government rewrites. Onboarding a new ministry, domain, or skill should happen incrementally and plug-in-like via GitOps CI/CD without redesigning the front door.

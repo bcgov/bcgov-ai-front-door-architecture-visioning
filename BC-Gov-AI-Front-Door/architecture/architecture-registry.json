@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "project": "BC.Gov AI Front Door",
+  "updated_at": "2026-11-20T00:49:05Z",
+  "entries": [
+    {
+      "id": "TECH-001",
+      "name": "Azure Front Door Premium + WAF + DDoS",
+      "togaf_domain": "Technology",
+      "category": "Edge & Load Balancing",
+      "vendor_or_service": "Azure Front Door",
+      "plane": "Edge / Ingress",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-012",
+        "ADR-013"
+      ],
+      "work_packages": [
+        "WP-01",
+        "WP-03",
+        "WP-04"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Global Edge PoP (FOIPPA check)",
+      "owner": "Platform / Edge Team",
+      "notes": "Private Link to spoke APIM/ACA/Storage; log scrubbing enabled; exclude A2A/MCP from JS/CAPTCHA"
+    },
+    {
+      "id": "TECH-002",
+      "name": "BC.Gov Web App (Azure Container Apps)",
+      "togaf_domain": "Application",
+      "category": "Web Experience",
+      "vendor_or_service": "Azure Container Apps",
+      "plane": "Experience Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-012"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central",
+      "owner": "Front Door Product Team",
+      "notes": "BC Gov Design System; /bcgovhealthcheck; KEDA replicas min>=2; Dedicated Workload Profile"
+    },
+    {
+      "id": "TECH-003",
+      "name": "Microsoft Foundry Hosted Agents (MAF)",
+      "togaf_domain": "Application",
+      "category": "Orchestrator Runtime",
+      "vendor_or_service": "Microsoft Foundry Agent Service",
+      "plane": "Orchestration Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-010",
+        "ADR-014"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 3,
+      "residency": "Canada Central",
+      "owner": "Front Door Product Team",
+      "notes": "Verify BYO VNet + memory snapshots + A2A + PTU in Q1/Q4; up to 3 PE IPs"
+    },
+    {
+      "id": "TECH-004",
+      "name": "Azure Container Apps (MAF Plan B)",
+      "togaf_domain": "Application",
+      "category": "Orchestrator Runtime Fallback",
+      "vendor_or_service": "Azure Container Apps",
+      "plane": "Orchestration Plane",
+      "status": "plan_b",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-014"
+      ],
+      "work_packages": [
+        "WP-02"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central",
+      "owner": "Front Door Product Team",
+      "notes": "Triggered if Q1 fails for Foundry Hosted Agents in Canada Central"
+    },
+    {
+      "id": "TECH-005",
+      "name": "Microsoft Foundry Prompt Agents",
+      "togaf_domain": "Application",
+      "category": "Domain Specialist Runtime",
+      "vendor_or_service": "Microsoft Foundry Agent Service",
+      "plane": "Domain Capability Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-011",
+        "ADR-014"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central",
+      "owner": "Domain SME Teams",
+      "notes": "Leaf-only specialists; verify A2A + trace/budget headers in Q2; uses get_skill MCP"
+    },
+    {
+      "id": "TECH-006",
+      "name": "Azure API Management (Zone 1 Spoke AI Gateway)",
+      "togaf_domain": "Application",
+      "category": "MCP & API Gateway",
+      "vendor_or_service": "Azure API Management",
+      "plane": "Integration Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-011",
+        "ADR-013"
+      ],
+      "work_packages": [
+        "WP-01",
+        "WP-02",
+        "WP-03",
+        "WP-04"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Platform / Integration Team",
+      "notes": "Zone 1 spoke APIM (separate APIMs for Zone 2/3); Edge A2A/MCP + /mcp; payloadBytes=0; <=15s CRL"
+    },
+    {
+      "id": "TECH-007",
+      "name": "Azure AI Search (Zone 1)",
+      "togaf_domain": "Data",
+      "category": "Capability Registry & Vector RAG",
+      "vendor_or_service": "Azure AI Search",
+      "plane": "Data Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1"
+      ],
+      "adrs": [
+        "ADR-004",
+        "ADR-005",
+        "ADR-010"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03",
+        "WP-06"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Platform / Data Team",
+      "notes": "Shared Zone 1 service (capability index + domain indexes); split to S2/dedicated by index count"
+    },
+    {
+      "id": "TECH-008",
+      "name": "Azure Storage (Zone 1 Signed Bundles & WORM Fallback)",
+      "togaf_domain": "Data",
+      "category": "Skill Store & Static Fallback",
+      "vendor_or_service": "Azure Blob Storage",
+      "plane": "Data Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1"
+      ],
+      "adrs": [
+        "ADR-003",
+        "ADR-012"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 2,
+      "residency": "Canada Central / East",
+      "owner": "Platform / Data Team",
+      "notes": "1 PE for Zone 1 signed bundles + 1 PE for dedicated WORM-locked static fallback () in Canada Central/East"
+    },
+    {
+      "id": "TECH-009",
+      "name": "Azure Key Vault (Zone 1 & Isolated Security HSM)",
+      "togaf_domain": "Technology",
+      "category": "Cryptographic Trust",
+      "vendor_or_service": "Azure Key Vault",
+      "plane": "Control / Security Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1"
+      ],
+      "adrs": [
+        "ADR-012"
+      ],
+      "work_packages": [
+        "WP-01",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 2,
+      "residency": "Canada Central",
+      "owner": "Platform Security Team",
+      "notes": "1 PE for Zone 1 app secrets + 1 PE for isolated Platform Security HSM signing/CRL vault"
+    },
+    {
+      "id": "TECH-010",
+      "name": "Azure Functions / Container Apps (MCP Servers)",
+      "togaf_domain": "Application",
+      "category": "Tool & Workflow Hosting",
+      "vendor_or_service": "Azure Functions / ACA",
+      "plane": "Integration Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-04"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Domain Engineering Teams",
+      "notes": "Hosts get_skill, estimate_filing_fee, check_rtb_deadline behind APIM /mcp"
+    },
+    {
+      "id": "TECH-011",
+      "name": "Microsoft Entra Agent ID",
+      "togaf_domain": "Technology",
+      "category": "Agent Identity",
+      "vendor_or_service": "Microsoft Entra ID",
+      "plane": "Identity / Control Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-015"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-05"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada / Entra Tenant",
+      "owner": "OCIO Identity Team",
+      "notes": "1 Blueprint per zone + AgentIdentity per domain; verify Foundry claims in Q5 & Zone 2 cross-tenant in WP-05"
+    },
+    {
+      "id": "TECH-012",
+      "name": "Entra External ID + BC Services Card (OIDC)",
+      "togaf_domain": "Technology",
+      "category": "Citizen Identity",
+      "vendor_or_service": "Microsoft Entra External ID",
+      "plane": "Identity / Control Plane",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-015"
+      ],
+      "work_packages": [
+        "WP-05"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada / External Tenant",
+      "owner": "OCIO Identity Team",
+      "notes": "Deferred to WP-05 2-day identity spike (cross-tenant OBO vs RFC 8693 transaction token Plan B)"
+    },
+    {
+      "id": "TECH-013",
+      "name": "Azure AI Content Safety (Prompt Shields)",
+      "togaf_domain": "Technology",
+      "category": "AI Guardrails",
+      "vendor_or_service": "Azure AI Content Safety",
+      "plane": "Security Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Platform Security Team",
+      "notes": "Verify Canada Central availability in Q4; Groundedness sampled/async in Stage 1"
+    },
+    {
+      "id": "TECH-014",
+      "name": "Azure Cosmos DB (Stage 2+ Registry & Task/Idempotency)",
+      "togaf_domain": "Data",
+      "category": "Transactional State",
+      "vendor_or_service": "Azure Cosmos DB",
+      "plane": "Data Plane",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-006",
+        "ADR-008",
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-04",
+        "WP-05",
+        "WP-06"
+      ],
+      "private_endpoint_ips": 2,
+      "residency": "Canada Central / East",
+      "owner": "Platform / Data Team",
+      "notes": "Separate accounts per zone; /domain_id for Stage 2+ registry, /task_id for Zone 2 tasks/idempotency; 2 PE IPs per account"
+    },
+    {
+      "id": "TECH-015",
+      "name": "Microsoft Agent 365",
+      "togaf_domain": "Business",
+      "category": "Enterprise Agent Governance",
+      "vendor_or_service": "Microsoft Agent 365",
+      "plane": "Control Plane (Out-of-Band)",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-008"
+      ],
+      "work_packages": [
+        "WP-06"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Entra Tenant Geo (FOIPPA check)",
+      "owner": "OCIO Governance Team",
+      "notes": "Out-of-band inventory/risk only; deferred to Stage 2+ pending FOIPPA s.30.1 & public licensing"
+    },
+    {
+      "id": "TECH-016",
+      "name": "Azure Service Bus (Zone 2+ Consented Escalation)",
+      "togaf_domain": "Application",
+      "category": "Async Escalation",
+      "vendor_or_service": "Azure Service Bus",
+      "plane": "Integration Plane",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-006",
+        "ADR-007"
+      ],
+      "work_packages": [
+        "WP-05"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Platform / Integration Team",
+      "notes": "Zone 2+ only after explicit citizen consent (Zone 1 uses deep-links + carried summaries)"
+    },
+    {
+      "id": "TECH-017",
+      "name": "Azure AI Search (Zone 2 & Zone 3 Dedicated Services)",
+      "togaf_domain": "Data",
+      "category": "Vector & Semantic Search",
+      "vendor_or_service": "Azure AI Search",
+      "plane": "Data Plane",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-005"
+      ],
+      "work_packages": [
+        "WP-05",
+        "WP-06"
+      ],
+      "private_endpoint_ips": 2,
+      "residency": "Canada Central",
+      "owner": "Platform / Data Team",
+      "notes": "Physically separate Search services for Zone 2 (behind deterministic sub proxy) and Zone 3 (1 PE each)"
+    },
+    {
+      "id": "TECH-018",
+      "name": "Azure Container Registry (Private ACR)",
+      "togaf_domain": "Technology",
+      "category": "Container Supply Chain",
+      "vendor_or_service": "Azure Container Registry",
+      "plane": "Platform / Ops Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-005"
+      ],
+      "work_packages": [
+        "WP-01",
+        "WP-02",
+        "WP-03"
+      ],
+      "private_endpoint_ips": 1,
+      "residency": "Canada Central",
+      "owner": "Platform Ops Team",
+      "notes": "az acr import pinned images; public registries blocked"
+    },
+    {
+      "id": "TECH-019",
+      "name": "Azure Monitor / App Insights (OpenTelemetry)",
+      "togaf_domain": "Technology",
+      "category": "Observability & FinOps",
+      "vendor_or_service": "Azure Monitor",
+      "plane": "Control / Observability Plane",
+      "status": "target",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-02",
+        "WP-03",
+        "WP-04"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central",
+      "owner": "Platform Ops Team",
+      "notes": "W3C traceparent across A2A/MCP, span links for Service Bus, pseudonymous IDs only (no raw PII)"
+    },
+    {
+      "id": "TECH-020",
+      "name": "Microsoft Defender for Cloud / XDR for AI & Purview",
+      "togaf_domain": "Technology",
+      "category": "Threat Protection & Audit",
+      "vendor_or_service": "Microsoft Defender / Purview",
+      "plane": "Security / Governance Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2",
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-008"
+      ],
+      "work_packages": [
+        "WP-03",
+        "WP-06"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central / Entra Geo",
+      "owner": "OCIO Security Team",
+      "notes": "Verify real-time blocking parity for Foundry Hosted Agents & Purview public scope"
+    },
+    {
+      "id": "TECH-021",
+      "name": "Microsoft Copilot Studio (Zone 3 Internal Only)",
+      "togaf_domain": "Application",
+      "category": "Internal Employee Agent",
+      "vendor_or_service": "Microsoft Copilot Studio",
+      "plane": "Zone 3 Internal",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 3"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-009"
+      ],
+      "work_packages": [
+        "WP-06"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada / M365 Tenant",
+      "owner": "Ministry Internal Teams",
+      "notes": "Restricted to Zone 3 M365/Teams; uses 1-Turn Swagger 2.0 connectors (Deny-Fabric-Capacity)"
+    }
+  ]
+}

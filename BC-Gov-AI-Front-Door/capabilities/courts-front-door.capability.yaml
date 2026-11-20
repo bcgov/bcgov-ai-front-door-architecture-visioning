@@ -1,0 +1,38 @@
+apiVersion: bcgov.ai/v1alpha1
+kind: AgentCapability
+metadata:
+  id: justice.courts.front-door
+  name: Courts Front Door
+  owner: Court Services Branch
+  version: 0.1.0
+  status: draft
+discovery:
+  description: >
+    Routes requests concerning BC courts, court processes, cases, forms,
+    filing, hearings, and related justice services to an approved court
+    capability. Use after the provincial front door identifies a court matter.
+  intents:
+    - understand court papers or a court process
+    - find court forms or filing information
+    - identify the appropriate BC court service
+  exclusions:
+    - provide legal advice
+    - law-enforcement emergencies
+    - non-BC jurisdictions
+  jurisdictions:
+    province: BC
+  audiences: [public]
+  languages: [en-CA]
+  parentRegistry: agent://bcgov
+policy:
+  classification: PUBLIC
+  authentication: anonymous
+  minimumIdentityAssurance: none
+  approvalStatus: draft
+invocation:
+  protocol: a2a
+  endpoint: agent://justice.courts.front-door
+  instructions: ./courts-front-door-AGENT.md
+assurance:
+  escalation: human://court-services
+  lastReviewed: 2026-11-19

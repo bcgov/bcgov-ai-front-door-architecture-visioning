@@ -1,0 +1,69 @@
+flowchart TB
+    %% ── 1. Runtime Discovery Data ──
+    subgraph DiscoveryData["1. Runtime Discovery Data (Git → Signed Bundle → Search)"]
+        direction LR
+        GitOps["<b>GitOps CI/CD Pipeline</b><br/>Schema Check + Key Vault Asymmetric JWS"]
+        BlobMan[("<b>Azure Storage (Blob)</b><br/>Immutable Signed Release Bundles<br/>& Monotonic Revocation List (crl_seq)")]
+        SearchCap[("<b>Azure AI Search</b><br/>Semantic Capability Index<br/>(Compact Level-1 Metadata)")]
+        CosmosReg[("<b>Azure Cosmos DB (Stage 2+)</b><br/>Dynamic Health & Approval (/domain_id)")]
+
+        GitOps --> BlobMan --> SearchCap
+        GitOps -. "Stage 2+" .-> CosmosReg
+    end
+
+    %% ── 2. Authoritative Knowledge & Vector DBs ──
+    subgraph KnowledgeData["2. Authoritative Knowledge & Vector DBs (Separate Services per Zone)"]
+        direction LR
+        SearchZ1[("<b>Azure AI Search — Zone 1</b><br/>Courts, Housing & Benefits Indexes")]
+        SearchZ2[("<b>Azure AI Search — Zone 2</b><br/>Deterministic sub Filter Proxy")]
+        SearchZ3[("<b>Azure AI Search — Zone 3</b><br/>Internal Employee & Protected B")]
+    end
+
+    %% ── 3. Versioned Instructions & Contracts ──
+    subgraph InstructionData["3. Versioned Instructions & Contracts"]
+        BlobStore[("<b>Azure Storage (Blob)</b><br/>Asymmetrically Signed AGENT.md,<br/>SKILL.md & Rule Data")]
+    end
+
+    %% ── 4. Runtime State ──
+    subgraph RuntimeState["4. Single-Source Session, Task & Escalation State"]
+        direction LR
+        FoundryState["<b>Foundry Agent Service</b><br/>Conversation/Thread State<br/>(Zone 1 Zero-Retention Opt-Out)"]
+        CosmosTask[("<b>Azure Cosmos DB (Stage 2+ Zone 2)</b><br/>Task & Idempotency Store (/task_id)")]
+        SBQueue[("<b>Azure Service Bus (Zone 2+ Only)</b><br/>Consented Escalation Envelopes")]
+    end
+
+    %% ── 5. Governance, Identity & Telemetry ──
+    subgraph GovTelemetry["5. Governance, Identity & Telemetry Data (Out-of-Band)"]
+        direction LR
+        EntraDir[("<b>Microsoft Entra ID / Agent ID</b><br/>1 Blueprint/Zone + Domain AgentIdentity")]
+        A365Reg[("<b>Microsoft Agent 365 (WP-06)</b><br/>Inventory & Risk (Entra Geo FOIPPA Check)")]
+        MonLogs[("<b>Azure Monitor / Purview</b><br/>W3C OTel Traces (Canada Central, No Raw PII)")]
+    end
+
+    %% ── Cross-Layer Flows ──
+    GitOps --> BlobStore
+    GitOps -. "WP-06 Sync" .-> A365Reg
+
+    DiscoveryData -. "Never grants access;<br/>filtered by policy" .- KnowledgeData
+    EntraDir -. "Zone 1/2/3 Boundary" .-> KnowledgeData
+    KnowledgeData --> MonLogs
+    RuntimeState --> MonLogs
+
+    %% ── Styling ──
+    classDef discovery fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef knowledge fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef instruction fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef runtime fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef gov fill:#F4F6F7,stroke:#5D6D7E,stroke-width:1.5px,color:#212F3C
+
+    class GitOps,BlobMan,SearchCap,CosmosReg discovery
+    class SearchZ1,SearchZ2,SearchZ3 knowledge
+    class BlobStore instruction
+    class FoundryState,CosmosTask,SBQueue runtime
+    class EntraDir,A365Reg,MonLogs gov
+
+    style DiscoveryData fill:#F8FBFE,stroke:#85C1E9,stroke-width:1px
+    style KnowledgeData fill:#F6FCF8,stroke:#82E0AA,stroke-width:1px
+    style InstructionData fill:#FBF8FD,stroke:#C39BD3,stroke-width:1px
+    style RuntimeState fill:#FEFDF5,stroke:#F7DC6F,stroke-width:1px
+    style GovTelemetry fill:#F8F9F9,stroke:#AEB6BF,stroke-width:1px

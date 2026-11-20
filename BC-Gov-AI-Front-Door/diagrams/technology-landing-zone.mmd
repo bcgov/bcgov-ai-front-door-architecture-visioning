@@ -1,0 +1,111 @@
+flowchart TB
+    %% Edge / Public Ingress
+    subgraph Edge["Public Ingress & Edge"]
+        direction LR
+        Internet["<b>Public Internet</b><br/>Citizens &amp; External AI Agents"]
+        AFD["<b>Azure Front Door Premium + WAF + DDoS</b><br/>10s Probes, Log Scrubbing, Tier A/B Routes"]
+        Internet --> AFD
+    end
+
+    %% Azure Landing Zone
+    subgraph LandingZone["BC Gov OCIO Azure Landing Zone (Canada Central / East DR)"]
+        subgraph HubVNet["vWAN / Hub VNet (Platform-Managed)"]
+            direction LR
+            Firewall["<b>Azure Firewall / NVA</b><br/>&amp; Hub DNS Resolver"]
+            ER["<b>ExpressRoute / 3PG Gateway</b>"]
+        end
+
+        subgraph SpokeZ1["Zone 1 Spoke VNet (*-vwan-spoke, Private Subnets + Atomic NSGs)"]
+            ACA_Z1["<b>ACA Dedicated Workload Profile</b><br/>Web App Confidential BFF + Front Door MAF"]
+            APIM_Z1["<b>Spoke APIM Z1</b><br/>AI Gateway /mcp &amp; Edge /a2a"]
+            Foundry_Z1["<b>Microsoft Foundry Project (Z1)</b>"]
+            Search_Z1[("<b>Azure AI Search (Z1)</b><br/>PE")]
+            Blob_Z1[("<b>Storage Z1 (Signed Bundles)</b><br/>PE")]
+            KV_Z1["<b>Key Vault Z1</b><br/>PE"]
+            Func_Z1["<b>Warm MCP Functions</b><br/>minInstances &gt;= 1 — PE"]
+            CSafe_Z1["<b>Content Safety (Prompt Shields)</b><br/>PE"]
+            ACR_Z1["<b>Private ACR</b><br/>PE"]
+        end
+
+        subgraph SpokeZ2["Zone 2 Spoke VNet (Authenticated Citizen — Separate Zone Boundary)"]
+            ACA_Z2["<b>Zone 2 Web BFF / Route</b>"]
+            APIM_Z2["<b>Spoke APIM Z2</b><br/>RFC 8693 + /mcp"]
+            Foundry_Z2["<b>Microsoft Foundry Project (Z2)</b>"]
+            Search_Z2[("<b>Azure AI Search (Z2)</b><br/>PE")]
+            Cosmos_Z2[("<b>Cosmos DB Z2</b><br/>Tasks / Idempotency — PE")]
+            SB_Z2["<b>Service Bus Z2</b><br/>PE"]
+            KV_Z2["<b>Key Vault Z2</b><br/>PE"]
+        end
+
+        subgraph SpokeZ3["Zone 3 Dedicated Subscription & Spoke VNet (Protected B / Internal)"]
+            Foundry_Z3["<b>Microsoft Foundry Project (Z3)</b>"]
+            CS_Z3["<b>Copilot Studio (M365/Teams)</b><br/>via 1-Turn Swagger 2.0 Connector"]
+            Search_Z3[("<b>Azure AI Search (Z3)</b><br/>PE")]
+        end
+
+        subgraph PlatformShared["Shared Platform Security, Failover & Telemetry"]
+            direction LR
+            Fallback[("<b>WORM-Locked Static Fallback ($web)</b><br/>Canada Central &amp; East (AFD Private Link)")]
+            SecKV["<b>Isolated Platform Security Key Vault HSM</b><br/>Asymmetric Signing &amp; Kill-Switch CRL"]
+            Mon["<b>Azure Monitor + Defender for Cloud</b><br/>XDR for AI"]
+        end
+    end
+
+    %% On-Premises
+    OnPrem["<b>BC Gov On-Premises &amp; OpenShift Private Cloud</b><br/>Emerald / Silver IMIT 6.13 SDN Zones"]
+
+    %% Identity & Control Plane
+    subgraph IdentityGov["Entra & Microsoft Control Plane"]
+        direction LR
+        ExtID["<b>Entra External ID</b><br/>Federated to BC Services Card"]
+        EntraBP["<b>Entra Agent ID Blueprints</b><br/>1 Blueprint/Zone + Domain AgentIdentity"]
+        A365["<b>Microsoft Agent 365 + Purview</b><br/>Out-of-Band Governance — WP-06"]
+    end
+
+    %% Zone 1 Flows
+    AFD -- "Private Link" --> ACA_Z1
+    AFD -- "Private Link (A2A/MCP)" --> APIM_Z1
+    AFD -- "Private Link (<= 30s Failover)" --> Fallback
+    ACA_Z1 --> Foundry_Z1
+    APIM_Z1 --> Foundry_Z1
+    Foundry_Z1 -- "Private Endpoint" --> Search_Z1 & Blob_Z1 & CSafe_Z1
+    Foundry_Z1 -- "VNet / PE" --> APIM_Z1 --> Func_Z1
+    APIM_Z1 --> ER --> OnPrem
+
+    %% Zone 2 Flows
+    AFD -- "Private Link (Zone 2)" --> ACA_Z2
+    ACA_Z2 --> APIM_Z2 --> Foundry_Z2
+    Foundry_Z2 -- "Private Endpoint" --> Search_Z2 & Cosmos_Z2 & SB_Z2
+
+    %% Identity, Security & Governance Flows
+    ExtID -. "OIDC PKCE + RFC 8693 (WP-05)" .-> ACA_Z2
+    EntraBP -. "Exact AgentIdentity oid" .-> APIM_Z1 & APIM_Z2
+    SecKV -. "Pinned PubKey + <= 60s CRL" .-> ACA_Z1 & APIM_Z1 & APIM_Z2
+    Mon -. "W3C OTel & Threat Protection" .-> SpokeZ1 & SpokeZ2 & SpokeZ3
+    A365 -. "Out-of-Band (WP-06)" .-> Foundry_Z1 & Foundry_Z2 & Foundry_Z3
+
+    %% Styling
+    classDef edge fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef hub fill:#F4F6F7,stroke:#5D6D7E,stroke-width:1.5px,color:#212F3C
+    classDef z1 fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef z2 fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef z3 fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef sec fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,color:#78281F
+    classDef gov fill:#EBF5FB,stroke:#5499C7,stroke-width:1.5px,color:#1B4F72
+
+    class Internet,AFD edge
+    class Firewall,ER,OnPrem hub
+    class ACA_Z1,APIM_Z1,Foundry_Z1,Search_Z1,Blob_Z1,KV_Z1,Func_Z1,CSafe_Z1,ACR_Z1 z1
+    class ACA_Z2,APIM_Z2,Foundry_Z2,Search_Z2,Cosmos_Z2,SB_Z2,KV_Z2 z2
+    class Foundry_Z3,CS_Z3,Search_Z3 z3
+    class Fallback,SecKV,Mon sec
+    class ExtID,EntraBP,A365 gov
+
+    style Edge fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
+    style LandingZone fill:#FBFCFC,stroke:#808B96,stroke-width:1.5px
+    style HubVNet fill:#F8F9F9,stroke:#AEB6BF,stroke-width:1px
+    style SpokeZ1 fill:#F6FCF8,stroke:#82E0AA,stroke-width:1px
+    style SpokeZ2 fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
+    style SpokeZ3 fill:#FEFDF5,stroke:#F9E79F,stroke-width:1px
+    style PlatformShared fill:#FDF6F6,stroke:#F5B7B1,stroke-width:1px
+    style IdentityGov fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px

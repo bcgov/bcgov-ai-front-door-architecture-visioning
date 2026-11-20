@@ -1,0 +1,50 @@
+apiVersion: bcgov.ai/v1alpha1
+kind: AgentCapability # AgentCapability | ApiCapability | WorkflowCapability | KnowledgeCapability | HumanCapability
+
+metadata:
+  id: ministry.domain.capability
+  name: Human-readable capability name
+  owner: Accountable organization
+  version: 0.1.0
+  status: draft # draft | approved | suspended | deprecated
+
+# Level 1: compact routing metadata
+discovery:
+  description: >
+    What outcome this capability provides and when to use it.
+  intents: []
+  examples: []
+  exclusions: []
+  jurisdictions:
+    province: BC
+  audiences: [public]
+  languages: [en-CA]
+  channels: [web]
+  parentRegistry: agent://bcgov
+
+policy:
+  classification: PUBLIC
+  authentication: anonymous # anonymous | authenticated | employee
+  minimumIdentityAssurance: none
+  environments: [production]
+  approvalStatus: draft
+  consentRequirements: []
+
+invocation:
+  protocol: a2a # conceptual: a2a | mcp | https | human-handoff
+  endpoint: agent://ministry.domain.capability
+  instructions: ./AGENT.md
+  inputSchema: ./schemas/input.json
+  outputSchema: ./schemas/output.json
+  timeoutSeconds: 60
+
+assurance:
+  authoritativeSources: []
+  escalation: human://service-owner
+  evaluationSet: ./evals/routing.jsonl
+  lastReviewed: YYYY-MM-DD
+  nextReview: YYYY-MM-DD
+
+operations:
+  healthEndpoint: https://example.gov.bc.ca/health
+  telemetryClassification: METADATA_ONLY

@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+
+    actor C as Citizen
+
+    box rgb(235, 245, 251) Entry & Guardrails
+        participant FD as BC.Gov Front Door<br/>(Hosted / ACA)
+        participant Shields as Prompt Shields<br/>& Sanitizer
+    end
+
+    box rgb(234, 250, 241) Discovery & Knowledge
+        participant Reg as Capability Index<br/>(Azure AI Search)
+    end
+
+    box rgb(245, 238, 248) Specialist & Tools
+        participant SC as Small Claims Specialist<br/>(Leaf Agent)
+        participant GW as Spoke APIM<br/>MCP Gateway (/mcp)
+    end
+
+    box rgb(253, 237, 236) Human Escalation
+        participant H as Human Route<br/>(Deep-Link / Clicklaw)
+    end
+
+    rect rgb(248, 251, 254)
+        Note right of C: 1. Ingress, Safety Scan & Routing
+        C->>FD: "My contractor took $8,000 and never finished my deck."
+        FD->>Shields: Scan userPrompt (fail-closed on injection)
+        Shields-->>FD: Pass (clean prompt)
+        FD->>Reg: Semantic search (compact Level-1 manifests, top-k=5)
+        Reg-->>FD: Courts + Small Claims manifest (bc.gov.courts.small-claims)
+        Note over FD: Deterministic rule node<br/>$8,000 exceeds $5,000 CRT limit → Small Claims ($5k–$35k)
+    end
+
+    rect rgb(251, 248, 253)
+        Note right of FD: 2. Skill Verification & A2A Handoff
+        FD->>FD: Pre-load SKILL.md from Blob<br/>Verify Key Vault JWS + ≤ 30s CRL in-process
+        FD->>SC: Typed A2A v1.0 handoff<br/>(≤ 2 LLM hops, budget, traceparent, pre-loaded SKILL.md)
+    end
+
+    rect rgb(254, 253, 245)
+        Note right of Reg: 3. Grounding, Sanitization & MCP Tool Call
+        SC->>Reg: Retrieve authoritative Small Claims Rules & fee schedule chunks
+        Reg-->>SC: Authoritative RAG chunks
+        SC->>Shields: Scan retrieved RAG chunks + tool text (documents)
+        Shields-->>SC: Pass (sanitized context)
+        SC->>GW: Call approved MCP tool (estimate_filing_fee)<br/>with AgentIdentity + ≤ 15s CRL check
+        GW-->>SC: Deterministic fee + form checklist
+    end
+
+    alt Legal Advice Requested / Low Confidence / Boundary Trigger
+        SC-->>FD: Refused advice boundary + warm deep-link<br/>+ citizen-carried summary (no Zone 1 PII in Service Bus)
+        FD-->>C: Warm handoff to Court Registry / Clicklaw / Justice Access Centre
+        C->>H: Follows deep-link with carried summary
+    else Standard Guidance
+        SC-->>FD: Grounded guidance + authoritative citations + disclaimer
+        FD-->>C: Clear guidance with citations & required legal-info disclaimer
+    end

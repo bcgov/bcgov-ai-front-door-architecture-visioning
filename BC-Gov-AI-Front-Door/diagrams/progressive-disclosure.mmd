@@ -1,0 +1,11 @@
+flowchart LR
+    A["1. Compact capability manifest\n(AI Search top-k, exclusions, advice triggers)"] --> B{"Eligible and confident?"}
+    B -- "no / ambiguous" --> X["Clarify, static fallback directory, or deep-link escalate"]
+    B -- "yes" --> C["2. Pre-load & verify SKILL.md in-process\n(Key Vault JWS + <=30s monotonic CRL)"]
+    C --> D["3. Load applicable references\n(Prompt Shields scanned RAG chunks)"]
+    D --> E["4. Expose scoped MCP tools\n(Spoke APIM /mcp, <=15s CRL check)"]
+    E --> F["5. Execute and validate\n(HITL gate for Zone 2 writes)"]
+    F --> G["Return result\n(provenance, disclaimer, outcome taxonomy)"]
+
+    P["Deterministic policy & rule filter\n(trust zone, claim_type, thresholds, approval)"] -. "before semantic ranking" .-> B
+    H["Human service (Deep-link Z1 / Service Bus Z2+)"] -. "advice boundary, uncertainty, failure" .-> X

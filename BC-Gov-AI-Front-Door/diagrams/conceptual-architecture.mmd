@@ -1,0 +1,91 @@
+flowchart TB
+    %% ── 1. Public & Authenticated Callers ──
+    subgraph PublicZone["1. Trust Zone 1 & 2: Public / Authenticated Citizen & External Agents"]
+        direction LR
+        Citizen["<b>Citizen or Business</b><br/>Web / Mobile / Accessibility"]
+        ExtAgent["<b>External Citizen AI Agents</b><br/>Grok, Muse, Duet, Autopilot, etc."]
+        IdP["<b>BC Services Card / Entra External ID</b><br/>OIDC"]
+    end
+
+    %% ── 2. Runtime Request Path ──
+    subgraph RequestPath["2. Runtime Request Path (Data & Integration Plane)"]
+        Edge["<b>Edge Gateway</b><br/>WAF / DDoS / Rate Limit"]
+        FrontDoor["<b>BC.Gov Front Door Orchestrator</b><br/>Hybrid: Rules + Semantic + LLM Fallback"]
+        Registry[("<b>Runtime Capability Registry</b><br/>Semantic Index + Signed Manifests")]
+
+        subgraph Domains["Federated Domain Scopes (Rule / Registry Nodes)"]
+            direction LR
+            Courts["<b>Courts Domain</b><br/>Provincial, Supreme, Appeal, CRT"]
+            Housing["<b>Housing Domain</b><br/>Residential Tenancy (RTB)"]
+            Benefits["<b>Benefits Domain</b><br/>Income Assistance (SDPR)"]
+        end
+
+        subgraph Specialists["Leaf Specialists & Deterministic Services"]
+            direction LR
+            SmallClaims["<b>Court Specialists</b><br/>Small Claims, Probate (P1–P25), Family, Traffic"]
+            DetForm["<b>Deterministic</b><br/>Threshold Rules / Forms / APIs"]
+            Human["<b>Human Escalation</b><br/>Deep-Link (Z1) / Service Bus (Z2+)"]
+        end
+
+        subgraph Execution["Skills, Tool Gateway & Systems of Record"]
+            direction LR
+            Instructions[("<b>Asymmetrically Signed</b><br/>AGENT.md / SKILL.md & Refs")]
+            ToolGW["<b>MCP & API Tool Gateway</b><br/>Policy, Auth, Allow-List"]
+            Systems[("<b>Ministry Systems of Record</b><br/>CEIS / CSO (Civil/Probate), JUSTIN (Criminal), RTB, SDPR")]
+        end
+    end
+
+    %% ── 3. Governance, Identity & Observability ──
+    subgraph ControlPlane["3. Governance, Identity & Observability Control Plane (Out-of-Band)"]
+        direction LR
+        A365["<b>Microsoft Agent 365</b><br/>Inventory, Ownership, Risk"]
+        Entra["<b>Entra Agent ID</b><br/>1 Blueprint per Trust Boundary"]
+        Sec["<b>Defender for AI & Purview</b><br/>Threat, Audit, DLP"]
+        Obs["<b>OpenTelemetry / Azure Monitor</b><br/>& Eval Pipeline"]
+    end
+
+    %% ── Ingress & Auth ──
+    Citizen --> Edge
+    ExtAgent -- "A2A v1.0 / Governed Ingress" --> Edge
+    Citizen -. "Step-up Auth (Zone 2)" .-> IdP
+    ExtAgent -. "Delegated Consent (Zone 2)" .-> IdP
+
+    %% ── Routing & Federation ──
+    Edge --> FrontDoor
+    FrontDoor <--> Registry
+    FrontDoor -- "A2A v1.0" --> Courts
+    FrontDoor -- "A2A v1.0" --> Housing
+    FrontDoor -- "A2A v1.0" --> Benefits
+
+    %% ── Domain Delegation & Execution ──
+    Courts --> SmallClaims
+    Courts --> DetForm
+    Courts --> Human
+    SmallClaims --> Instructions
+    SmallClaims -- "Streamable HTTP /mcp" --> ToolGW --> Systems
+
+    %% ── Out-of-Band Governance ──
+    FrontDoor -. "Governs, Attests & Monitors<br/>(Out-of-Band)" .-> A365
+    Registry -.-> A365
+    ToolGW -.-> Sec
+    Systems -.-> Obs
+
+    %% ── Styling ──
+    classDef experience fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
+    classDef routing fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
+    classDef domain fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
+    classDef action fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
+    classDef control fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,color:#78281F
+
+    class Citizen,ExtAgent,IdP,Edge experience
+    class FrontDoor,Registry routing
+    class Courts,Housing,Benefits,SmallClaims,DetForm domain
+    class Instructions,ToolGW,Systems,Human action
+    class A365,Entra,Sec,Obs control
+
+    style PublicZone fill:#F8FBFE,stroke:#AED6F1,stroke-width:1.5px,color:#1B4F72
+    style RequestPath fill:#FBFCFC,stroke:#808B96,stroke-width:1.5px,color:#212F3C
+    style Domains fill:#FEFDF5,stroke:#F9E79F,stroke-dasharray:4 4,color:#7D6608
+    style Specialists fill:#FEFDF5,stroke:#F9E79F,stroke-dasharray:4 4,color:#7D6608
+    style Execution fill:#F6FCF8,stroke:#82E0AA,stroke-dasharray:4 4,color:#145A32
+    style ControlPlane fill:#FDF6F6,stroke:#F5B7B1,stroke-width:1.5px,color:#78281F
