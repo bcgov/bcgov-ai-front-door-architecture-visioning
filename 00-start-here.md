@@ -52,13 +52,13 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 - [Agent rules & invariants](AGENTS.md) — repository conventions and non-negotiable constraints
 - [Vision](01-vision.md)
 - [Current architecture](02-architecture.md) (executive hub, with TOGAF BDAT domain views, [contracts-v0.md](architecture/contracts-v0.md), and [architecture-registry.json](architecture/architecture-registry.json) under `architecture/`)
-- [Architecture decisions](03-architecture-decisions.md)
+- [Architecture decisions](adrs/README.md)
 - [Implementation plan](implementation-plan.md) & [TOGAF work packages](work-packages/README.md)
 - [Open questions](04-open-questions.md)
 - [Three-domain MVP](05-mvp-three-domains.md)
 - [Architecture principles](06-architecture-principles.md)
 - [Diagrams](diagrams/README.md)
-- [Capability contract examples](capabilities/README.md)
+- [Capability contract examples](contracts/README.md)
 - [Research notes](research/README.md)
 - [Historical lineage](history/README.md)
 - [Shared source material](source-material/README.md)
@@ -69,4 +69,4 @@ Use this file as the authoritative entry point and follow links only as needed. 
 
 > Use `00-start-here.md` as the authoritative context. We are iterating the architecture, not starting over. Read only the linked artifacts needed for this question. When we reach a durable conclusion, update the appropriate architecture, decision, diagram, or research file.
 
-Keep current beliefs in `02-architecture.md`, rationale in `03-architecture-decisions.md`, unresolved work in `04-open-questions.md`, and provenance in `history/`.
+Keep current beliefs in `02-architecture.md`, rationale in `adrs/README.md`, unresolved work in `04-open-questions.md`, and provenance in `history/`.

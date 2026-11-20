@@ -71,13 +71,13 @@ To avoid loading every ministry's instructions, forms, and tools into top-level 
 | [00-start-here.md](00-start-here.md) | Authoritative workspace entry point |
 | [01-vision.md](01-vision.md) | Problem statement, desired citizen/agent experience, outcomes, guardrails |
 | [02-architecture.md](02-architecture.md) | Executive architecture hub & links to TOGAF BDAT views |
-| [03-architecture-decisions.md](03-architecture-decisions.md) | Architecture Decision Records (`ADR-001` through `ADR-015`) |
+| [adrs/README.md](adrs/README.md) | Architecture Decision Records (`ADR-001` through `ADR-015`) |
 | [04-open-questions.md](04-open-questions.md) | Open privacy, legal, licensing, and technical spike questions |
 | [05-mvp-three-domains.md](05-mvp-three-domains.md) | Initial 3-domain MVP scope (Courts, Housing/RTB, Benefits/SDPR) |
 | [06-architecture-principles.md](06-architecture-principles.md) | Nine authoritative architectural principles |
 | [architecture/](architecture) | TOGAF BDAT domain docs, `contracts-v0.md`, `technology-catalog.md`, `architecture-registry.json` |
 | [diagrams/](diagrams) | Ten editable Mermaid (`.mmd`) architecture and sequence diagrams |
-| [capabilities/](capabilities) | Conceptual YAML capability manifests and typed handoff examples |
+| [contracts/](contracts) | Conceptual YAML capability manifests and typed handoff examples |
 | [implementation-plan.md](implementation-plan.md) | TOGAF ADM delivery stages & [work-packages/](work-packages/README.md) (`WP-01`–`WP-06`) |
 | [research/](research/README.md) | Microsoft/Azure capability research, protocol notes, and assurance references |
 | [history/](history/README.md) | Preserved architectural lineage and [source-material/](source-material/README.md) |

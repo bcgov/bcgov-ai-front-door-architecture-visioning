@@ -1,7 +1,7 @@
 # Multi-Persona Architecture Review Synthesis (4 Pro Subagents)
 
 **Personas:** Security Auditor • Red Team Reviewer • Compliance Reviewer • Performance Analyst  
-**Scope:** `00-start-here.md`–`06-architecture-principles.md`, `architecture/*`, `implementation-plan.md`, `work-packages/README.md`, `diagrams/*`, `capabilities/*`, and `AGENTS.md`.
+**Scope:** `00-start-here.md`–`06-architecture-principles.md`, `architecture/*`, `adrs/*`, `implementation-plan.md`, `work-packages/README.md`, `diagrams/*`, `contracts/*`, and `AGENTS.md`.
 
 ---
 

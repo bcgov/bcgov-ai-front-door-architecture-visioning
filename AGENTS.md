@@ -6,14 +6,14 @@ Architecture workbench for the BC Government AI Front Door: Markdown specificati
 ## Architecture & Layout
 High-level architectural pointers. For full layout and maintenance rules, see [00-start-here.md](00-start-here.md) and [MANIFEST.md](MANIFEST.md).
 - Current target architecture and TOGAF BDAT views: [02-architecture.md](02-architecture.md)
-- Architecture Decision Records (ADR-001 to ADR-015): [03-architecture-decisions.md](03-architecture-decisions.md)
+- Architecture Decision Records (ADR-001 to ADR-015): [adrs/README.md](adrs/README.md)
 - Implementation plan & TOGAF work packages: [implementation-plan.md](implementation-plan.md) • [work-packages/README.md](work-packages/README.md)
 - Editable Mermaid source diagrams: [diagrams/README.md](diagrams/README.md)
-- Capability manifest and handoff examples: [capabilities/README.md](capabilities/README.md)
+- Capability manifest and handoff examples: [contracts/README.md](contracts/README.md)
 
 ## Core Commands
 Documentation-only repository; validate syntax and links before finalizing edits:
-- Validate YAML manifests: `python -c "import yaml, glob; [yaml.safe_load(open(f)) for f in glob.glob('capabilities/*.yaml')]"`
+- Validate YAML manifests: `python -c "import yaml, glob; [yaml.safe_load(open(f)) for f in glob.glob('contracts/*.yaml')]"`
 - Render/check Mermaid diagrams: `npx -y @mermaid-js/mermaid-cli -i <diagram.mmd> -o <out.svg>`
 
 ## Non-Negotiable Rules / Invariants

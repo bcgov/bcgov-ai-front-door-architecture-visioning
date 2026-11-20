@@ -20,7 +20,7 @@
 
 ## Registry and protocol design
 
-- Aligning `capabilities/*.yaml` examples to `contracts-v0.md` and reconciling capability ID namespaces.
+- Aligning `contracts/*.yaml` examples to `contracts-v0.md` and reconciling capability ID namespaces.
 - Health, approval, version, rollback, deprecation, and incident states.
 - Contract compatibility with MCP, A2A, OpenAPI, and existing service catalogues.
 - How a human service advertises availability and handoff expectations.

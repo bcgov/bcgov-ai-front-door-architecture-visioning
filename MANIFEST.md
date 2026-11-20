@@ -5,7 +5,7 @@
 - `00-start-here.md`
 - `01-vision.md`
 - `02-architecture.md` — executive architecture hub linking to TOGAF BDAT domain views, `contracts-v0.md`, `technology-catalog.md`, and `architecture-registry.json` under `architecture/`
-- `03-architecture-decisions.md`
+- `adrs/README.md`
 - `04-open-questions.md`
 - `05-mvp-three-domains.md`
 - `06-architecture-principles.md` — explicit core principles
@@ -18,7 +18,7 @@ Ten editable Mermaid diagrams under `diagrams/` (including TOGAF Data, Informati
 
 ## Contracts
 
-Six conceptual YAML/Markdown examples under `capabilities/`.
+Six conceptual YAML/Markdown examples under `contracts/`.
 
 ## Research
 
@@ -32,7 +32,7 @@ Architectural lineage under `history/`; original shared skill and four images un
 
 - Keep `00-start-here.md` short and authoritative.
 - Put current-state architecture in `02-architecture.md`.
-- Record durable rationale in `03-architecture-decisions.md`.
+- Record durable rationale in `adrs/README.md`.
 - Move answered questions out of `04-open-questions.md`.
 - Preserve old designs under `history/`; do not silently rewrite provenance.
 - Validate Mermaid, YAML, links, product names, and official references before formal publication.

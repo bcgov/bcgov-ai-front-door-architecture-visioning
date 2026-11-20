@@ -12,7 +12,7 @@
     "bytes": 5759
   },
   {
-    "path": "03-architecture-decisions.md",
+    "path": "adrs/README.md",
     "bytes": 3895
   },
   {
@@ -32,31 +32,31 @@
     "bytes": 1064
   },
   {
-    "path": "capabilities/README.md",
+    "path": "contracts/README.md",
     "bytes": 723
   },
   {
-    "path": "capabilities/bcgov-front-door.capability.yaml",
+    "path": "contracts/bcgov-front-door.capability.yaml",
     "bytes": 1084
   },
   {
-    "path": "capabilities/capability-manifest.template.yaml",
+    "path": "contracts/capability-manifest.template.yaml",
     "bytes": 1371
   },
   {
-    "path": "capabilities/courts-front-door.capability.yaml",
+    "path": "contracts/courts-front-door.capability.yaml",
     "bytes": 1112
   },
   {
-    "path": "capabilities/handoff-envelope.example.yaml",
+    "path": "contracts/handoff-envelope.example.yaml",
     "bytes": 1188
   },
   {
-    "path": "capabilities/small-claims-AGENT.example.md",
+    "path": "contracts/small-claims-AGENT.example.md",
     "bytes": 1870
   },
   {
-    "path": "capabilities/small-claims.capability.yaml",
+    "path": "contracts/small-claims.capability.yaml",
     "bytes": 1514
   },
   {
