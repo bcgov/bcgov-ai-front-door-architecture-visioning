@@ -29,3 +29,16 @@ Documentation-only repository; validate syntax and links before finalizing edits
 - Read [04-open-questions.md](04-open-questions.md) when scoping architecture reviews, privacy/legal checks, or research tasks.
 - Read [05-mvp-three-domains.md](05-mvp-three-domains.md) when planning the 3-day prototype or Zone 1 production pilot.
 - Read [research/external/bc_gov_ai_front_door_architecture_research.md](research/external/bc_gov_ai_front_door_architecture_research.md) when verifying Microsoft/Azure service capabilities and constraints.
+
+## Companion Skill Repositories & Skill Evolution Routine
+This project is also used to refine and improve strategic planning, architecture development, and agent skills in two sibling repositories located one level up (`../`):
+- `../strategic-planning-workbench/` — strategic planning and architecture development plugins/skills (see `../strategic-planning-workbench/INSTALL.md`)
+- `../agent-plugins-skills/` — companion agent plugins and skills (see `../agent-plugins-skills/INSTALL.md`)
+
+When work here reveals improvements needed in a skill, plugin, script, asset, or reference in either companion repo, follow this routine:
+1. In the target companion repo, create a new feature branch (`git checkout -b <feature-branch>`).
+2. Implement and validate the changes to the skill/plugin, scripts, assets, or references.
+3. Commit and push the feature branch to `origin`.
+4. Open a pull request and merge it into `main`.
+5. Switch back to `main`, run `git pull origin main`, and delete the feature branch.
+6. At the very end, run the global `apm install` targeting `claude`, `agy`, `codex`, and `copilot` as documented in that repo's `INSTALL.md`.
