@@ -64,6 +64,6 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 
 Use this file as the authoritative entry point and follow links only as needed. A useful opening prompt is:
 
-> Use `BC-Gov-AI-Front-Door/00-start-here.md` as the authoritative context. We are iterating the architecture, not starting over. Read only the linked artifacts needed for this question. When we reach a durable conclusion, update the appropriate architecture, decision, diagram, or research file.
+> Use `00-start-here.md` as the authoritative context. We are iterating the architecture, not starting over. Read only the linked artifacts needed for this question. When we reach a durable conclusion, update the appropriate architecture, decision, diagram, or research file.
 
 Keep current beliefs in `02-architecture.md`, rationale in `03-architecture-decisions.md`, unresolved work in `04-open-questions.md`, and provenance in `history/`.
