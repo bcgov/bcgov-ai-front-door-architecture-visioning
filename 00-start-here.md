@@ -47,6 +47,9 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 
 ## Start here
 
+- [README](README.md) — GitHub landing page
+- [Repository architecture overview](architecture.md) — high-level planes, invariants, and repository map
+- [Agent rules & invariants](AGENTS.md) — repository conventions and non-negotiable constraints
 - [Vision](01-vision.md)
 - [Current architecture](02-architecture.md) (executive hub, with TOGAF BDAT domain views, [contracts-v0.md](architecture/contracts-v0.md), and [architecture-registry.json](architecture/architecture-registry.json) under `architecture/`)
 - [Architecture decisions](03-architecture-decisions.md)
