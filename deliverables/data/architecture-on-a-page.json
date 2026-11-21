@@ -3,18 +3,18 @@
   "org_trail": "Government of British Columbia • Architecture Workbench",
   "status": "Target workbench (WP-01B ACA/MAF verified)",
   "date": "2026-11-21",
-  "hypothesis": "Centralized governance, federated discovery, progressive disclosure — Know (Deterministic) -> Decide (Decision 1.1) -> Reason (MAF Agent + LLM).",
+  "hypothesis": "Centralized governance, federated discovery, progressive disclosure — [Know -> Decide -> Reason](technology-profiles.html#know-decide-reason) (Deterministic -> [Decision 1.1](technology-profiles.html#decision-1-1) -> [MAF 1.0](technology-profiles.html#maf-1-0) Agent).",
   "invariants": "Deterministic by default; A2A v1.0 for agent delegation; MCP over Streamable HTTP (/mcp) via APIM; trust zones enforced in infrastructure, never prompts; runtime discovery separate from Agent 365.",
   "planes": [
     {
       "title": "1. Experience & Ingress",
       "color": "#013366",
-      "items": ["BC.Gov Web App (ACA)", "External A2A / MCP Ingress", "Azure Front Door + WAF + WORM Static Fallback"]
+      "items": ["BC.Gov Web App ([ACA](technology-profiles.html#hosting-profiles))", "External A2A / MCP Ingress", "Azure Front Door + WAF + WORM Static Fallback"]
     },
     {
       "title": "2. Orchestration & Discovery",
       "color": "#1E5189",
-      "items": ["MAF 1.0 (ACA Plan B live -> Foundry Hosted)", "Decision 1.1 pre/post switchboard (WP-01A)", "Signed SKILL.md + step-rules.json bundles"]
+      "items": ["[MAF 1.0](technology-profiles.html#maf-1-0) ([ACA Plan B live -> Foundry Hosted](technology-profiles.html#hosting-profiles))", "[Decision 1.1](technology-profiles.html#decision-1-1) pre/post switchboard (WP-01A)", "Signed SKILL.md + step-rules.json bundles"]
     },
     {
       "title": "3. Tools & Delegation",
@@ -41,10 +41,10 @@
   ],
   "adr_summary": "ADR-001 to ADR-015 govern federated discovery, progressive disclosure, A2A vs. MCP boundaries, Key Vault signing, and Zone 1/2/3 isolation.",
   "work_packages": [
-    { "id": "WP-01 (Active)", "summary": "Contracts v0 & /24 IP budget", "committed": true },
-    { "id": "WP-01A (Gate)", "summary": "AI Services Hub enablement & Decision 1.1", "committed": false },
-    { "id": "WP-01B (Verified)", "summary": "Small Claims V2 MAF 1.0 live on ACA Plan B", "committed": true },
-    { "id": "WP-02 (Gate)", "summary": "3-day Stage 0 spike (Q1-Q6)", "committed": false },
+    { "id": "WP-01 (Active)", "summary": "Contracts v0 & /24 IP budget", "committed": true, "href": "poc-implementation-plan.html" },
+    { "id": "WP-01A (Gate)", "summary": "[AI Services Hub](technology-profiles.html#ai-services-hub) & [Decision 1.1](technology-profiles.html#decision-1-1)", "committed": false, "href": "technology-profiles.html#ai-services-hub" },
+    { "id": "WP-01B (Verified)", "summary": "Small Claims V2 [MAF 1.0](technology-profiles.html#maf-1-0) live on [ACA](technology-profiles.html#hosting-profiles)", "committed": true, "href": "diagrams/aca-maf-plan-b-alz-deployment.html" },
+    { "id": "WP-02 (Gate)", "summary": "3-day Stage 0 spike (Q1-Q6)", "committed": false, "href": "poc-implementation-plan.html" },
     { "id": "WP-03 (Gate)", "summary": "Zone 1 public pilot + fallback", "committed": false },
     { "id": "WP-04 (Gate)", "summary": "Deterministic MCP + edge ingress", "committed": false },
     { "id": "WP-05 (Gate)", "summary": "Zone 2 BCSC OBO spike + pilot", "committed": false },

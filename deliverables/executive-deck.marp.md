@@ -50,25 +50,25 @@ Citizens experience life events and goals, not ministry org charts.
 - Ministries keep ownership of their own rules, approvals, and specialist services.
 ---
 
-## Know -> Decide -> Reason (portable MAF 1.0 architecture)
+## Know -> Decide -> Reason (portable, deterministic-first AI)
 
 <div class="columns">
 <div>
 
-### Deterministic-first AI (MAF 1.0)
+### Deterministic-first AI (Microsoft Agent Framework)
 
-- Know: Python & step-rules.json enforce formats, choices, FAQs, and legal limits (0 LLM calls)
-- Decide: Microsoft Decision 1.1 routes & evaluates outputs (~123ms, $0 output tokens)
-- Reason: Frontier LLMs handle genuine ambiguity and plain-language nuance only
+- Know: Standard rules enforce formats, valid choices, reviewed answers, and legal limits (no AI calls)
+- Decide: Fast classification (Microsoft Decision 1.1) routes requests and checks draft answers
+- Reason: Generative AI handles genuine ambiguity and plain-language nuance only
 
 </div>
 <div>
 
-### Two hosting profiles, one codebase
+### Two cloud hosting options, one codebase
 
-- ACA + MAF: Proven live in TEST ALZ (WP-01B, 0.144s gate) with full network control
-- Foundry Hosted Agents + MAF: Managed Agent PaaS for future stateful specialists
-- Same core/ capability runs on both—zero rewrite, no early platform lock-in
+- Azure Container Apps: Proven live in B.C. Gov's private Azure Landing Zone with full network control
+- Foundry Hosted Agents: Managed Microsoft agent hosting option for future multi-session services
+- Same ministry capability runs on both—zero rewrite and no early platform lock-in
 
 </div>
 </div>
@@ -102,7 +102,7 @@ Citizens experience life events and goals, not ministry org charts.
 
 | Stage | Focus | Approval gate |
 | --- | --- | --- |
-| Phase 0 | WP-01B ACA+MAF verified live; WP-01A AI Hub gate & 3-day spike (synthetic) | AI Hub & security check |
+| Phase 0 | Small Claims private-cloud prototype verified live; AI Hub & 3-day routing check (synthetic) | AI Hub & security check |
 | Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off |
 | Stage 2 | Guided ministry tasks & governed external AI assistants | Stage 2 privacy & cost tracking |
 | Stage 3 | Signed-in citizen services (BC Services Card) + staff handoff | Identity, legal, & AIA sign-off |

@@ -86,35 +86,35 @@
       ]
     },
     {
-      "name": "Implementation & Runtime Patterns (architecture/patterns/)",
-      "description": "Concrete ACA Plan B + MAF 1.0 ALZ deployment and deterministic-first specialist turn sequence verified in WP-01B.",
+      "name": "Live POC & Runtime Patterns (BC Small Claims Assistant V2)",
+      "description": "Proven live in B.C. Government's TEST Azure Landing Zone (small-claims-agent-app V2 in JAG-CSO-Assistant): concrete ACA Plan B + MAF 1.0 deployment and deterministic-first turn sequence.",
       "items": [
         {
           "slug": "aca-maf-plan-b-alz-deployment",
-          "title": "ACA Plan B + MAF 1.0 ALZ deployment",
+          "title": "Live POC: ACA Plan B + MAF 1.0 ALZ deployment",
           "src": "../../diagrams/aca-maf-plan-b-alz-deployment.mmd",
-          "intro": "Active immediate deployment baseline in BC Gov Azure Landing Zone: private ACA ILB, Private Endpoints, Bastion/jumpbox access, and private AI Services Hub APIM.",
-          "points": ["Empirically verified in TEST ALZ (WP-01B)", "Separates working Hub /chat/completions from WP-01A requests", "Adapter-only portability to Foundry Hosted Agents (PORT=8088)"]
+          "intro": "Real deployment proven live in B.C. Government's TEST Azure Landing Zone (BC Small Claims Assistant V2): private Container Apps ILB, Private Endpoints, Bastion/jumpbox access, and private AI Services Hub APIM.",
+          "points": ["Live POC reference: JAG-CSO-Assistant small-claims-agent-app V2", "Separates working Hub /chat/completions from WP-01A requests", "Adapter-only portability to Foundry Hosted Agents (PORT=8088)"]
         },
         {
           "slug": "maf-specialist-workflow-sequence",
-          "title": "MAF 1.0 V2 specialist workflow sequence",
+          "title": "Live POC: MAF 1.0 V2 specialist workflow sequence",
           "src": "../../diagrams/maf-specialist-workflow-sequence.mmd",
-          "intro": "Deterministic-first MAF 1.0 WorkflowBuilder pipeline (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) with Know -> Decide -> Reason separation.",
-          "points": ["0-LLM-hop deterministic validation via skill-owned step-rules.json", "0.144s live statutory gate verified over Bastion", "Graceful scripted fallback and PII-free OTel (enable_sensitive_data=False)"]
+          "intro": "Live runtime turn flow inside BC Small Claims Assistant V2: deterministic-first MAF 1.0 WorkflowBuilder pipeline (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) implementing Know -> Decide -> Reason.",
+          "points": ["Live POC reference: 0.144s statutory gate verified over Bastion (0 LLM calls)", "0-LLM-hop field/choice validation via skill-owned step-rules.json", "Graceful scripted fallback and PII-free OTel (enable_sensitive_data=False)"]
         }
       ]
     },
     {
       "name": "Evolution & Lineage",
-      "description": "How the architecture evolved from the initial Small Claims prototype to the federated front door.",
+      "description": "How the architecture evolved from the initial Small Claims concept to the federated front door and the live Nov 2026 Small Claims V2 MAF POC.",
       "items": [
         {
           "slug": "architecture-evolution",
-          "title": "Architecture evolution",
+          "title": "Architecture evolution (Small Claims origin to Live POC)",
           "src": "../../diagrams/architecture-evolution.mmd",
-          "intro": "Lineage from the Small Claims prototype through progressive-disclosure and Microsoft Landing Zone refinement.",
-          "points": ["Preserves historical decisions in history/", "Iterative ADRs (ADR-001 to ADR-015)", "Incremental Stage 0 to Stage 3 delivery"]
+          "intro": "Full lineage from the original Small Claims prototype through progressive-disclosure federation to the live Nov 2026 Small Claims V2 MAF 1.0 POC in B.C. Government's TEST Azure Landing Zone.",
+          "points": ["Closes the loop from Small Claims origin to live TEST ALZ POC", "Preserves historical decisions in history/ and ADR-001 to ADR-015", "Proves Know -> Decide -> Reason on portable ACA Plan B"]
         }
       ]
     }

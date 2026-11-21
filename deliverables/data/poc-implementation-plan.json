@@ -5,11 +5,11 @@
   "audience": "Delivery agents, platform/cloud engineers, and security reviewers",
   "date": "2026-11-21",
   "status": "WP-01B ACA Plan B + MAF 1.0 Verified Live; WP-01A & WP-02 Active",
-  "summary": "Step-by-step implementation plan reflecting the empirically verified ACA Plan B + MAF 1.0 Small Claims specialist (WP-01B, live via Azure Bastion in TEST ALZ) alongside WP-01A AI Services Hub enablement and the 3-day Stage 0 Front Door spike (WP-02) using synthetic non-PII data only.",
+  "summary": "Step-by-step implementation plan reflecting the empirically verified [ACA Plan B](technology-profiles.html#hosting-profiles) + [MAF 1.0](technology-profiles.html#maf-1-0) Small Claims specialist (WP-01B, live via Azure Bastion in B.C. Government's [Azure Landing Zone](technology-profiles.html#azure-landing-zone)) alongside WP-01A [AI Services Hub](technology-profiles.html#ai-services-hub) enablement and the 3-day Stage 0 Front Door spike (WP-02) using synthetic non-PII data only. Unfamiliar acronyms are defined in the [Glossary](technology-profiles.html#glossary).",
   "highlights": [
     { "label": "Target region", "value": "Canada Central", "badge": "Synthetic data only", "tone": "info" },
-    { "label": "Verified runtime", "value": "ACA + MAF 1.0", "badge": "WP-01B live (0.144s gate)", "tone": "success" },
-    { "label": "Work packages", "value": "WP-01A/B -> WP-02", "badge": "AI Hub gate + 3-day spike", "tone": "info" },
+    { "label": "Verified runtime", "value": "ACA + MAF 1.0", "badge": "WP-01B live (0.144s gate)", "tone": "success", "href": "technology-profiles.html#hosting-profiles" },
+    { "label": "Work packages", "value": "WP-01A/B -> WP-02", "badge": "AI Hub gate + 3-day spike", "tone": "info", "href": "technology-profiles.html#ai-services-hub" },
     { "label": "Entry gate", "value": "STRA-before-TEST", "badge": "Required before deploy", "tone": "warning" }
   ],
   "sections": [
@@ -55,10 +55,11 @@
         {
           "id": "Step 4",
           "title": "Deploy MAF 1.0 Front Door & specialists on ACA Plan B (WP-01B / WP-02)",
-          "description": "Use the verified MAF 1.0 3-layer seam (core/clients/hosts, TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) on private ACA (internal_load_balancer_enabled=true, ingress.external_enabled=true, /bcgovhealthcheck=200) calling private Hub APIM /chat/completions, with drop-in Foundry Hosted Agent (PORT=8088) and Decision 1.1 seams pending WP-01A.",
+          "description": "Use the verified [MAF 1.0](technology-profiles.html#maf-1-0) 3-layer seam (core/clients/hosts, [workflow sequence](diagrams/maf-specialist-workflow-sequence.html)) on private [ACA](technology-profiles.html#hosting-profiles) (internal_load_balancer_enabled=true, ingress.external_enabled=true, /bcgovhealthcheck=200) calling private [Hub APIM](technology-profiles.html#ai-services-hub) /chat/completions, with drop-in [Foundry Hosted Agent](technology-profiles.html#hosting-profiles) (PORT=8088) and [Decision 1.1](technology-profiles.html#decision-1-1) seams pending WP-01A.",
           "tag": "WP-01B Verified / WP-02",
           "tone": "success",
-          "committed": true
+          "committed": true,
+          "href": "diagrams/aca-maf-plan-b-alz-deployment.html"
         },
         {
           "id": "Step 5",

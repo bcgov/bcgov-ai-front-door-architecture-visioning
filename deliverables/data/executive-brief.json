@@ -4,13 +4,13 @@
   "org_trail": "Government of British Columbia • Service Vision & Architecture",
   "audience": "Executive leadership, privacy/policy reviewers, and partner ministries",
   "date": "2026-11-21",
-  "status": "Working proposal — WP-01B ACA + MAF 1.0 specialist verified live",
-  "summary": "Citizens experience life events—renewing a licence, responding to court papers, or applying for support—not government org charts. The BC.Gov AI Front Door gives citizens and their authorized AI assistants one trusted entry point built on a 'Know -> Decide -> Reason' model (deterministic rules by default, fast decision classification when choosing, and generative AI only when nuance or explanation is needed), handing off smoothly to a person whenever required.",
+  "status": "Working proposal — Small Claims private-cloud prototype verified live",
+  "summary": "Citizens experience life events—renewing a licence, responding to court papers, or applying for support—not government org charts. The BC.Gov AI Front Door gives citizens and their authorized AI assistants one trusted entry point built on a [Know -> Decide -> Reason](technology-profiles.html#know-decide-reason) model: deterministic rules handle clear facts by default, fast [Decision 1.1](technology-profiles.html#decision-1-1) classification helps route requests, and generative AI is used only when plain-language explanation or nuance is needed—always preserving a smooth handoff to government staff.",
   "highlights": [
-    { "label": "Service model", "value": "One Front Door", "tone": "info" },
-    { "label": "Core philosophy", "value": "Know -> Decide -> Reason", "tone": "success" },
-    { "label": "Privacy & access", "value": "3 Separate Tiers", "tone": "info" },
-    { "label": "Live proof (WP-01B)", "value": "ACA + MAF 1.0", "tone": "success" }
+    { "label": "Service model", "value": "One Front Door", "tone": "info", "href": "architecture-on-a-page.html" },
+    { "label": "Core philosophy", "value": "Know -> Decide -> Reason", "tone": "success", "href": "technology-profiles.html#know-decide-reason" },
+    { "label": "Privacy & access", "value": "3 Separate Tiers", "tone": "info", "href": "diagrams/trust-boundaries.html" },
+    { "label": "Proven in test", "value": "Live Small Claims Pilot", "tone": "success", "href": "technology-profiles.html#hosting-profiles" }
   ],
   "sections": [
     {
@@ -32,7 +32,7 @@
         "Shared governance, ministry ownership (Principle 3): Central teams set security, privacy, and quality standards; ministries own their service rules and accuracy.",
         "Privacy enforced in systems, not just AI prompts (Principle 4): Public, authenticated citizen, and staff services are strictly separated in infrastructure—and public sessions store no personal information.",
         "Minimize shared data (Principle 5): Pass only the verified facts needed to help the citizen, never full conversation histories by default.",
-        "Be honest about uncertainty & deterministic first (Principle 6): Enforce formats, allowed choices, reviewed FAQs, and hard legal thresholds deterministically (0 LLM calls), using generative AI only for genuine ambiguity and asking clarifying questions rather than guessing.",
+        "Be honest about uncertainty & deterministic first (Principle 6): Enforce formats, allowed choices, reviewed answers, and hard legal thresholds with standard software rules first (no AI guessing), using generative AI only for genuine ambiguity and asking clarifying questions rather than inventing answers.",
         "People remain part of the service (Principle 7): Preserve warm handoffs to government staff for complex, sensitive, or high-impact cases—plus a reliable static website fallback if AI services degrade.",
         "Grow step by step (Principle 9): Start with bounded pilot services and let new ministries plug in without rebuilding the front door."
       ]
@@ -42,11 +42,12 @@
       "cards": [
         {
           "id": "Phase 0",
-          "title": "ALZ validation (WP-01A/B) & 3-day Front Door spike (WP-02)",
-          "description": "Small Claims V2 MAF 1.0 specialist is verified live on private ACA Plan B (0.144s deterministic gate); resolve AI Services Hub enablement (Regional Standard, Decision 1.1, Foundry Hosted Agents) and run the 3-day synthetic Front Door spike.",
-          "tag": "WP-01B Live / WP-01A Gate",
+          "title": "Live cloud prototype & 3-day Front Door check",
+          "description": "A Small Claims guided-intake prototype built with [Microsoft Agent Framework](technology-profiles.html#maf-1-0) is already running inside B.C. Government's private cloud ([Azure Landing Zone](technology-profiles.html#azure-landing-zone)), answering clear rule checks in under 0.15 seconds without calling an AI model. Next: confirm shared [AI Services Hub](technology-profiles.html#ai-services-hub) capabilities (Canadian-resident models, [Decision 1.1](technology-profiles.html#decision-1-1), [Foundry Hosted Agents](technology-profiles.html#hosting-profiles)) and run a 3-day multi-ministry routing check using synthetic data.",
+          "tag": "Prototype live / Cloud check active",
           "tone": "success",
-          "committed": true
+          "committed": true,
+          "href": "poc-implementation-plan.html"
         },
         {
           "id": "Stage 1",

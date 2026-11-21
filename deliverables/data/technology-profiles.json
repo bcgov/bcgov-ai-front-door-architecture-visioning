@@ -1,19 +1,20 @@
 {
-  "title": "BC Government AI Front Door — Core AI Technology Profiles",
-  "subtitle": "Plain-language & architectural guide to MAF 1.0, ACA, Foundry Hosted Agents, Decision 1.1, and the BC Gov AI Services Hub",
-  "org_trail": "Government of British Columbia • Architecture Workbench • Core Technologies",
-  "audience": "Architects, engineering leads, product owners, and platform reviewers",
+  "title": "BC Government AI Front Door — Technologies & Plain-Language Glossary",
+  "subtitle": "Plain-language & architectural guide to the Azure Landing Zone, MAF 1.0, ACA, Foundry Hosted Agents, Decision 1.1, AI Services Hub, and key terms",
+  "org_trail": "Government of British Columbia • Architecture Workbench • Technologies & Glossary",
+  "audience": "Executive reviewers, product owners, architects, and platform engineers",
   "date": "2026-11-21",
   "status": "Driven by architecture/technologies/ & research/ (Nov 2026)",
-  "summary": "Explains the core technologies powering the BC.Gov AI Front Door using one clear separation: MAF 1.0 is how you BUILD the intelligent application (Know -> Decide -> Reason), Azure Container Apps (ACA) is where you RUN it today in the BC Gov Azure Landing Zone, Foundry Hosted Agents is an Agent-PaaS place to RUN the exact same MAF app when managed session state and per-agent identities are needed, and Microsoft Decision 1.1 is MAF's fast probabilistic switchboard and output grader.",
+  "summary": "Explains every core cloud and AI technology powering the BC.Gov AI Front Door in plain language: B.C. Government's private cloud ([Azure Landing Zone](#azure-landing-zone)), how we build intelligent applications ([Microsoft Agent Framework](#maf-1-0) using [Know -> Decide -> Reason](#know-decide-reason)), where we run them ([Azure Container Apps vs. Foundry Hosted Agents](#hosting-profiles)), how we route and check answers ([Decision 1.1](#decision-1-1)), how we reach shared models ([AI Services Hub](#ai-services-hub)), plus an [A-Z Acronym Glossary](#glossary).",
   "highlights": [
-    { "label": "How we build", "value": "MAF 1.0 GA", "badge": "Python 3.12 verified (WP-01B)", "tone": "success" },
-    { "label": "Where we run today", "value": "ACA Plan B", "badge": "Live in TEST ALZ (0.144s gate)", "tone": "success" },
-    { "label": "Managed Agent PaaS", "value": "Foundry Hosted", "badge": "Same MAF core/ (WP-01A gate)", "tone": "info" },
-    { "label": "Fast switchboard", "value": "Decision 1.1", "badge": "~123ms, $0 output tokens (WP-01A)", "tone": "warning" }
+    { "label": "Private Cloud", "value": "Azure Landing Zone", "badge": "Protected B Canadian foundation", "tone": "info", "href": "#azure-landing-zone" },
+    { "label": "How we build", "value": "MAF 1.0 GA", "badge": "Deterministic + AI workflows", "tone": "success", "href": "#maf-1-0" },
+    { "label": "Where we run", "value": "ACA vs. Foundry", "badge": "Two profiles, one codebase", "tone": "success", "href": "#hosting-profiles" },
+    { "label": "Fast switchboard", "value": "Decision 1.1", "badge": "~123ms routing & output check", "tone": "warning", "href": "#decision-1-1" }
   ],
   "sections": [
     {
+      "id": "know-decide-reason",
       "heading": "1. The Mental Model: Know -> Decide -> Reason",
       "body": "Deterministic by default. Decision intelligence when you must choose. Generative intelligence when you must reason or communicate. MAF 1.0 is the orchestration fabric joining all three layers so routine validation and statutory rules never pay LLM latency, token cost, or hallucination risk.",
       "cards": [
@@ -45,6 +46,7 @@
       ]
     },
     {
+      "id": "maf-1-0",
       "heading": "2. Microsoft Agent Framework (MAF 1.0) — How We Build",
       "body": "MAF (v1.0 GA April 2026) is Microsoft's unified successor to Semantic Kernel and AutoGen. It is NOT synonymous with 'LLM'—it lets teams combine deterministic Python executors and generative AI agents inside one directed workflow graph (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) with a 3-layer core/clients/hosts portability seam.",
       "bullets": [
@@ -62,6 +64,7 @@
       ]
     },
     {
+      "id": "hosting-profiles",
       "heading": "3. Hosting Profiles: Azure Container Apps (ACA) vs. Foundry Hosted Agents",
       "body": "ACA + MAF and Foundry Hosted Agents + MAF are NOT competing agent frameworks—they are two Azure deployment profiles for running the exact same portable MAF 1.0 core/ codebase. Because your logic lives in core/ with zero host imports, switching platforms only changes the thin outer hosts/ adapter.",
       "cards": [
@@ -96,6 +99,7 @@
       ]
     },
     {
+      "id": "decision-1-1",
       "heading": "4. Microsoft Decision 1.1 (System One) — Switchboard & Evaluator",
       "body": "Announced GA at Microsoft Ignite (November 2026) and post-trained on Gemma 4 26B-A4B, Microsoft-Decision-1.1 is a dedicated decision-scoring model invoked at POST .../providers/microsoft/v1/systemone (NOT OpenAI Chat/Responses). One batched call evaluates multiple noul (binary), choice (multi-class), and score (rubric) questions in ~123ms with $0 output token cost.",
       "bullets": [
@@ -106,12 +110,50 @@
       ]
     },
     {
-      "heading": "5. BC Gov Shared AI Services Hub — Empirical Findings (WP-01A)",
-      "body": "Live November 2026 testing in a Protected B TEST landing zone clarified exactly what the shared AI Services Hub provides today versus what must be requested in WP-01A.",
+      "id": "azure-landing-zone",
+      "heading": "5. B.C. Government Azure Landing Zone (ALZ) — Private Government Cloud",
+      "body": "The B.C. Government Azure Landing Zone (ALZ) is the pre-built, Protected B-aligned Microsoft Azure cloud foundation managed centrally by OCIO Public Cloud. Instead of each ministry inventing its own cloud security and networking from scratch, teams deploy into platform-provisioned private networks with automatic security guardrails enforced by Azure Policy.",
+      "bullets": [
+        "Canadian data residency: All resources, databases, vaults, and logs must stay in Canada Central (primary) or Canada East (secondary/DR) to meet FOIPPA requirements.",
+        "No public data endpoints: Storage, databases, Key Vault, and Container Registry must disable public internet access and connect only over Private Endpoints with centrally managed Hub DNS.",
+        "Platform-managed hub-and-spoke network: Teams never create their own virtual networks; workloads run inside a hub-peered spoke VNet with deny-by-default Network Security Groups (NSGs) and central firewall/ExpressRoute connectivity.",
+        "Private operator access (Azure Bastion): Engineers reach private test applications and databases through Azure Bastion (Entra MFA) and a no-public-IP jumpbox VM—never by opening public ports on VMs.",
+        "Automated policy guardrails: Management-group Azure Policies automatically block non-Canadian regions, public storage, unencrypted traffic, missing Key Vault secret expiry dates (Enforce-GR-KeyVault 90-day rule), and unauthorized Azure AI resource creation outside the shared AI Services Hub."
+      ]
+    },
+    {
+      "id": "ai-services-hub",
+      "heading": "6. BC Gov Shared AI Services Hub — Empirical Findings (WP-01A)",
+      "body": "The BC Gov AI Services Hub is OCIO's centrally managed gateway for shared Azure AI models and services. Live November 2026 testing in a Protected B TEST landing zone clarified exactly what the shared Hub provides today versus what must be requested in WP-01A.",
       "bullets": [
         "Working today: Private Hub APIM (ai-services-hub-<env>-apim.azure-api.net via privatelink, bypassing public App Gateway WAF 403) serves /openai/v1/chat/completions (gpt-5.6-luna, gpt-4.1-mini), Document Intelligence, and Storage proxy.",
         "Current blockers (WP-01A): Management-group policy 'Deny deployment of selected Azure AI Services' blocks team-owned Foundry projects; Hub ai_agent.enabled is false; Hub pii-anonymization.xml rewrites input to messages and breaks /openai/v1/responses (HTTP 400); observed Hub models are GlobalStandard in Canada East (Regional Standard needed for FOIPPA s.30.1); Decision 1.1 /providers/microsoft/v1/systemone is not yet exposed to tenants.",
         "Key Vault guardrail: Azure Policy Enforce-GR-KeyVault denies secret writes without an explicit expiration date (90-day pattern); WP-01A confirms Hub-provisioned vs. spoke Key Vault ownership."
+      ]
+    },
+    {
+      "id": "glossary",
+      "heading": "7. Plain-Language Glossary of Terms & Acronyms",
+      "body": "Quick reference for acronyms used across the technical architecture, diagrams, and implementation plan.",
+      "bullets": [
+        "ALZ (Azure Landing Zone): B.C. Government's centrally governed, Protected B-aligned private cloud environment in Microsoft Azure.",
+        "ACA (Azure Container Apps): Azure's managed container hosting service where our Small Claims V2 MAF application runs today inside the private ALZ.",
+        "MAF (Microsoft Agent Framework): Microsoft's open-source framework (v1.0 GA) for building applications that combine deterministic Python/.NET workflows with AI agents and skills.",
+        "Foundry Hosted Agents: Microsoft's managed Agent Platform-as-a-Service inside Microsoft Foundry that operates per-session sandboxes, persistent files, and Entra identities around a MAF container.",
+        "Decision 1.1 (Microsoft-Decision-1.1): A fast (~123ms), low-cost Microsoft Foundry model that returns typed classification/routing probabilities rather than generated prose.",
+        "AI Services Hub: B.C. Government's centrally managed shared AI gateway providing ministry tenants with model deployments, Document Intelligence, and governance.",
+        "APIM (Azure API Management): The mandatory security gateway that controls, authenticates, rate-limits, and logs all AI tool and API calls.",
+        "A2A (Agent2Agent v1.0): Open protocol used strictly for structured delegation between one AI agent and another (e.g., Front Door to Small Claims specialist).",
+        "MCP (Model Context Protocol): Open standard (over Streamable HTTP /mcp via APIM) used strictly for AI agents to call approved tools and government APIs.",
+        "LLM (Large Language Model): A generative AI model (such as GPT-5.6) used for plain-language reasoning, explanation, and synthesis.",
+        "RAG (Retrieval-Augmented Generation): Grounding an AI answer in authoritative government documents retrieved from Azure AI Search rather than relying on model memory.",
+        "PE (Private Endpoint): A private internal IP address inside the ALZ virtual network so a cloud service (like Storage or Key Vault) is never exposed to the public internet.",
+        "Azure Bastion: Managed secure browser/SSH gateway (with Entra MFA) used by engineers to reach private jumpbox VMs without assigning public IP addresses.",
+        "BCSC / OIDC (BC Services Card / OpenID Connect): B.C.'s citizen identity login standard used for authenticated Zone 2 services.",
+        "PIA / STRA (Privacy Impact Assessment / Security Threat and Risk Assessment): Mandatory B.C. Government privacy and security reviews required before testing/launching citizen services.",
+        "FOIPPA (Freedom of Information and Protection of Privacy Act): B.C. privacy law governing collection, disclosure, and Canadian residency of personal information.",
+        "WORM (Write-Once-Read-Many): Immutable storage lock used for the independent static fallback website so it cannot be altered during an incident.",
+        "OTel (OpenTelemetry): Open observability standard for distributed tracing and latency/cost metrics (configured with enable_sensitive_data=False so zero citizen text is logged)."
       ]
     }
   ],

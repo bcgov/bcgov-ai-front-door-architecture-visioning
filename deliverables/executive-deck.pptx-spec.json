@@ -33,18 +33,18 @@
     },
     {
       "layout": "two-column",
-      "heading": "Know -> Decide -> Reason (portable MAF 1.0 architecture)",
-      "left_title": "Deterministic-first AI (MAF 1.0)",
+      "heading": "Know -> Decide -> Reason (portable, deterministic-first AI)",
+      "left_title": "Deterministic-first AI (Microsoft Agent Framework)",
       "left_bullets": [
-        "Know: Python & step-rules.json enforce formats, choices, FAQs, and legal limits (0 LLM calls)",
-        "Decide: Microsoft Decision 1.1 routes & evaluates outputs (~123ms, $0 output tokens)",
-        "Reason: Frontier LLMs handle genuine ambiguity and plain-language nuance only"
+        "Know: Standard rules enforce formats, valid choices, reviewed answers, and legal limits (no AI calls)",
+        "Decide: Fast classification (Microsoft Decision 1.1) routes requests and checks draft answers",
+        "Reason: Generative AI handles genuine ambiguity and plain-language nuance only"
       ],
-      "right_title": "Two hosting profiles, one codebase",
+      "right_title": "Two cloud hosting options, one codebase",
       "right_bullets": [
-        "ACA + MAF: Proven live in TEST ALZ (WP-01B, 0.144s gate) with full network control",
-        "Foundry Hosted Agents + MAF: Managed Agent PaaS for future stateful specialists",
-        "Same core/ capability runs on both\u2014zero rewrite, no early platform lock-in"
+        "Azure Container Apps: Proven live in B.C. Gov's private Azure Landing Zone with full network control",
+        "Foundry Hosted Agents: Managed Microsoft agent hosting option for future multi-session services",
+        "Same ministry capability runs on both\u2014zero rewrite and no early platform lock-in"
       ]
     },
     {
@@ -74,7 +74,7 @@
       "table_rows": [
         [
           "Phase 0",
-          "WP-01B ACA+MAF verified live; WP-01A AI Hub gate & 3-day spike (synthetic)",
+          "Small Claims private-cloud prototype verified live; AI Hub & 3-day routing check (synthetic)",
           "AI Hub & security check"
         ],
         [
