@@ -3,14 +3,14 @@
   "subtitle": "One trusted front door, right ministry expertise, right service",
   "org_trail": "Government of British Columbia • Service Vision & Architecture",
   "audience": "Executive leadership, privacy/policy reviewers, and partner ministries",
-  "date": "2026-11-20",
-  "status": "Working proposal (not yet approved)",
-  "summary": "Citizens experience life events—renewing a licence, responding to court papers, or applying for support—not government org charts. The BC.Gov AI Front Door gives citizens and their authorized AI assistants one trusted entry point that understands what they need, routes them to the right ministry service, completes routine tasks safely, and hands off smoothly to a person whenever needed.",
+  "date": "2026-11-21",
+  "status": "Working proposal — WP-01B ACA + MAF 1.0 specialist verified live",
+  "summary": "Citizens experience life events—renewing a licence, responding to court papers, or applying for support—not government org charts. The BC.Gov AI Front Door gives citizens and their authorized AI assistants one trusted entry point built on a 'Know -> Decide -> Reason' model (deterministic rules by default, fast decision classification when choosing, and generative AI only when nuance or explanation is needed), handing off smoothly to a person whenever required.",
   "highlights": [
     { "label": "Service model", "value": "One Front Door", "tone": "info" },
-    { "label": "What it is not", "value": "No Central Monolith", "tone": "success" },
+    { "label": "Core philosophy", "value": "Know -> Decide -> Reason", "tone": "success" },
     { "label": "Privacy & access", "value": "3 Separate Tiers", "tone": "info" },
-    { "label": "Next decision", "value": "3-Day Tech Check", "tone": "warning" }
+    { "label": "Live proof (WP-01B)", "value": "ACA + MAF 1.0", "tone": "success" }
   ],
   "sections": [
     {
@@ -32,7 +32,7 @@
         "Shared governance, ministry ownership (Principle 3): Central teams set security, privacy, and quality standards; ministries own their service rules and accuracy.",
         "Privacy enforced in systems, not just AI prompts (Principle 4): Public, authenticated citizen, and staff services are strictly separated in infrastructure—and public sessions store no personal information.",
         "Minimize shared data (Principle 5): Pass only the verified facts needed to help the citizen, never full conversation histories by default.",
-        "Be honest about uncertainty (Principle 6): Enforce hard legal thresholds deterministically and ask clarifying questions rather than guessing.",
+        "Be honest about uncertainty & deterministic first (Principle 6): Enforce formats, allowed choices, reviewed FAQs, and hard legal thresholds deterministically (0 LLM calls), using generative AI only for genuine ambiguity and asking clarifying questions rather than guessing.",
         "People remain part of the service (Principle 7): Preserve warm handoffs to government staff for complex, sensitive, or high-impact cases—plus a reliable static website fallback if AI services degrade.",
         "Grow step by step (Principle 9): Start with bounded pilot services and let new ministries plug in without rebuilding the front door."
       ]
@@ -42,12 +42,11 @@
       "cards": [
         {
           "id": "Phase 0",
-          "title": "Pre-check & 3-day technical spike",
-          "description": "Agree on shared handoff formats and test core security and private-network assumptions using synthetic (non-personal) data only.",
-          "tag": "Current focus",
-          "tone": "warning",
-          "committed": false,
-          "missing_evidence": "Security check before test + go/no-go"
+          "title": "ALZ validation (WP-01A/B) & 3-day Front Door spike (WP-02)",
+          "description": "Small Claims V2 MAF 1.0 specialist is verified live on private ACA Plan B (0.144s deterministic gate); resolve AI Services Hub enablement (Regional Standard, Decision 1.1, Foundry Hosted Agents) and run the 3-day synthetic Front Door spike.",
+          "tag": "WP-01B Live / WP-01A Gate",
+          "tone": "success",
+          "committed": true
         },
         {
           "id": "Stage 1",

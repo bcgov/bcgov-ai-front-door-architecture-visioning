@@ -17,7 +17,7 @@
     "subtitle": "One door, right expertise, right service",
     "orgTrail": "Government of British Columbia \u2022 Executive Overview",
     "presenter": "Architecture & Service Design",
-    "date": "2026-11-20",
+    "date": "2026-11-21",
     "indigenousBand": true
   },
   "slides": [
@@ -29,6 +29,22 @@
         "One door means a coherent citizen experience, common trust signals, and reliable routing.",
         "It does NOT mean one AI model, one central team, or one giant data lake.",
         "Ministries keep ownership of their own rules, approvals, and specialist services."
+      ]
+    },
+    {
+      "layout": "two-column",
+      "heading": "Know -> Decide -> Reason (portable MAF 1.0 architecture)",
+      "left_title": "Deterministic-first AI (MAF 1.0)",
+      "left_bullets": [
+        "Know: Python & step-rules.json enforce formats, choices, FAQs, and legal limits (0 LLM calls)",
+        "Decide: Microsoft Decision 1.1 routes & evaluates outputs (~123ms, $0 output tokens)",
+        "Reason: Frontier LLMs handle genuine ambiguity and plain-language nuance only"
+      ],
+      "right_title": "Two hosting profiles, one codebase",
+      "right_bullets": [
+        "ACA + MAF: Proven live in TEST ALZ (WP-01B, 0.144s gate) with full network control",
+        "Foundry Hosted Agents + MAF: Managed Agent PaaS for future stateful specialists",
+        "Same core/ capability runs on both\u2014zero rewrite, no early platform lock-in"
       ]
     },
     {
@@ -58,8 +74,8 @@
       "table_rows": [
         [
           "Phase 0",
-          "Shared handoff standards & 3-day technical spike (synthetic data)",
-          "Security check before test"
+          "WP-01B ACA+MAF verified live; WP-01A AI Hub gate & 3-day spike (synthetic)",
+          "AI Hub & security check"
         ],
         [
           "Stage 1",

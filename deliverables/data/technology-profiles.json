@@ -1,0 +1,127 @@
+{
+  "title": "BC Government AI Front Door — Core AI Technology Profiles",
+  "subtitle": "Plain-language & architectural guide to MAF 1.0, ACA, Foundry Hosted Agents, Decision 1.1, and the BC Gov AI Services Hub",
+  "org_trail": "Government of British Columbia • Architecture Workbench • Core Technologies",
+  "audience": "Architects, engineering leads, product owners, and platform reviewers",
+  "date": "2026-11-21",
+  "status": "Driven by architecture/technologies/ & research/ (Nov 2026)",
+  "summary": "Explains the core technologies powering the BC.Gov AI Front Door using one clear separation: MAF 1.0 is how you BUILD the intelligent application (Know -> Decide -> Reason), Azure Container Apps (ACA) is where you RUN it today in the BC Gov Azure Landing Zone, Foundry Hosted Agents is an Agent-PaaS place to RUN the exact same MAF app when managed session state and per-agent identities are needed, and Microsoft Decision 1.1 is MAF's fast probabilistic switchboard and output grader.",
+  "highlights": [
+    { "label": "How we build", "value": "MAF 1.0 GA", "badge": "Python 3.12 verified (WP-01B)", "tone": "success" },
+    { "label": "Where we run today", "value": "ACA Plan B", "badge": "Live in TEST ALZ (0.144s gate)", "tone": "success" },
+    { "label": "Managed Agent PaaS", "value": "Foundry Hosted", "badge": "Same MAF core/ (WP-01A gate)", "tone": "info" },
+    { "label": "Fast switchboard", "value": "Decision 1.1", "badge": "~123ms, $0 output tokens (WP-01A)", "tone": "warning" }
+  ],
+  "sections": [
+    {
+      "heading": "1. The Mental Model: Know -> Decide -> Reason",
+      "body": "Deterministic by default. Decision intelligence when you must choose. Generative intelligence when you must reason or communicate. MAF 1.0 is the orchestration fabric joining all three layers so routine validation and statutory rules never pay LLM latency, token cost, or hallucination risk.",
+      "cards": [
+        {
+          "id": "KNOW",
+          "title": "Deterministic Software (Python / step-rules.json)",
+          "description": "Postal codes, phone numbers, allowed choices, unambiguous aliases, statutory limits ($5,000 CRT / $35,000 Small Claims), and reviewed FAQs. 0 LLM calls, <50ms, auditable, zero hallucination.",
+          "tag": "0 LLM calls (Default)",
+          "tone": "success",
+          "committed": true
+        },
+        {
+          "id": "DECIDE",
+          "title": "Decision Intelligence (Microsoft Decision 1.1)",
+          "description": "Bounded probabilistic judgment without generating prose: Front Door capability ranking, pre-generation turn gating, and post-generation output evaluation. Never treated as deterministic; enforces calibrated thresholds + 'Cannot determine' abstention.",
+          "tag": "~123ms / $0 output",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "WP-01A Hub APIM route & Regional Standard"
+        },
+        {
+          "id": "REASON",
+          "title": "Generative Intelligence (MAF Agent + Frontier LLM)",
+          "description": "Reserved for genuine ambiguity, multi-factor nuance, and plain-language synthesis grounded in SKILL.md and authoritative references—constrained by the active step's valid choices.",
+          "tag": "Exception path only",
+          "tone": "info",
+          "committed": true
+        }
+      ]
+    },
+    {
+      "heading": "2. Microsoft Agent Framework (MAF 1.0) — How We Build",
+      "body": "MAF (v1.0 GA April 2026) is Microsoft's unified successor to Semantic Kernel and AutoGen. It is NOT synonymous with 'LLM'—it lets teams combine deterministic Python executors and generative AI agents inside one directed workflow graph (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) with a 3-layer core/clients/hosts portability seam.",
+      "bullets": [
+        "Verified Python 3.12 GA packages (WP-01B): agent-framework-core==1.26.0 and agent-framework-openai==1.18.2 (superseding pre-GA agent-framework-azure-ai). Pre-release A2A and Foundry hosting adapters stay isolated in requirements-foundry.in.",
+        "Native progressive disclosure: SkillsProvider(FileSkillsSource(...)) loads dual-knowledge skill packages (SKILL.md + machine-deterministic assets/step-rules.json + references/), cleanly upgradeable to a Key Vault Signed-Blob ContextProvider.",
+        "PII-safe observability & resilience: OpenTelemetry defaults to enable_sensitive_data=False (metadata-only spans, zero prompt/PII bodies), with HTTP 429 backoff and graceful scripted fallback.",
+        "Hub URL gotcha verified live: Azure OpenAI deployment URLs with ?api-version=... must split api-version into default_query before stripping /chat/completions for OpenAIChatCompletionClient."
+      ],
+      "images": [
+        {
+          "src": "../images/maf-specialist-workflow-sequence.svg",
+          "alt": "MAF 1.0 V2 specialist workflow sequence diagram",
+          "caption": "Figure 1: Deterministic-first MAF 1.0 specialist turn sequence (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor)."
+        }
+      ]
+    },
+    {
+      "heading": "3. Hosting Profiles: Azure Container Apps (ACA) vs. Foundry Hosted Agents",
+      "body": "ACA + MAF and Foundry Hosted Agents + MAF are NOT competing agent frameworks—they are two Azure deployment profiles for running the exact same portable MAF 1.0 core/ codebase. Because your logic lives in core/ with zero host imports, switching platforms only changes the thin outer hosts/ adapter.",
+      "cards": [
+        {
+          "id": "PROFILE-A",
+          "title": "Azure Container Apps (ACA Plan B) — Live Today",
+          "description": "Managed container hosting inside your private BC Gov ALZ (hosts/fastapi_host.py, port 8000). You own ingress (internal_load_balancer_enabled=true, ingress.external_enabled=true), /bcgovhealthcheck, and scaling. Cost-predictable for high-concurrency stateless Zone 1 Front Door routing; proven live in TEST ALZ (WP-01B).",
+          "tag": "Live in TEST ALZ",
+          "tone": "success",
+          "committed": true
+        },
+        {
+          "id": "PROFILE-B",
+          "title": "Microsoft Foundry Hosted Agents — Agent PaaS",
+          "description": "Microsoft operates the dedicated agent endpoint, per-agent Entra Agent Identity, VM-isolated $HOME / /files session persistence, scaling, and immutable versioning around your container (hosts/foundry_server.py, port 8088). Python can host a native MAF Workflow directly (agent-framework-foundry-hosting is currently prerelease).",
+          "tag": "Blocked pending WP-01A",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "ALZ policy exemption / Hub enablement, post-2026-06-25 private ACR, Python hosting GA"
+        }
+      ],
+      "bullets": [
+        "Billing trade-off: Foundry Hosted Agents bill hourly for each active VM session's allocated vCPU/RAM (including idle time before suspension) and lack native canary traffic splitting—making stateless ACA more cost-predictable for Zone 1 Front Door routing, while Hosted Agents shine for long-running stateful specialists.",
+        "ALZ prerequisites for Foundry Hosted Agents: requires AIServices + child project (not classic Hub/Workspace), Standard BYO setup (private Storage/Search/Cosmos) + dedicated Microsoft.App/environments subnet configured at initial account creation, and post-2026-06-25 project creation for private ACR pulls."
+      ],
+      "images": [
+        {
+          "src": "../images/aca-maf-plan-b-alz-deployment.svg",
+          "alt": "ACA Plan B and MAF 1.0 deployment in BC Gov Azure Landing Zone",
+          "caption": "Figure 2: Active ACA Plan B + MAF 1.0 deployment in the BC Gov Azure Landing Zone with private AI Services Hub APIM."
+        }
+      ]
+    },
+    {
+      "heading": "4. Microsoft Decision 1.1 (System One) — Switchboard & Evaluator",
+      "body": "Announced GA at Microsoft Ignite (November 2026) and post-trained on Gemma 4 26B-A4B, Microsoft-Decision-1.1 is a dedicated decision-scoring model invoked at POST .../providers/microsoft/v1/systemone (NOT OpenAI Chat/Responses). One batched call evaluates multiple noul (binary), choice (multi-class), and score (rubric) questions in ~123ms with $0 output token cost.",
+      "bullets": [
+        "Role 1 — Front Door Federated Routing: Ranks Top-5-8 Level-1 capability manifests from Azure AI Search in one ~123ms call, keeping high-confidence turns at 0-1 generative LLM hops.",
+        "Role 2 — Pre-Generation Specialist Gating: Classifies bounded natural-language variations (e.g., 'I am filing for Acme Landscaping Ltd.' -> Organization 0.98) and policy/escalation triggers before invoking a frontier LLM.",
+        "Role 3 — Post-Generation Output Evaluation: Grades a drafted LLM response before returning it to the citizen (procedural info vs. legal advice, groundedness against references, consistency with step-rules.json, no unsupported promises).",
+        "Critical guardrail (Structured != Deterministic): Decision 1.1 is still probabilistic. Enforce calibrated confidence bands (high -> route, medium -> clarify, low / 'Cannot determine' -> abstain/escalate) and keep Trust Zone authorization strictly outside all models."
+      ]
+    },
+    {
+      "heading": "5. BC Gov Shared AI Services Hub — Empirical Findings (WP-01A)",
+      "body": "Live November 2026 testing in a Protected B TEST landing zone clarified exactly what the shared AI Services Hub provides today versus what must be requested in WP-01A.",
+      "bullets": [
+        "Working today: Private Hub APIM (ai-services-hub-<env>-apim.azure-api.net via privatelink, bypassing public App Gateway WAF 403) serves /openai/v1/chat/completions (gpt-5.6-luna, gpt-4.1-mini), Document Intelligence, and Storage proxy.",
+        "Current blockers (WP-01A): Management-group policy 'Deny deployment of selected Azure AI Services' blocks team-owned Foundry projects; Hub ai_agent.enabled is false; Hub pii-anonymization.xml rewrites input to messages and breaks /openai/v1/responses (HTTP 400); observed Hub models are GlobalStandard in Canada East (Regional Standard needed for FOIPPA s.30.1); Decision 1.1 /providers/microsoft/v1/systemone is not yet exposed to tenants.",
+        "Key Vault guardrail: Azure Policy Enforce-GR-KeyVault denies secret writes without an explicit expiration date (90-day pattern); WP-01A confirms Hub-provisioned vs. spoke Key Vault ownership."
+      ]
+    }
+  ],
+  "decisions_needed": [
+    {
+      "decision": "Confirm AI Services Hub roadmap for Foundry Agent Service (vs. spoke Policy Exemption), private APIM support, Responses API / PII-redaction fix, Regional Standard residency, and Decision 1.1 enablement",
+      "owner": "OCIO AI Services Hub Team & Architecture Leads (WP-01A)",
+      "target_date": "Before WP-02 / WP-03",
+      "impact": "Determines whether Stage 0/1 specialists run on ACA + MAF or Foundry Hosted Agents and unlocks Decision 1.1 routing"
+    }
+  ],
+  "indigenous_acknowledgment": true
+}

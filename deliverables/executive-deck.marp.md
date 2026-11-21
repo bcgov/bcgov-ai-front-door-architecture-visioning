@@ -37,7 +37,7 @@ style: |
 # BC Government AI Front Door
 ## One door, right expertise, right service
 
-Government of British Columbia • Executive Overview • Architecture & Service Design • 2026-11-20
+Government of British Columbia • Executive Overview • Architecture & Service Design • 2026-11-21
 <div class="ack">We acknowledge with respect that the Government of British Columbia operates on the traditional territories of Indigenous Peoples across the province, and we recognize their continuing relationships with the land.</div>
 
 ---
@@ -48,6 +48,30 @@ Citizens experience life events and goals, not ministry org charts.
 - One door means a coherent citizen experience, common trust signals, and reliable routing.
 - It does NOT mean one AI model, one central team, or one giant data lake.
 - Ministries keep ownership of their own rules, approvals, and specialist services.
+---
+
+## Know -> Decide -> Reason (portable MAF 1.0 architecture)
+
+<div class="columns">
+<div>
+
+### Deterministic-first AI (MAF 1.0)
+
+- Know: Python & step-rules.json enforce formats, choices, FAQs, and legal limits (0 LLM calls)
+- Decide: Microsoft Decision 1.1 routes & evaluates outputs (~123ms, $0 output tokens)
+- Reason: Frontier LLMs handle genuine ambiguity and plain-language nuance only
+
+</div>
+<div>
+
+### Two hosting profiles, one codebase
+
+- ACA + MAF: Proven live in TEST ALZ (WP-01B, 0.144s gate) with full network control
+- Foundry Hosted Agents + MAF: Managed Agent PaaS for future stateful specialists
+- Same core/ capability runs on both—zero rewrite, no early platform lock-in
+
+</div>
+</div>
 ---
 
 ## How we keep it safe and scalable
@@ -78,7 +102,7 @@ Citizens experience life events and goals, not ministry org charts.
 
 | Stage | Focus | Approval gate |
 | --- | --- | --- |
-| Phase 0 | Shared handoff standards & 3-day technical spike (synthetic data) | Security check before test |
+| Phase 0 | WP-01B ACA+MAF verified live; WP-01A AI Hub gate & 3-day spike (synthetic) | AI Hub & security check |
 | Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off |
 | Stage 2 | Guided ministry tasks & governed external AI assistants | Stage 2 privacy & cost tracking |
 | Stage 3 | Signed-in citizen services (BC Services Card) + staff handoff | Identity, legal, & AIA sign-off |

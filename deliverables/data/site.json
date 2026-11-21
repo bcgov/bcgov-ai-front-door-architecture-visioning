@@ -34,6 +34,13 @@
       "input": "architecture-on-a-page.json"
     },
     {
+      "label": "Core AI Technologies",
+      "description": "Plain-language & architectural deep-dive on MAF 1.0, ACA vs. Foundry Hosted Agents, Microsoft Decision 1.1, and the BC Gov AI Services Hub.",
+      "filename": "technology-profiles.html",
+      "type": "executive-brief",
+      "input": "technology-profiles.json"
+    },
+    {
       "label": "Azure & Technical Specs",
       "description": "Official Microsoft & Azure service inventory (TECH-001 to TECH-023), Private Endpoint IP footprint, ALZ/AI Hub empirical findings, and residency checks.",
       "filename": "technical-architecture.html",
