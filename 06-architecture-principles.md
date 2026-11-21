@@ -36,7 +36,7 @@ Delegate across A2A v1.0 boundaries using a versioned, structured envelope conta
 
 Do not route arbitrarily when confidence is low, inputs are ambiguous, or statutory thresholds are unclear.
 
-**Implication:** Deterministic rules enforce hard legal boundaries (e.g., CRT <= $5,000 vs. Small Claims $5,001–$35,000), and ambiguous cases trigger focused clarifying questions, explicit choices, or human escalation.
+**Implication:** Apply **deterministic-first controls**—combine proven traditional software validation (declarative skill-owned `step-rules.json` for formats such as postal codes/phones/names, valid enum choices, aliases, reviewed FAQs, and hard statutory thresholds like CRT `<= $5,000` vs. Small Claims `$5,001–$35,000`) ahead of any generative model. Reserve LLMs for genuine out-of-the-box ambiguity, nuanced plain-language clarification, or synthesis; ambiguous cases trigger focused clarifying questions, explicit choices, or human escalation.
 
 ## 7. Humans remain part of the service system
 
