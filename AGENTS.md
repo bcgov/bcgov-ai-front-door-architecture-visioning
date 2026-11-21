@@ -29,13 +29,16 @@ Documentation-only repository; validate syntax and links before finalizing edits
 - Read [04-open-questions.md](04-open-questions.md) when scoping architecture reviews, privacy/legal checks, or research tasks.
 - Read [05-mvp-three-domains.md](05-mvp-three-domains.md) when planning the 3-day prototype or Zone 1 production pilot.
 - Read [research/external/bc_gov_ai_front_door_architecture_research.md](research/external/bc_gov_ai_front_door_architecture_research.md) when verifying Microsoft/Azure service capabilities and constraints.
+- Read [research/alz-ai-hub-experiment-2026-11.md](research/alz-ai-hub-experiment-2026-11.md) when checking empirical BC Gov Azure Landing Zone, AI Services Hub, and ACA Plan B constraints.
 
 ## Companion Skill Repositories & Skill Evolution Routine
-This project is also used to refine and improve strategic planning, architecture development, and agent skills in two sibling repositories located one level up (`../`):
-- `../strategic-planning-workbench/` — strategic planning and architecture development plugins/skills (see `../strategic-planning-workbench/INSTALL.md`)
+This project is also used to refine and improve strategic planning, architecture development, platform/DevOps, and agent skills in sibling repositories located one level up (`../`):
+- `../strategic-planning-workbench/` — strategic planning, logic models, TOGAF BDAT architecture practices, and BC Gov visual rendering (see `../strategic-planning-workbench/INSTALL.md`)
+- `../bcgov-devops-platform-workbench/` — BC Gov platform & DevOps skills for Azure Landing Zones/OIDC/Terraform, OpenShift Emerald, and GitHub Actions/Rulesets (see `../bcgov-devops-platform-workbench/install.md`)
 - `../agent-plugins-skills/` — companion agent plugins and skills (see `../agent-plugins-skills/INSTALL.md`)
+- `../JAG-CSO-Assistant/plugins/` — `jag-azure-platform` plugin for Protected B BC Gov Azure Landing Zone operations (Bastion/jumpbox, AI Services Hub & Foundry references, network/policy guardrails, GitHub Actions OIDC, and PBMM baseline workflows; inspect `plugins/` only unless asked otherwise)
 
-When work here reveals improvements needed in a skill, plugin, script, asset, or reference in either companion repo, follow this routine:
+When work here reveals improvements needed in a skill, plugin, script, asset, or reference in any companion repo, follow this routine (preserving separation of concerns so platform/CI/CD details stay in `bcgov-devops-platform-workbench` and planning/architecture practices stay in `strategic-planning-workbench`):
 1. In the target companion repo, create a new feature branch (`git checkout -b <feature-branch>`).
 2. Implement and validate the changes to the skill/plugin, scripts, assets, or references.
 3. Commit and push the feature branch to `origin`.

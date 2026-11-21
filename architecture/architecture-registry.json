@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "BC.Gov AI Front Door",
-  "updated_at": "2026-11-20T00:49:05Z",
+  "updated_at": "2026-11-21T15:35:00Z",
   "entries": [
     {
       "id": "TECH-001",
@@ -73,13 +73,15 @@
         "ADR-014"
       ],
       "work_packages": [
+        "WP-01A",
+        "WP-01B",
         "WP-02",
         "WP-03"
       ],
       "private_endpoint_ips": 3,
       "residency": "Canada Central",
       "owner": "Front Door Product Team",
-      "notes": "Verify BYO VNet + memory snapshots + A2A + PTU in Q1/Q4; up to 3 PE IPs"
+      "notes": "Requires AIServices + Standard BYO setup + Microsoft.App/environments subnet at creation, post-2026-06-25 project for private ACR; per-session VM billing favors stateful specialists; up to 3 PE IPs"
     },
     {
       "id": "TECH-004",
@@ -97,12 +99,14 @@
         "ADR-014"
       ],
       "work_packages": [
+        "WP-01A",
+        "WP-01B",
         "WP-02"
       ],
       "private_endpoint_ips": 0,
       "residency": "Canada Central",
       "owner": "Front Door Product Team",
-      "notes": "Triggered if Q1 fails for Foundry Hosted Agents in Canada Central"
+      "notes": "Empirically validated Nov 2026 (ILB + external_enabled=true + /bcgovhealthcheck); MAF 1.0 3-layer portability seam; cost-predictable for stateless Zone 1 Front Door routing"
     },
     {
       "id": "TECH-005",
@@ -122,13 +126,14 @@
         "ADR-014"
       ],
       "work_packages": [
+        "WP-01A",
         "WP-02",
         "WP-03"
       ],
       "private_endpoint_ips": 0,
       "residency": "Canada Central",
       "owner": "Domain SME Teams",
-      "notes": "Leaf-only specialists; verify A2A + trace/budget headers in Q2; uses get_skill MCP"
+      "notes": "Leaf-only specialists; blocked on shared Hub until /openai/v1/responses (pii-anonymization.xml) and ai_agent.enabled are resolved in WP-01A"
     },
     {
       "id": "TECH-006",
@@ -148,6 +153,7 @@
       ],
       "work_packages": [
         "WP-01",
+        "WP-01A",
         "WP-02",
         "WP-03",
         "WP-04"
@@ -155,7 +161,7 @@
       "private_endpoint_ips": 1,
       "residency": "Canada Central",
       "owner": "Platform / Integration Team",
-      "notes": "Zone 1 spoke APIM (separate APIMs for Zone 2/3); Edge A2A/MCP + /mcp; payloadBytes=0; <=15s CRL"
+      "notes": "Zone 1 spoke APIM (separate APIMs for Zone 2/3); Edge A2A/MCP + /mcp; payloadBytes=0; <=15s CRL; avoid messages-only body rewrites that break /responses or /systemone"
     },
     {
       "id": "TECH-007",
@@ -223,12 +229,13 @@
       ],
       "work_packages": [
         "WP-01",
+        "WP-01A",
         "WP-03"
       ],
       "private_endpoint_ips": 2,
       "residency": "Canada Central",
       "owner": "Platform Security Team",
-      "notes": "1 PE for Zone 1 app secrets + 1 PE for isolated Platform Security HSM signing/CRL vault"
+      "notes": "1 PE for Zone 1 app secrets + 1 PE for isolated Platform Security HSM signing/CRL vault; Enforce-GR-KeyVault requires explicit expiry dates (90-day pattern); clarify Hub vs spoke key vault in WP-01A"
     },
     {
       "id": "TECH-010",
@@ -443,13 +450,15 @@
       ],
       "work_packages": [
         "WP-01",
+        "WP-01A",
+        "WP-01B",
         "WP-02",
         "WP-03"
       ],
       "private_endpoint_ips": 1,
       "residency": "Canada Central",
       "owner": "Platform Ops Team",
-      "notes": "az acr import pinned images; public registries blocked"
+      "notes": "az acr import pinned images; public registries blocked; Foundry Hosted Agents private ACR pulls require post-2026-06-25 project + azureADAuthenticationAsArmPolicy=enabled"
     },
     {
       "id": "TECH-019",
@@ -468,6 +477,7 @@
         "ADR-011"
       ],
       "work_packages": [
+        "WP-01B",
         "WP-02",
         "WP-03",
         "WP-04"
@@ -475,7 +485,7 @@
       "private_endpoint_ips": 0,
       "residency": "Canada Central",
       "owner": "Platform Ops Team",
-      "notes": "W3C traceparent across A2A/MCP, span links for Service Bus, pseudonymous IDs only (no raw PII)"
+      "notes": "W3C traceparent across A2A/MCP, span links for Service Bus, MAF enable_sensitive_data=False default (no raw PII)"
     },
     {
       "id": "TECH-020",
@@ -525,6 +535,58 @@
       "residency": "Canada / M365 Tenant",
       "owner": "Ministry Internal Teams",
       "notes": "Restricted to Zone 3 M365/Teams; uses 1-Turn Swagger 2.0 connectors (Deny-Fabric-Capacity)"
+    },
+    {
+      "id": "TECH-022",
+      "name": "Microsoft Decision 1.1 (Foundry System One Classifier)",
+      "togaf_domain": "Application",
+      "category": "Intent Classification & Hybrid Gating",
+      "vendor_or_service": "Microsoft Foundry",
+      "plane": "Orchestration Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-010",
+        "ADR-014"
+      ],
+      "work_packages": [
+        "WP-01A",
+        "WP-01B",
+        "WP-02"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central / East (verify Regional Standard)",
+      "owner": "Front Door Product Team",
+      "notes": "Dedicated /providers/microsoft/v1/systemone batched API (~123ms, $0 output tokens); Front Door federated routing + specialist deterministic/tool/LLM/human gating; verify Regional Standard & Hub APIM route"
+    },
+    {
+      "id": "TECH-023",
+      "name": "BC Gov AI Services Hub (Shared Model Gateway)",
+      "togaf_domain": "Technology",
+      "category": "Shared AI Model Gateway",
+      "vendor_or_service": "BC Gov OCIO AI Services Hub",
+      "plane": "Integration Plane",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 1",
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-009"
+      ],
+      "work_packages": [
+        "WP-01A",
+        "WP-01B",
+        "WP-02"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada East (GlobalStandard — verify Regional Standard)",
+      "owner": "OCIO AI Services Hub Team",
+      "notes": "Shared Hub APIM (/chat/completions works privately via privatelink); ai_agent.enabled=false; pii-anonymization.xml breaks /responses; confirm Regional Standard, Decision 1.1 & Agent Service roadmap"
     }
   ]
 }

@@ -1,0 +1,48 @@
+# WP-01B: Small Claims V2 MAF Reference Specialist & ACA-to-Foundry Portability
+
+- **TOGAF ADM:** Phase C / D *(Reference Specialist Implementation & Runtime Portability)*
+- **Parent Plan:** [implementation-plan.md](../implementation-plan.md) • [work-packages/README.md](README.md)
+- **Empirical & Research Basis:**
+  - [BC Gov ALZ & AI Services Hub Experiment (Nov 2026)](../research/alz-ai-hub-experiment-2026-11.md)
+  - [Microsoft Agent Framework (MAF) Deep Dive (Nov 2026)](../research/microsoft-agent-framework-maf.md)
+  - [Microsoft Foundry Hosted Agents Deep Dive (Nov 2026)](../research/foundry-hosted-agents-deep-dive.md)
+  - [Microsoft Decision 1.1 Routing & Hybrid Gating Research (Nov 2026)](../research/microsoft-decision-1-1-routing.md)
+
+## Purpose
+
+Refactor the proven V1 Small Claims Azure Container App prototype (`small-claims-agent-app` in `JAG-CSO-Assistant`) into a **V2 Microsoft Agent Framework (MAF 1.0) compliant reference specialist** that runs immediately on **ACA Plan B** in the BC Gov Azure Landing Zone while proving adapter-only portability to **Foundry Hosted Agents**, **A2A v1.0** federation, and **Microsoft Decision 1.1** hybrid turn gating.
+
+## Scope
+
+1. **Three-Layer MAF 1.0 Portability Architecture (`core/`, `clients/`, `hosts/`)**
+   - **`core/` (Framework-Pure Agent, Skills & Workflow):**
+     - Replace manual prompt concatenation and raw HTTP calls with a **MAF 1.0 (Python)** agent using `FileAgentSkillsProvider` (`AIContextProvider`) over the existing `agent/notice-of-claim-intake-agent.md` and `agent/skills/*/SKILL.md` artifacts (structured so a Signed-Blob `AIContextProvider` with Key Vault verification + `<= 60s` revocation drops in for `WP-03`).
+     - Wrap intake turns in a deterministic MAF **`WorkflowBuilder`** graph: statutory/step validation (`$5,000` CRT vs. `$35,000` Small Claims) → swappable **`TurnGate` node** (rule-based today; drop-in **Decision 1.1** `/providers/microsoft/v1/systemone` later to classify deterministic code/tools vs. LLM clarification vs. human escalation) → MAF `AgentExecutor` only when needed.
+     - Add MAF middleware enforcing OpenTelemetry with `enable_sensitive_data=False` (zero message-body/PII logging), HTTP 429 retry, and graceful fallback to scripted guidance on `AssistantUnavailable`.
+   - **`clients/` (Swappable Model & Gate Adapter Seam):**
+     - Wire MAF's **`AzureOpenAIChatClient`** against the private BC Gov AI Services Hub `/openai/v1/chat/completions` endpoint so V2 runs immediately without waiting for Hub `/openai/v1/responses` or `ai_agent.enabled` changes.
+     - Keep `AzureOpenAIResponsesClient` and a Decision 1.1 `/systemone` `TurnGate` adapter behind the same client boundary for zero-rewrite upgrades once `WP-01A` clears.
+   - **`hosts/` (Dual-Mode Hosting: ACA Today + Foundry & A2A Ready):**
+     - **ACA Host (default):** Preserve backward-compatible `POST /api/chat`, deterministic `POST /api/render`, `GET /health`, `GET /bcgovhealthcheck` (`200`), and the BC Sans React UI on the existing private Container App (`internal_load_balancer_enabled = true`, `ingress.external_enabled = true`).
+     - **A2A v1.0 Endpoint (Spike-Ready):** Expose a signed/static `agent-card.json` and MAF `A2AExecutor` endpoint so the `WP-02` BC.Gov Front Door can discover and delegate to Small Claims as a live federated specialist.
+     - **Foundry Hosted Agent Entrypoint:** Include a minimal `hosts/foundry_server.py` (`azure-ai-agentserver-agentframework` on port `8088`) proving the same `core/` container image can run as a Foundry Hosted Agent once `WP-01A` unblocks private ACR + VNet injection.
+2. **Container & ALZ Operational Hygiene**
+   - Pin exact MAF and A2A package versions in `requirements.txt` and verify `hadolint` + `trivy` container scans and private ACR import.
+   - Preserve startup resilience so missing/degraded AI config degrades to scripted mode without triggering ACA `ActivationFailed` or failing `/bcgovhealthcheck`.
+   - Keep existing `pytest` API/UI contract tests green using mocked MAF clients.
+
+## Exit Criteria
+
+- V2 MAF-compliant Small Claims container deploys in-place to the TEST ALZ Container App with zero UI/API contract regressions and `/bcgovhealthcheck` returning `200` in both AI-enabled and degraded scripted modes.
+- `core/` contains zero FastAPI, ACA, or Foundry server imports (verified by unit tests against mocked `OpenAIChatCompletionClient` and `TurnGate`).
+- `hosts/foundry_server.py` and A2A v1.0 `agent-card.json` / task route pass local smoke validation, proving adapter-only portability for `WP-02`.
+- OpenTelemetry traces emit span/token metadata with zero prompt or citizen-message bodies (`enable_sensitive_data=False`).
+
+## Empirical Implementation Notes (Nov 2026 — `JAG-CSO-Assistant` `feat/small-claims-v2-maf`)
+
+Implemented and locally verified (`20/20` `pytest`, `0` `flake8` findings, `5/5` `check_maf_conformance.py`, `0` errors/warnings from `authoring-skills/audit_skill.py`), plus reusable skill `plugins/jag-azure-platform/.apm/skills/building-maf-agents/`:
+
+- **GA package split:** `agent-framework-azure-ai` stopped at `1.0.0rc6`; superseded at 1.0 GA by `agent-framework-core==1.26.0` + `agent-framework-openai==1.18.2` (and `agent-framework-foundry==1.16.2`). Use `OpenAIChatCompletionClient` (in `agent-framework-openai`) with `base_url` + `api-key`/`Ocp-Apim-Subscription-Key` for Hub `/chat/completions`; `OpenAIChatClient` targets `/responses`.
+- **1.0 GA Skills API:** Pre-GA `FileAgentSkillsProvider` evolved into `SkillsProvider(FileSkillsSource(...))` exported directly from `agent_framework` (`ContextProvider`).
+- **Pre-release protocol adapters:** `agent-framework-a2a` (`1.0.0b261112`) and `azure-ai-agentserver-agentframework` (`1.0.0b17`) remain pre-release; isolated in `requirements-foundry.in` so the core ACA Plan B `requirements.txt` stays 100% GA.
+- **Pending gate:** PR validation (`pr-validation-small-claims-agent.yml`), merge to `main`, and TEST ALZ ACA deployment (`deploy-small-claims-agent.yml` plan → apply).

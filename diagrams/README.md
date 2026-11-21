@@ -11,6 +11,7 @@ These `.mmd` files are editable source diagrams. They intentionally separate vis
 | `data-architecture.mmd` | TOGAF Phase C Data: registries, vector DBs, signed skills, session state, Agent 365 telemetry |
 | `information-systems-architecture.mmd` | TOGAF Phase C Application/IS: callers, Foundry agents, A2A v1.0, APIM `/mcp`, systems of record |
 | `technology-landing-zone.mmd` | TOGAF Phase D Technology: BC Gov Azure Landing Zone hub/spokes, Entra Blueprints, Defender |
+| `aca-maf-plan-b-alz-deployment.mmd` | Active immediate deployment baseline: ACA Plan B + MAF 1.0 in BC Gov ALZ + private AI Services Hub APIM (`WP-01B`/`WP-02`) |
 | `trust-boundaries.mmd` | Public, authenticated, and internal separation |
 | `request-sequence.mmd` | End-to-end Courts/Small Claims request |
 | `architecture-evolution.mmd` | Lineage from Small Claims through the current model |
