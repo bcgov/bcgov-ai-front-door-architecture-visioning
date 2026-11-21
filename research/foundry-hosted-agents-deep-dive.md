@@ -3,6 +3,7 @@
 > **Status:** Technical deep-dive research note (November 2026)
 > **Scope:** Evaluates **Microsoft Foundry Hosted Agents** (within Microsoft Foundry Agent Service) against the BC Government AI Front Door target architecture ([00-start-here.md](../00-start-here.md)) and empirical BC Gov Azure Landing Zone (ALZ) / AI Services Hub constraints ([alz-ai-hub-experiment-2026-11.md](alz-ai-hub-experiment-2026-11.md)).
 > **Work-Package Alignment:** Feeds go/no-go platform decisions for [WP-01A](../work-packages/wp-01a-alz-ai-hub-enablement.md) and [WP-02](../work-packages/README.md#wp-02-stage-0-private-network-compatibility-spike-3-days).
+> **Key Architectural Framing:** **ACA + MAF** and **Foundry Hosted Agents + MAF** are **two Azure deployment profiles for running the exact same portable MAF 1.0 application**, not competing agent frameworks (see [Hosting Profiles: ACA vs. Foundry Hosted Agents](../architecture/technologies/hosting-profiles-aca-vs-foundry.md)). Python can host a native MAF `Workflow` directly on Foundry Hosted Agents via `agent-framework-foundry-hosting` (`ResponsesHostServer` / `InvocationsHostServer`) or `azure-ai-agentserver-agentframework`; note that while Foundry Hosted Agents itself is GA, the **Python MAF Foundry hosting integration remains prerelease**, reinforcing ACA + MAF as the controlled production path today while retaining the thin `hosts/foundry_server.py` adapter.
 
 ---
 
