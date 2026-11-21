@@ -3,24 +3,24 @@
   "subtitle": "Official Azure & Microsoft service mapping, Private Endpoint IP footprint, and verification gates",
   "org_trail": "Government of British Columbia • Technical Architecture",
   "audience": "Cloud architects, platform/landing-zone engineers, and security reviewers",
-  "date": "2026-11-20",
-  "status": "Subject to Stage 0 spikes (Q1-Q6) and PIA/STRA",
-  "summary": "Maps all 21 components in architecture/architecture-registry.json (TECH-001 to TECH-021) to official Microsoft and Azure services, separating confirmed platform capabilities from Stage 0 spike-verify gates and unresolved licensing/residency questions.",
+  "date": "2026-11-21",
+  "status": "WP-01B ACA/MAF verified; WP-01A AI Hub gates & PIA/STRA pending",
+  "summary": "Maps all 23 components in architecture/architecture-registry.json (TECH-001 to TECH-023) to official Microsoft and Azure services, incorporating empirical November 2026 BC Gov ALZ & AI Services Hub findings, the Know -> Decide -> Reason MAF 1.0 pattern, and Stage 0 spike-verify gates.",
   "highlights": [
-    { "label": "Registry entries", "value": "21 Services", "badge": "TECH-001 to TECH-021", "tone": "info" },
-    { "label": "Primary region", "value": "Canada Central", "badge": "Canada East fallback", "tone": "success" },
-    { "label": "Private Endpoint IPs", "value": "12 Total", "badge": "Zone 1 + Zone 2 spokes", "tone": "info" },
-    { "label": "Spike-verify services", "value": "6 Services", "badge": "Stage 0 Q1-Q6 gates", "tone": "warning" }
+    { "label": "Registry entries", "value": "23 Services", "badge": "TECH-001 to TECH-023", "tone": "info" },
+    { "label": "Primary region", "value": "Canada Central", "badge": "Canada East Hub / fallback", "tone": "success" },
+    { "label": "Private Endpoint IPs", "value": "17 Total", "badge": "12 Stage 0/1 + 5 Stage 2+", "tone": "info" },
+    { "label": "Spike-verify services", "value": "8 Services", "badge": "WP-01A / Stage 0 gates", "tone": "warning" }
   ],
   "sections": [
     {
-      "heading": "Confirmed Microsoft & Azure platform capabilities (research/external)",
+      "heading": "Confirmed platform capabilities & empirical ALZ findings (Nov 2026)",
       "bullets": [
-        "Microsoft Foundry Agent Service (Hosted Agents for MAF orchestration; Prompt Agents for bounded specialists) supports A2A v1.0 (GA) for agent-to-agent delegation, MCP for agent-to-tool integration, and Toolboxes for shared MCP endpoints.",
-        "Azure AI Search is the official Azure pattern (Dynamic AI Agents at Scale) for Level-1 semantic shortlisting before LLM invocation.",
-        "Azure API Management (AI Gateway) natively exposes REST APIs as Streamable HTTP (/mcp) servers and enforces JWT/Entra Agent ID auth, rate limits, and telemetry.",
-        "Microsoft Entra Agent ID (#Microsoft.Graph.AgentIdentity) with 1 Agent Identity Blueprint per trust boundary replaces legacy service principals.",
-        "Microsoft Agent 365 is an out-of-band identity-first governance/inventory control plane—NOT a low-latency public runtime discovery router."
+        "Microsoft Agent Framework (MAF 1.0 GA: agent-framework-core==1.26.0, agent-framework-openai==1.18.2) verified live on ACA Plan B (WP-01B) with a 3-layer core/clients/hosts seam and deterministic-first TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor pipeline (0.144s deterministic fast path).",
+        "Know -> Decide -> Reason pattern: deterministic software (step-rules.json) handles schema/choices/FAQs/statutory rules with 0 LLM calls; Microsoft Decision 1.1 (/providers/microsoft/v1/systemone, ~123ms, $0 output tokens) acts as MAF's pre-generation switchboard and post-generation output evaluator; frontier LLMs handle genuine ambiguity only.",
+        "BC Gov ALZ policy (Deny deployment of selected Azure AI Services) blocks team-owned Foundry projects today, and the shared AI Services Hub has ai_agent.enabled=false and pii-anonymization.xml breaking /openai/v1/responses — private Hub APIM (/chat/completions via privatelink) works today while WP-01A resolves Hub enablement, Regional Standard residency, and Decision 1.1.",
+        "Foundry Hosted Agents require AIServices + Standard BYO setup + Microsoft.App/environments subnet at initial creation, post-2026-06-25 projects for private ACR, and per-session VM billing (making stateless ACA more cost-predictable for Zone 1 Front Door routing while Hosted Agents fit stateful specialists).",
+        "Microsoft Entra Agent ID (#Microsoft.Graph.AgentIdentity) with 1 Blueprint per trust boundary and Microsoft Agent 365 as an out-of-band governance control plane remain core invariants."
       ],
       "images": [
         {
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "heading": "Azure & Microsoft Service Inventory (TECH-001 to TECH-021)",
+      "heading": "Azure & Microsoft Service Inventory (TECH-001 to TECH-023)",
       "cards": [
         { "id": "TECH-001", "title": "Azure Front Door Premium + WAF + DDoS", "description": "Technology | Edge / Ingress | Global Edge PoP (FOIPPA check) | Private Link to spoke APIM/ACA/Storage; exclude A2A/MCP from JS/CAPTCHA.", "tag": "Target (PE: 0)", "tone": "success", "committed": true },
         { "id": "TECH-002", "title": "BC.Gov Web App (Azure Container Apps)", "description": "Application | Experience Plane | Canada Central | Dedicated Workload Profile, KEDA replicas >= 2, /bcgovhealthcheck.", "tag": "Target (PE: 0)", "tone": "success", "committed": true },
@@ -53,7 +53,9 @@
         { "id": "TECH-018", "title": "Azure Container Registry (Private ACR)", "description": "Technology | Supply Chain | Canada Central | Private container images for ACA and Foundry Hosted Agents.", "tag": "Target (PE: 1)", "tone": "success", "committed": true },
         { "id": "TECH-019", "title": "Azure Monitor / App Insights (OpenTelemetry)", "description": "Technology | Observability | Canada Central | W3C OpenTelemetry distributed tracing across Front Door and spokes.", "tag": "Target (PE: 0)", "tone": "success", "committed": true },
         { "id": "TECH-020", "title": "Microsoft Defender for Cloud / XDR for AI & Purview", "description": "Technology | Security & Compliance | Canada Central / Entra Geo | Threat detection, DLP, and audit posture.", "tag": "Spike verify (PE: 0)", "tone": "warning", "committed": false, "missing_evidence": "Zone 1 STRA check" },
-        { "id": "TECH-021", "title": "Microsoft Copilot Studio (Zone 3 Internal Only)", "description": "Application | Internal M365 Agents | Canada / M365 Tenant | Restricted to internal employee Zone 3 workloads.", "tag": "Deferred Zone 3", "tone": "neutral", "committed": false, "missing_evidence": "Zone 3 scope" }
+        { "id": "TECH-021", "title": "Microsoft Copilot Studio (Zone 3 Internal Only)", "description": "Application | Internal M365 Agents | Canada / M365 Tenant | Restricted to internal employee Zone 3 workloads.", "tag": "Deferred Zone 3", "tone": "neutral", "committed": false, "missing_evidence": "Zone 3 scope" },
+        { "id": "TECH-022", "title": "Microsoft Decision 1.1 (Foundry System One Classifier)", "description": "Application | Orchestration Plane | Canada Central / East (verify Regional Standard) | Dedicated /providers/microsoft/v1/systemone (~123ms, $0 output tokens) for pre-generation routing and post-generation evaluation; never treated as deterministic.", "tag": "Spike verify (PE: 0)", "tone": "warning", "committed": false, "missing_evidence": "WP-01A Hub APIM route & Regional Standard" },
+        { "id": "TECH-023", "title": "BC Gov AI Services Hub (Shared Model Gateway)", "description": "Technology | Integration Plane | Canada East (GlobalStandard — verify Regional Standard) | Private APIM (/chat/completions via privatelink works today); ai_agent.enabled=false; pii-anonymization.xml breaks /responses.", "tag": "Spike verify (PE: 0)", "tone": "warning", "committed": false, "missing_evidence": "WP-01A Hub enablement & residency" }
       ]
     },
     {

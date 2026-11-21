@@ -2,7 +2,7 @@
   "title": "BC Government AI Front Door — Architecture Deliverables",
   "subtitle": "Centralized governance, federated discovery, progressive disclosure",
   "org_trail": "Government of British Columbia • Architecture Workbench",
-  "date": "2026-11-20",
+  "date": "2026-11-21",
   "summary": "Audience-ready architecture deliverables generated deterministically from structured JSON payloads and Mermaid diagrams under diagrams/.",
   "pages": [
     {
@@ -21,28 +21,28 @@
     },
     {
       "label": "Architecture Diagrams",
-      "description": "Domain-grouped gallery of all 10 Mermaid diagrams rendered to SVG, each with a dedicated full-resolution subpage.",
+      "description": "Domain-grouped gallery of all 12 Mermaid diagrams (including ACA Plan B ALZ deployment and MAF V2 workflow sequence) rendered to SVG.",
       "filename": "architecture-diagrams.html",
       "type": "diagram-gallery",
       "input": "architecture-diagrams.json"
     },
     {
       "label": "Architecture on a Page",
-      "description": "Single-screen summary: core hypothesis, 4 planes, diagram preview, trust zones, WP-01 to WP-06, spikes, and decisions.",
+      "description": "Single-screen summary: Know -> Decide -> Reason hypothesis, 4 planes, diagram preview, trust zones, WP-01 to WP-06, spikes, and decisions.",
       "filename": "architecture-on-a-page.html",
       "type": "architecture-on-a-page",
       "input": "architecture-on-a-page.json"
     },
     {
       "label": "Azure & Technical Specs",
-      "description": "Official Microsoft & Azure service inventory (TECH-001 to TECH-021), Private Endpoint IP footprint, and accuracy/residency checks.",
+      "description": "Official Microsoft & Azure service inventory (TECH-001 to TECH-023), Private Endpoint IP footprint, ALZ/AI Hub empirical findings, and residency checks.",
       "filename": "technical-architecture.html",
       "type": "executive-brief",
       "input": "technical-architecture.json"
     },
     {
       "label": "POC Implementation Plan",
-      "description": "Agent-executable Stage 0 (WP-02) build plan for deploying a basic private-network agent in the BC Gov Azure Landing Zone via Azure Bastion.",
+      "description": "Agent-executable Stage 0 (WP-01A / WP-01B / WP-02) build plan for ACA Plan B + MAF 1.0 in the BC Gov Azure Landing Zone via Azure Bastion.",
       "filename": "poc-implementation-plan.html",
       "type": "executive-brief",
       "input": "poc-implementation-plan.json"

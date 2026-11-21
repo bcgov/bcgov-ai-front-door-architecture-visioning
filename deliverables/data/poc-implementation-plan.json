@@ -3,13 +3,13 @@
   "subtitle": "Agent-executable Stage 0 / WP-02 build plan for a private-network basic agent accessed via Azure Bastion",
   "org_trail": "Government of British Columbia • Technical Delivery & Stage 0 Spike",
   "audience": "Delivery agents, platform/cloud engineers, and security reviewers",
-  "date": "2026-11-20",
-  "status": "Stage 0 POC Blueprint (Synthetic Data Only)",
-  "summary": "Step-by-step implementation plan to stand up a minimal, private-network AI Front Door proof-of-concept (WP-02) inside a BC Gov Azure Landing Zone spoke in Canada Central, using synthetic non-PII data only and accessed via Azure Bastion + a no-public-IP jumpbox VM.",
+  "date": "2026-11-21",
+  "status": "WP-01B ACA Plan B + MAF 1.0 Verified Live; WP-01A & WP-02 Active",
+  "summary": "Step-by-step implementation plan reflecting the empirically verified ACA Plan B + MAF 1.0 Small Claims specialist (WP-01B, live via Azure Bastion in TEST ALZ) alongside WP-01A AI Services Hub enablement and the 3-day Stage 0 Front Door spike (WP-02) using synthetic non-PII data only.",
   "highlights": [
     { "label": "Target region", "value": "Canada Central", "badge": "Synthetic data only", "tone": "info" },
-    { "label": "Network access", "value": "Azure Bastion", "badge": "No public IP on jumpbox", "tone": "success" },
-    { "label": "Work package", "value": "WP-01 -> WP-02", "badge": "3-day compatibility spike", "tone": "info" },
+    { "label": "Verified runtime", "value": "ACA + MAF 1.0", "badge": "WP-01B live (0.144s gate)", "tone": "success" },
+    { "label": "Work packages", "value": "WP-01A/B -> WP-02", "badge": "AI Hub gate + 3-day spike", "tone": "info" },
     { "label": "Entry gate", "value": "STRA-before-TEST", "badge": "Required before deploy", "tone": "warning" }
   ],
   "sections": [
@@ -54,12 +54,11 @@
         },
         {
           "id": "Step 4",
-          "title": "Deploy basic Front Door agent & mocked MCP tool",
-          "description": "Deploy 1 Microsoft Foundry Hosted Agent (or ACA Plan B if VNet injection blocks in Q1), 1-3 leaf Prompt Agents with synthetic SKILL.md manifests, and 1 mocked Azure Functions MCP server behind spoke APIM (/mcp).",
-          "tag": "WP-02 Core (Q1-Q4)",
-          "tone": "warning",
-          "committed": false,
-          "missing_evidence": "Q1 VNet + Q2 APIM /mcp check"
+          "title": "Deploy MAF 1.0 Front Door & specialists on ACA Plan B (WP-01B / WP-02)",
+          "description": "Use the verified MAF 1.0 3-layer seam (core/clients/hosts, TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) on private ACA (internal_load_balancer_enabled=true, ingress.external_enabled=true, /bcgovhealthcheck=200) calling private Hub APIM /chat/completions, with drop-in Foundry Hosted Agent (PORT=8088) and Decision 1.1 seams pending WP-01A.",
+          "tag": "WP-01B Verified / WP-02",
+          "tone": "success",
+          "committed": true
         },
         {
           "id": "Step 5",

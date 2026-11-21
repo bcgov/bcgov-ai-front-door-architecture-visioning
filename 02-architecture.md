@@ -19,7 +19,7 @@ Use this file as the executive synthesis, and drill into the four TOGAF architec
 | **Application / IS (Phase C — App)** | [application-architecture.md](architecture/application-architecture.md) | [information-systems-architecture.mmd](diagrams/information-systems-architecture.mmd) | Foundry agents, A2A v1.0, APIM `/mcp` gateway, Service Bus, external agent ingress |
 | **Technology (Phase D)** | [technology-architecture.md](architecture/technology-architecture.md) | [technology-landing-zone.mmd](diagrams/technology-landing-zone.mmd) | BC Gov Azure Landing Zone (hub/spoke VNets), Canada Central residency, Entra Blueprints, Defender |
 
-Normative pre-spike contracts live in [contracts-v0.md](architecture/contracts-v0.md), and the machine-readable technology inventory (status, trust zones, ADRs, work packages, and Private Endpoint IP footprint) is maintained in [architecture-registry.json](architecture/architecture-registry.json) ([Markdown catalog](architecture/technology-catalog.md) • [CSV export](architecture/architecture-registry.csv)) via the `managing-architecture-registry` skill.
+Normative pre-spike contracts live in [contracts-v0.md](architecture/contracts-v0.md), concrete implementation/runtime patterns (**Know → Decide → Reason**, **ACA Plan B + MAF 1.0 ALZ Deployment**, and **MAF 1.0 Specialist Workflow Sequence**) live under [architecture/patterns/](architecture/patterns/README.md), and the machine-readable technology inventory (status, trust zones, ADRs, work packages, and Private Endpoint IP footprint) is maintained in [architecture-registry.json](architecture/architecture-registry.json) ([Markdown catalog](architecture/technology-catalog.md) • [CSV export](architecture/architecture-registry.csv)) via the `managing-architecture-registry` skill.
 
 ## Planes
 
@@ -33,18 +33,18 @@ Normative pre-spike contracts live in [contracts-v0.md](architecture/contracts-v
 
 ### 2. Orchestration and discovery plane
 
-- **BC.Gov Front Door (Foundry Hosted Agent / MAF):** hybrid routing—deterministic rules/intent-classifiers + **Azure AI Search** semantic shortlisting for the first hop, reserving LLM reasoning for ambiguous or multi-intent queries.
+- **BC.Gov Front Door (MAF 1.0 on ACA Plan B / Foundry Hosted Agent — Know → Decide → Reason):** hybrid orchestration fabric combining **deterministic software** (`Python` / `step-rules.json`, 0 LLM calls), **decision intelligence** (**Microsoft Decision 1.1** `/providers/microsoft/v1/systemone` pre-generation routing & post-generation evaluation once Hub-enabled in `WP-01A`, never treated as deterministic), **Azure AI Search** semantic shortlisting, and **generative LLM reasoning** only for genuine ambiguity or nuanced communication (see [Know → Decide → Reason Pattern](architecture/patterns/know-decide-reason-pattern.md)).
 - **Runtime Capability Registry (Git → Asymmetrically Signed Blob Bundles → Azure AI Search; Cosmos DB in Stage 2+):** compact manifests for `a2a_v1` agents, `deterministic_api` workflows, `web_form_redirect`, `authoritative_content`, and `human_service` routes.
-- **Domain Capability Nodes & Leaf Specialists:** intermediate domain front doors are deterministic rule/registry nodes (capping synchronous routing at **<= 2 LLM hops** per `ADR-014`); leaf specialists run on **Foundry Agent Service** (or ACA Plan B).
+- **Domain Capability Nodes & Leaf Specialists:** intermediate domain front doors are deterministic rule/registry nodes (capping synchronous routing at **<= 2 LLM hops** per `ADR-014`); leaf specialists run on **MAF 1.0** (verified live on **ACA Plan B** in `WP-01B`, portable to **Foundry Hosted Agents** via `PORT=8088`).
 - **External AI Agent Ingress (Two-Tier A2A + Read-Only MCP):** governed ingress via **edge APIM** (stripping inbound `front-door-envelope/v0`) for Tier A (anonymous cached/structured) and Tier B (`mTLS` + `RFC 9421` verified platforms), plus a signed static `agent-card.json`.
 - **Typed handoff envelope (A2A v1.0):** structured context, provenance, consent, identity assurance, and routing rationale. **A2A v1.0** is used strictly for agent-to-agent delegation; **MCP** is reserved for agent-to-tool/data.
 
 ### 3. Domain capability plane
 
-- Specialist/SME agents (**Foundry Agent Service** with A2A v1.0 endpoints; **Copilot Studio** restricted to Zone 3 internal employee M365/Teams scenarios)
-- Deterministic workflows, forms, and APIs (enforcing hard legal boundaries such as CRT <= $5,000 vs. Small Claims $5,001–$35,000 outside LLM reasoning)
-- Versioned, cryptographically signed `AGENT.md`, `SKILL.md`, and authoritative references stored in **Azure Storage (Blob)** via GitOps CI/CD
-- Curated evaluation sets, SME feedback loops, and asynchronous human escalation via **Azure Service Bus / Event Grid**
+- Specialist/SME agents (**MAF 1.0** on ACA Plan B or **Foundry Agent Service** with A2A v1.0 endpoints; **Copilot Studio** restricted to Zone 3 internal employee M365/Teams scenarios)
+- Deterministic workflows, forms, and APIs (enforcing schema validation, valid choices/aliases, reviewed FAQs, and hard legal boundaries such as CRT <= $5,000 vs. Small Claims $5,001–$35,000 outside LLM reasoning)
+- Versioned, cryptographically signed executable capability packages (`AGENT.md`, `SKILL.md`, machine-deterministic `assets/step-rules.json`, and authoritative `references/`) stored in **Azure Storage (Blob)** via GitOps CI/CD
+- Curated evaluation sets, SME feedback loops, traceable response provenance (`source`, `rule`/`skill`, `rule_version`, `llm_calls`), and asynchronous human escalation via **Azure Service Bus / Event Grid**
 
 ### 4. Knowledge and action plane
 

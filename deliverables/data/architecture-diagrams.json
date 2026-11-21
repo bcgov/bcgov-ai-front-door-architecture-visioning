@@ -1,8 +1,8 @@
 {
   "title": "BC Government AI Front Door — Architecture Diagrams",
   "org_trail": "Government of British Columbia • Architecture Workbench",
-  "subtitle": "10 domain views rendered deterministically from diagrams/*.mmd",
-  "summary": "Select any domain diagram below to open its dedicated full-resolution view, key takeaways, and Mermaid source reference.",
+  "subtitle": "12 domain & runtime pattern views rendered deterministically from diagrams/*.mmd",
+  "summary": "Select any domain or implementation-pattern diagram below to open its dedicated full-resolution view, key takeaways, and Mermaid source reference.",
   "domains": [
     {
       "name": "Conceptual & Discovery",
@@ -82,6 +82,26 @@
           "src": "../../diagrams/request-sequence.mmd",
           "intro": "Step-by-step Courts / Small Claims citizen request from intent intake through capability execution and escalation.",
           "points": ["Typed minimal-context handoff", "Explicit uncertainty and citation", "Warm human handoff fallback"]
+        }
+      ]
+    },
+    {
+      "name": "Implementation & Runtime Patterns (architecture/patterns/)",
+      "description": "Concrete ACA Plan B + MAF 1.0 ALZ deployment and deterministic-first specialist turn sequence verified in WP-01B.",
+      "items": [
+        {
+          "slug": "aca-maf-plan-b-alz-deployment",
+          "title": "ACA Plan B + MAF 1.0 ALZ deployment",
+          "src": "../../diagrams/aca-maf-plan-b-alz-deployment.mmd",
+          "intro": "Active immediate deployment baseline in BC Gov Azure Landing Zone: private ACA ILB, Private Endpoints, Bastion/jumpbox access, and private AI Services Hub APIM.",
+          "points": ["Empirically verified in TEST ALZ (WP-01B)", "Separates working Hub /chat/completions from WP-01A requests", "Adapter-only portability to Foundry Hosted Agents (PORT=8088)"]
+        },
+        {
+          "slug": "maf-specialist-workflow-sequence",
+          "title": "MAF 1.0 V2 specialist workflow sequence",
+          "src": "../../diagrams/maf-specialist-workflow-sequence.mmd",
+          "intro": "Deterministic-first MAF 1.0 WorkflowBuilder pipeline (TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor) with Know -> Decide -> Reason separation.",
+          "points": ["0-LLM-hop deterministic validation via skill-owned step-rules.json", "0.144s live statutory gate verified over Bastion", "Graceful scripted fallback and PII-free OTel (enable_sensitive_data=False)"]
         }
       ]
     },
