@@ -1,0 +1,62 @@
+{
+  "title": "BC Government AI Front Door — Architecture on a Page",
+  "org_trail": "Government of British Columbia • Architecture Workbench",
+  "status": "Target workbench (pre-spike)",
+  "date": "2026-11-20",
+  "hypothesis": "Centralized governance, federated discovery, progressive disclosure. Citizen / External Agent -> Front Door -> Domain Discovery -> Scoped SKILL.md & Refs -> APIM MCP Tools -> System or Human.",
+  "invariants": "A2A v1.0 for agent delegation; MCP over Streamable HTTP (/mcp) via APIM; trust zones enforced in infrastructure, never prompts; runtime discovery separate from Agent 365.",
+  "planes": [
+    {
+      "title": "1. Experience & Ingress",
+      "color": "#013366",
+      "items": ["BC.Gov Web App (ACA)", "External A2A / MCP Ingress", "Azure Front Door + WAF + WORM Static Fallback"]
+    },
+    {
+      "title": "2. Orchestration & Discovery",
+      "color": "#1E5189",
+      "items": ["Foundry Hosted Agent (MAF)", "Azure AI Search (Level-1 compact index)", "Key Vault-signed Blob SKILL.md bundles"]
+    },
+    {
+      "title": "3. Tools & Delegation",
+      "color": "#2E5DD7",
+      "items": ["Azure API Management AI Gateway", "A2A v1.0 domain handoffs", "Prompt Shields + OTel tracing"]
+    },
+    {
+      "title": "4. Identity & Governance",
+      "color": "#42814A",
+      "items": ["Entra Agent ID (1 Blueprint per zone)", "Entra External ID (BCSC OIDC)", "Microsoft Agent 365 (Stage 2+)"]
+    }
+  ],
+  "diagram": {
+    "title": "Conceptual architecture",
+    "src": "../../diagrams/conceptual-architecture.mmd",
+    "alt": "BC Government AI Front Door conceptual architecture",
+    "caption": "Source: diagrams/conceptual-architecture.mmd",
+    "gallery_href": "architecture-diagrams.html"
+  },
+  "trust_zones": [
+    { "name": "Zone 1 — Public unauthenticated", "summary": "Zero PII persisted; deep-link + citizen-carried summary escalation; WORM static fallback.", "color": "#013366" },
+    { "name": "Zone 2 — Authenticated citizen", "summary": "BCSC OIDC + OBO delegation; CIBA action confirmation; Service Bus warm handoff.", "color": "#2E5DD7" },
+    { "name": "Zone 3 — Internal employee", "summary": "Copilot Studio / internal Entra Blueprints; strict isolation from Zone 1/2.", "color": "#42814A" }
+  ],
+  "adr_summary": "ADR-001 to ADR-015 govern federated discovery, progressive disclosure, A2A vs. MCP boundaries, Key Vault signing, and Zone 1/2/3 isolation.",
+  "work_packages": [
+    { "id": "WP-01 (Active)", "summary": "Contracts v0 & /24 IP budget", "committed": true },
+    { "id": "WP-02 (Gate)", "summary": "3-day Stage 0 spike (Q1-Q6)", "committed": false },
+    { "id": "WP-03 (Gate)", "summary": "Zone 1 public pilot + fallback", "committed": false },
+    { "id": "WP-04 (Gate)", "summary": "Deterministic MCP + edge ingress", "committed": false },
+    { "id": "WP-05 (Gate)", "summary": "Zone 2 BCSC OBO spike + pilot", "committed": false },
+    { "id": "WP-06 (Gate)", "summary": "Provincial scale + Agent 365", "committed": false }
+  ],
+  "spikes": [
+    "Foundry Hosted Agent private-network VNet isolation (with ACA Plan B)",
+    "Key Vault asymmetric verification + <= 60s APIM revocation",
+    "Zone 2 cross-tenant BCSC OIDC to Entra Agent ID OBO (with RFC 8693 Plan B)"
+  ],
+  "decisions": [
+    "Approve STRA-before-TEST gate for synthetic-only 3-day Stage 0 spike (WP-02)",
+    "Confirm Foundry Zero-Data-Retention opt-out & AFD edge-PoP residency",
+    "Confirm SME track for 200+ golden utterances across Courts, Housing, Benefits"
+  ],
+  "indigenous_acknowledgment": true
+}

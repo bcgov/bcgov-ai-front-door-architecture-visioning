@@ -1,0 +1,88 @@
+{
+  "title": "BC Government AI Front Door — Program Logic Model",
+  "org_trail": "Government of British Columbia • Service Vision & Strategy",
+  "date": "2026-11-20",
+  "layout": "LR",
+  "style_mode": "classDef",
+  "need": {
+    "id": "N",
+    "title": "Service navigation problem",
+    "subtitle": "Why this exists",
+    "items": [
+      "Citizens experience life events, but must know which ministry, website, or form owns their issue",
+      "Navigating across multiple programs creates avoidable friction, especially for people with urgent or complex needs"
+    ]
+  },
+  "inputs": {
+    "id": "I",
+    "title": "Inputs",
+    "subtitle": "What we invest",
+    "items": [
+      "Approved Canadian cloud platform, security controls, and BC Services Card sign-in",
+      "Ministry subject-matter experts, plain-language service rules, and statutory guidance",
+      "Shared service standards, quality test sets, and human support channels"
+    ]
+  },
+  "activities": {
+    "id": "A",
+    "title": "Activities",
+    "subtitle": "What we do",
+    "items": [
+      "Agree on shared ministry handoff standards that pass only minimal needed facts",
+      "Verify privacy, security, and identity boundaries before any live citizen pilot",
+      "Publish approved ministry guidance so each service loads only its own rules and tools",
+      "Build reliable human escalation and an independent static website fallback"
+    ]
+  },
+  "outputs": {
+    "id": "O",
+    "title": "Outputs",
+    "subtitle": "What we produce",
+    "items": [
+      "One trusted BC.Gov Front Door serving citizens and authorized AI assistants",
+      "Governed ministry services with clear legal disclaimers and citations",
+      "Automated accuracy, fairness, and safety checks before updates go live",
+      "Warm handoff to government staff so citizens never have to repeat their story"
+    ]
+  },
+  "immediate_outcomes": {
+    "id": "IO",
+    "title": "Immediate outcomes",
+    "subtitle": "What changes first",
+    "items": [
+      "Citizens describe their goal in plain language and reach the right service without knowing org charts",
+      "Routine interactions are handled faster with lower citizen effort",
+      "Public, signed-in, and staff access boundaries are enforced reliably in systems"
+    ]
+  },
+  "intermediate_outcomes": {
+    "id": "MO",
+    "title": "Intermediate outcomes",
+    "subtitle": "What changes next",
+    "items": [
+      "Staff have more capacity for complex, sensitive, and high-impact citizen cases",
+      "Ministries add or update services independently without rebuilding the front door",
+      "Teams gain privacy-safe insight into unmet citizen needs and service gaps"
+    ]
+  },
+  "long_term_outcomes": {
+    "id": "LO",
+    "title": "Long-term outcomes",
+    "subtitle": "Ultimate public value",
+    "items": [
+      "Easier 24/7 access to B.C. Government services through one trusted, accessible door",
+      "Sustainable, auditable AI-enabled service delivery that respects ministry accountability"
+    ]
+  },
+  "assumptions": [
+    "Ministries keep their authoritative service rules and policy content accurate and up to date.",
+    "Early technical and privacy checks confirm that public sessions retain zero personal information.",
+    "Factual accuracy, equity, accessibility, and escalation quality are measured alongside speed."
+  ],
+  "external_risks": [
+    "Cross-agency privacy, legal, or licensing approvals may pace when signed-in services can launch.",
+    "External personal AI assistants may send unexpected traffic that requires careful rate and safety controls.",
+    "If ministry content falls out of date, routing quality and citizen trust will suffer."
+  ],
+  "indigenous_acknowledgment": true
+}

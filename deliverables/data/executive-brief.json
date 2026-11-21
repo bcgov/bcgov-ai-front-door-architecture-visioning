@@ -1,0 +1,97 @@
+{
+  "title": "BC Government AI Front Door — Executive Brief",
+  "subtitle": "One trusted front door, right ministry expertise, right service",
+  "org_trail": "Government of British Columbia • Service Vision & Architecture",
+  "audience": "Executive leadership, privacy/policy reviewers, and partner ministries",
+  "date": "2026-11-20",
+  "status": "Working proposal (not yet approved)",
+  "summary": "Citizens experience life events—renewing a licence, responding to court papers, or applying for support—not government org charts. The BC.Gov AI Front Door gives citizens and their authorized AI assistants one trusted entry point that understands what they need, routes them to the right ministry service, completes routine tasks safely, and hands off smoothly to a person whenever needed.",
+  "highlights": [
+    { "label": "Service model", "value": "One Front Door", "tone": "info" },
+    { "label": "What it is not", "value": "No Central Monolith", "tone": "success" },
+    { "label": "Privacy & access", "value": "3 Separate Tiers", "tone": "info" },
+    { "label": "Next decision", "value": "3-Day Tech Check", "tone": "warning" }
+  ],
+  "sections": [
+    {
+      "heading": "What 'one door' does—and does not—mean",
+      "body": "A single front door gives citizens a coherent experience, shared trust signals, and conversational continuity without forcing them to know which ministry or form owns their issue. It does NOT mean one AI model, one central team, one giant data lake, or one assistant with access to every government system. Ministries keep ownership of their own rules, data, approvals, and specialist services.",
+      "images": [
+        {
+          "src": "../images/conceptual-architecture.svg",
+          "alt": "BC Government AI Front Door overview diagram",
+          "caption": "Figure 1: How a citizen or personal AI assistant is routed from one front door to the right ministry service."
+        }
+      ]
+    },
+    {
+      "heading": "Core principles guiding the design",
+      "bullets": [
+        "Citizen intent first (Principle 1): Serve both people directly and their authorized personal AI assistants without requiring anyone to know government structure.",
+        "Load only what is needed (Principle 2): Keep routing lightweight and load detailed ministry rules and tools only after the citizen's need is narrowed.",
+        "Shared governance, ministry ownership (Principle 3): Central teams set security, privacy, and quality standards; ministries own their service rules and accuracy.",
+        "Privacy enforced in systems, not just AI prompts (Principle 4): Public, authenticated citizen, and staff services are strictly separated in infrastructure—and public sessions store no personal information.",
+        "Minimize shared data (Principle 5): Pass only the verified facts needed to help the citizen, never full conversation histories by default.",
+        "Be honest about uncertainty (Principle 6): Enforce hard legal thresholds deterministically and ask clarifying questions rather than guessing.",
+        "People remain part of the service (Principle 7): Preserve warm handoffs to government staff for complex, sensitive, or high-impact cases—plus a reliable static website fallback if AI services degrade.",
+        "Grow step by step (Principle 9): Start with bounded pilot services and let new ministries plug in without rebuilding the front door."
+      ]
+    },
+    {
+      "heading": "Phased delivery plan (from small check to provincial scale)",
+      "cards": [
+        {
+          "id": "Phase 0",
+          "title": "Pre-check & 3-day technical spike",
+          "description": "Agree on shared handoff formats and test core security and private-network assumptions using synthetic (non-personal) data only.",
+          "tag": "Current focus",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Security check before test + go/no-go"
+        },
+        {
+          "id": "Stage 1",
+          "title": "Public information pilot + static fallback",
+          "description": "Launch a read-only public pilot grounded in approved BC.Gov guidance, with an independent static website fallback and direct links to human support.",
+          "tag": "Planned pilot",
+          "tone": "info",
+          "committed": false,
+          "missing_evidence": "Privacy Impact Assessment & zero-retention sign-off"
+        },
+        {
+          "id": "Stage 2",
+          "title": "Guided tasks & external AI assistants",
+          "description": "Add structured self-service tasks per ministry and governed access for external personal AI assistants with clear cost tracking.",
+          "tag": "Future stage",
+          "tone": "neutral",
+          "committed": false,
+          "missing_evidence": "Stage 2 privacy & security approval"
+        },
+        {
+          "id": "Stage 3",
+          "title": "Signed-in citizen services (BC Services Card)",
+          "description": "Enable personalized, signed-in citizen transactions with explicit out-of-band confirmation for any state-changing action and warm handoffs to staff.",
+          "tag": "Future stage",
+          "tone": "neutral",
+          "committed": false,
+          "missing_evidence": "Identity, legal, and Algorithmic Impact Assessment"
+        }
+      ]
+    }
+  ],
+  "decisions_needed": [
+    {
+      "decision": "Approve the 3-day technical compatibility check using synthetic data only",
+      "owner": "Architecture & Security Leads",
+      "target_date": "Before Stage 0 test",
+      "impact": "Confirms cloud networking and security controls before any pilot spending"
+    },
+    {
+      "decision": "Confirm zero-data-retention and Canadian data residency requirements for the public pilot",
+      "owner": "Privacy / OCIO",
+      "target_date": "Before Stage 1 pilot",
+      "impact": "Required privacy guardrail before serving public citizens"
+    }
+  ],
+  "indigenous_acknowledgment": true
+}

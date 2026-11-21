@@ -1,0 +1,103 @@
+{
+  "title": "BC Government AI Front Door — Architecture Diagrams",
+  "org_trail": "Government of British Columbia • Architecture Workbench",
+  "subtitle": "10 domain views rendered deterministically from diagrams/*.mmd",
+  "summary": "Select any domain diagram below to open its dedicated full-resolution view, key takeaways, and Mermaid source reference.",
+  "domains": [
+    {
+      "name": "Conceptual & Discovery",
+      "description": "High-level front-door vision, recursive domain discovery, and progressive-disclosure mechanics.",
+      "items": [
+        {
+          "slug": "conceptual-architecture",
+          "title": "Conceptual architecture",
+          "src": "../../diagrams/conceptual-architecture.mmd",
+          "intro": "One-page conceptual view from Citizen / External Agent through Front Door, domain discovery, and governed MCP/A2A tools.",
+          "points": ["Separates discovery from authorization", "Progressive context loading", "Human escalation preserved"]
+        },
+        {
+          "slug": "federated-discovery",
+          "title": "Federated discovery",
+          "src": "../../diagrams/federated-discovery.mmd",
+          "intro": "Recursive domain registries and domain front doors allowing ministries to onboard independently without a central prompt monolith.",
+          "points": ["Level-1 compact semantic shortlisting", "Signed Blob skill bundles", "Ministry-owned specialist capabilities"]
+        },
+        {
+          "slug": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "src": "../../diagrams/progressive-disclosure.mmd",
+          "intro": "Four-step context loading chain: manifest -> instructions (SKILL.md) -> authoritative references -> scoped MCP tools.",
+          "points": ["Keeps orchestrator prompts small and accurate", "Prevents tool confusion across domains", "Enforces least-privilege tool scoping"]
+        }
+      ]
+    },
+    {
+      "name": "TOGAF BDAT Views",
+      "description": "Data, Information Systems/Application, and Technology Landing Zone views aligned with Microsoft Azure & Foundry.",
+      "items": [
+        {
+          "slug": "data-architecture",
+          "title": "Data architecture (TOGAF Phase C — Data)",
+          "src": "../../diagrams/data-architecture.mmd",
+          "intro": "Registries, vector DBs (Azure AI Search), Key Vault-signed skill bundles, session state, and Agent 365 telemetry.",
+          "points": ["Zone 1 zero-PII persistence", "Freshness metadata and tombstones", "Runtime discovery separate from Agent 365"]
+        },
+        {
+          "slug": "information-systems-architecture",
+          "title": "Information systems architecture (TOGAF Phase C — Application)",
+          "src": "../../diagrams/information-systems-architecture.mmd",
+          "intro": "Callers, Foundry Hosted/Prompt Agents, A2A v1.0 delegation, APIM /mcp gateway, and systems of record.",
+          "points": ["Mandatory APIM AI Gateway for all MCP tools", "A2A v1.0 for agent-to-agent handoffs", "WORM-locked static fallback site"]
+        },
+        {
+          "slug": "technology-landing-zone",
+          "title": "Technology landing zone (TOGAF Phase D)",
+          "src": "../../diagrams/technology-landing-zone.mmd",
+          "intro": "BC Gov Azure Landing Zone hub/spokes, private endpoints, Entra Agent Identity Blueprints, and Defender for Cloud.",
+          "points": ["Canada Central/East residency", "/24 subnet and Private Endpoint IP budgeting", "Stage 0 VNet compatibility spike (WP-02)"]
+        },
+        {
+          "slug": "microsoft-implementation",
+          "title": "Microsoft implementation hypothesis",
+          "src": "../../diagrams/microsoft-implementation.mmd",
+          "intro": "Current Microsoft Azure and Foundry service mapping subject to BC Gov PIA/STRA, FOIPPA, and licensing validation.",
+          "points": ["Foundry Hosted Agent + ACA Plan B", "Entra External ID (BCSC OIDC) for Zone 2", "Copilot Studio restricted to Zone 3 internal"]
+        }
+      ]
+    },
+    {
+      "name": "Security, Trust & Runtime Flows",
+      "description": "Infrastructure-enforced trust zones and end-to-end citizen request execution.",
+      "items": [
+        {
+          "slug": "trust-boundaries",
+          "title": "Trust boundaries (Zones 1, 2, and 3)",
+          "src": "../../diagrams/trust-boundaries.mmd",
+          "intro": "Strict separation of Public (Zone 1), Authenticated Citizen (Zone 2), and Internal Employee (Zone 3) outside prompts.",
+          "points": ["1 Entra Agent Identity Blueprint per trust zone", "Policy-enforced gateway isolation", "No cross-zone privilege escalation"]
+        },
+        {
+          "slug": "request-sequence",
+          "title": "End-to-end request sequence",
+          "src": "../../diagrams/request-sequence.mmd",
+          "intro": "Step-by-step Courts / Small Claims citizen request from intent intake through capability execution and escalation.",
+          "points": ["Typed minimal-context handoff", "Explicit uncertainty and citation", "Warm human handoff fallback"]
+        }
+      ]
+    },
+    {
+      "name": "Evolution & Lineage",
+      "description": "How the architecture evolved from the initial Small Claims prototype to the federated front door.",
+      "items": [
+        {
+          "slug": "architecture-evolution",
+          "title": "Architecture evolution",
+          "src": "../../diagrams/architecture-evolution.mmd",
+          "intro": "Lineage from the Small Claims prototype through progressive-disclosure and Microsoft Landing Zone refinement.",
+          "points": ["Preserves historical decisions in history/", "Iterative ADRs (ADR-001 to ADR-015)", "Incremental Stage 0 to Stage 3 delivery"]
+        }
+      ]
+    }
+  ],
+  "indigenous_acknowledgment": true
+}

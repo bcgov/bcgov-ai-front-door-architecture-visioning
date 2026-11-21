@@ -1,0 +1,106 @@
+{
+  "title": "BC Government AI Front Door — Azure Landing Zone POC Implementation Plan",
+  "subtitle": "Agent-executable Stage 0 / WP-02 build plan for a private-network basic agent accessed via Azure Bastion",
+  "org_trail": "Government of British Columbia • Technical Delivery & Stage 0 Spike",
+  "audience": "Delivery agents, platform/cloud engineers, and security reviewers",
+  "date": "2026-11-20",
+  "status": "Stage 0 POC Blueprint (Synthetic Data Only)",
+  "summary": "Step-by-step implementation plan to stand up a minimal, private-network AI Front Door proof-of-concept (WP-02) inside a BC Gov Azure Landing Zone spoke in Canada Central, using synthetic non-PII data only and accessed via Azure Bastion + a no-public-IP jumpbox VM.",
+  "highlights": [
+    { "label": "Target region", "value": "Canada Central", "badge": "Synthetic data only", "tone": "info" },
+    { "label": "Network access", "value": "Azure Bastion", "badge": "No public IP on jumpbox", "tone": "success" },
+    { "label": "Work package", "value": "WP-01 -> WP-02", "badge": "3-day compatibility spike", "tone": "info" },
+    { "label": "Entry gate", "value": "STRA-before-TEST", "badge": "Required before deploy", "tone": "warning" }
+  ],
+  "sections": [
+    {
+      "heading": "POC topology and BC Gov Landing Zone constraints",
+      "body": "The POC validates core agent orchestration, private-endpoint DNS resolution, and APIM /mcp governance inside a BC Gov Azure Landing Zone spoke without exposing public endpoints or storing real citizen PII. Platform/CI/CD execution follows bcgov-devops-platform-workbench (designing-bc-gov-azure-landing-zones, operating-azure-bastion-jumpbox, configuring-azure-github-oidc, delivering-azure-terraform).",
+      "images": [
+        {
+          "src": "../images/technology-landing-zone.svg",
+          "alt": "BC Gov Azure Landing Zone topology for AI Front Door",
+          "caption": "Figure 1: Hub/spoke Landing Zone topology with Private Endpoints and Bastion access (source: diagrams/technology-landing-zone.mmd)."
+        }
+      ]
+    },
+    {
+      "heading": "Phased POC build steps (agent & engineer checklist)",
+      "cards": [
+        {
+          "id": "Step 1",
+          "title": "Pre-flight gates & subnet budget (WP-01)",
+          "description": "Pass STRA-before-TEST gate for synthetic-only spike; confirm spoke /24 subnet budget, AzureBastionSubnet (/26 or larger), and hub firewall egress tickets.",
+          "tag": "Gate: STRA-before-TEST",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "STRA sign-off + /24 subnet allocation"
+        },
+        {
+          "id": "Step 2",
+          "title": "Bastion & no-public-IP jumpbox access",
+          "description": "Provision Azure Bastion (Standard SKU for native/tunnel access) in AzureBastionSubnet and a Linux/Windows jumpbox with NO public IP (NSG allows SSH 22 only from AzureBastionSubnet). Never enable Defender JIT (breaks Bastion).",
+          "tag": "operating-azure-bastion-jumpbox",
+          "tone": "info",
+          "committed": true
+        },
+        {
+          "id": "Step 3",
+          "title": "Spoke Private Endpoints & hub DNS",
+          "description": "Deploy Azure AI Search (Zone 1), Azure Blob Storage, Azure Key Vault, Azure Container Registry, and Azure API Management with Private Endpoints. Set private DNS integration to 'No' (ignore_changes = [private_dns_zone_group])—the hub owns privatelink zones.",
+          "tag": "Hub-owned DNS",
+          "tone": "info",
+          "committed": true
+        },
+        {
+          "id": "Step 4",
+          "title": "Deploy basic Front Door agent & mocked MCP tool",
+          "description": "Deploy 1 Microsoft Foundry Hosted Agent (or ACA Plan B if VNet injection blocks in Q1), 1-3 leaf Prompt Agents with synthetic SKILL.md manifests, and 1 mocked Azure Functions MCP server behind spoke APIM (/mcp).",
+          "tag": "WP-02 Core (Q1-Q4)",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Q1 VNet + Q2 APIM /mcp check"
+        },
+        {
+          "id": "Step 5",
+          "title": "Verify from jumpbox via Bastion tunnel",
+          "description": "From inside the VNet (jumpbox or az network bastion tunnel), verify private DNS resolution (private 10.x IP, never public), invoke the Front Door agent with 50-80 synthetic utterances, and test negative APIM auth.",
+          "tag": "Data-plane verification",
+          "tone": "success",
+          "committed": true
+        },
+        {
+          "id": "Step 6",
+          "title": "Record Q1-Q6 go/no-go & cost-control teardown",
+          "description": "Document Q1-Q6 findings in 04-open-questions.md / ADRs; confirm Plan B (ACA) if needed; deallocate jumpbox and delete/schedule Bastion off-hours (keep AzureBastionSubnet) to control POC cost.",
+          "tag": "Exit criteria",
+          "tone": "info",
+          "committed": true
+        }
+      ]
+    },
+    {
+      "heading": "Non-negotiable Landing Zone & Bastion guardrails",
+      "bullets": [
+        "Control-plane vs. data-plane split: Run Terraform/ARM calls (management.azure.com) from GitHub-hosted runners via OIDC; tunnel through Bastion ONLY for private data-plane operations (testing private agent/APIM endpoints, ACR push, AI Search indexing, Key Vault secrets).",
+        "DNS verification inside VNet only: Always resolve private-endpoint FQDNs from the jumpbox or --socks5-hostname tunnel, never from a local laptop.",
+        "Zero real PII in Stage 0: Use synthetic test utterances and mocked statutory responses only until Zone 1 PIA/STRA and Foundry Zero-Data-Retention opt-out are approved."
+      ]
+    }
+  ],
+  "decisions_needed": [
+    {
+      "decision": "Confirm spoke subscription, /24 CIDR, and AzureBastionSubnet (/26) availability for Stage 0 POC",
+      "owner": "Platform / Landing Zone Team",
+      "target_date": "Before Step 2",
+      "impact": "Enables private-network jumpbox and Private Endpoint deployment"
+    },
+    {
+      "decision": "Approve STRA-before-TEST for synthetic-only 3-day spike (WP-02)",
+      "owner": "Security / Privacy Leads",
+      "target_date": "Before Step 4",
+      "impact": "Unblocks deploying the basic Foundry/ACA agent and APIM /mcp endpoint"
+    }
+  ],
+  "indigenous_acknowledgment": true
+}

@@ -1,0 +1,99 @@
+---
+marp: true
+theme: default
+paginate: true
+style: |
+  section {
+    font-family: 'BC Sans', 'Noto Sans', sans-serif;
+    background-color: #FAF9F8;
+    color: #2D2D2D;
+    padding: 48px 56px;
+  }
+  section.title-slide, section.closing-slide {
+    background-color: #013366;
+    color: #FFFFFF;
+    border-bottom: 8px solid #FBD389;
+  }
+  section.closing-slide {
+    background-color: #252423;
+    border-top: 6px solid #FBD389;
+    border-bottom: none;
+  }
+  h1, h2 { color: #013366; font-weight: 700; }
+  section.title-slide h1, section.title-slide h2, section.closing-slide h1, section.closing-slide h2 {
+    color: #FFFFFF;
+  }
+  table { font-size: 0.85em; width: 100%; border-collapse: collapse; }
+  th { background-color: #013366; color: #FFFFFF; padding: 8px 10px; text-align: left; }
+  td { border-top: 1px solid #D8D8D8; padding: 8px 10px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .ack { margin-top: 28px; padding-top: 12px; border-top: 2px solid #FBD389; font-size: 0.72em; color: #E2ECF7; }
+---
+
+---
+
+<!-- _class: title-slide -->
+
+# BC Government AI Front Door
+## One door, right expertise, right service
+
+Government of British Columbia • Executive Overview • Architecture & Service Design • 2026-11-20
+<div class="ack">We acknowledge with respect that the Government of British Columbia operates on the traditional territories of Indigenous Peoples across the province, and we recognize their continuing relationships with the land.</div>
+
+---
+
+## The problem and the one-door vision
+
+Citizens experience life events and goals, not ministry org charts.
+- One door means a coherent citizen experience, common trust signals, and reliable routing.
+- It does NOT mean one AI model, one central team, or one giant data lake.
+- Ministries keep ownership of their own rules, approvals, and specialist services.
+---
+
+## How we keep it safe and scalable
+
+<div class="columns">
+<div>
+
+### For citizens and staff
+
+- Plain-language routing without knowing ministry boundaries
+- Loads only the specific rules needed for the citizen's request
+- Warm handoffs to staff for complex or high-risk cases
+
+</div>
+<div>
+
+### Governance and privacy
+
+- Public, signed-in citizen, and staff access strictly separated
+- Minimal facts passed between services—never full transcripts by default
+- Independent static website fallback if AI services degrade
+
+</div>
+</div>
+---
+
+## Incremental delivery stages
+
+| Stage | Focus | Approval gate |
+| --- | --- | --- |
+| Phase 0 | Shared handoff standards & 3-day technical spike (synthetic data) | Security check before test |
+| Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off |
+| Stage 2 | Guided ministry tasks & governed external AI assistants | Stage 2 privacy & cost tracking |
+| Stage 3 | Signed-in citizen services (BC Services Card) + staff handoff | Identity, legal, & AIA sign-off |
+---
+
+## Immediate decisions needed
+- Approve the 3-day technical check using synthetic (non-personal) data only.
+- Confirm zero-data-retention and Canadian data residency for the public pilot.
+- Confirm ministry subject-matter experts to build initial service test sets.
+---
+
+<!-- _class: closing-slide -->
+
+## Thank you
+
+Government of British Columbia • Executive Overview
+
+<div class="ack">We acknowledge with respect that the Government of British Columbia operates on the traditional territories of Indigenous Peoples across the province, and we recognize their continuing relationships with the land.</div>
