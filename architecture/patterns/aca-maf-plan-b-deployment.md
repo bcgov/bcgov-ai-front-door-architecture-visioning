@@ -1,8 +1,8 @@
 # Solution Deployment Architecture: ACA Plan B + MAF 1.0 in BC Gov Azure Landing Zone
 
-> **Editable Mermaid source:** [diagrams/aca-maf-plan-b-alz-deployment.mmd](../diagrams/aca-maf-plan-b-alz-deployment.mmd)
+> **Editable Mermaid source:** [diagrams/aca-maf-plan-b-alz-deployment.mmd](../../diagrams/aca-maf-plan-b-alz-deployment.mmd)
 >
-> **Status:** Active immediate deployment baseline (`WP-01B` / `WP-02`), grounded in the [November 2026 ALZ & AI Services Hub experiment](../research/alz-ai-hub-experiment-2026-11.md), [MAF 1.0 Deep Dive](../research/microsoft-agent-framework-maf.md), [Foundry Hosted Agents Deep Dive](../research/foundry-hosted-agents-deep-dive.md), and [Microsoft Decision 1.1 Research](../research/microsoft-decision-1-1-routing.md).
+> **Status:** Active immediate deployment baseline (`WP-01B` / `WP-02`), grounded in the [November 2026 ALZ & AI Services Hub experiment](../../research/alz-ai-hub-experiment-2026-11.md), [MAF 1.0 Deep Dive](../../research/microsoft-agent-framework-maf.md), [Foundry Hosted Agents Deep Dive](../../research/foundry-hosted-agents-deep-dive.md), and [Microsoft Decision 1.1 Research](../../research/microsoft-decision-1-1-routing.md).
 
 ## 1. Deployment Diagram (BC Gov Azure Landing Zone)
 

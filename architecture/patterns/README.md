@@ -1,0 +1,8 @@
+# Architecture Patterns & Runtime Views (`architecture/patterns/`)
+
+Implementation-level deployment topologies and runtime sequence diagrams that sit beneath the high-level TOGAF BDAT views in [architecture/](../).
+
+| Pattern | Scope | Editable Mermaid Source |
+|---|---|---|
+| [ACA Plan B + MAF 1.0 ALZ Deployment](aca-maf-plan-b-deployment.md) | Concrete BC Gov Azure Landing Zone deployment of MAF 1.0 containers on private ACA + Private Endpoints + Shared AI Services Hub APIM (`WP-01B` / `WP-02`). | [aca-maf-plan-b-alz-deployment.mmd](../../diagrams/aca-maf-plan-b-alz-deployment.mmd) |
+| [MAF 1.0 V2 Specialist Workflow Sequence](maf-specialist-workflow-sequence.md) | End-to-end runtime turn sequence inside a MAF 1.0 specialist (`hosts/` → `TurnGateExecutor` → `ClarifyAgentExecutor` → `SkillsProvider` → Hub `/chat/completions` + deterministic PDF boundary + scripted fallback). | [maf-specialist-workflow-sequence.mmd](../../diagrams/maf-specialist-workflow-sequence.mmd) |
