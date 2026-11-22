@@ -8,12 +8,12 @@
 
 ## Executive Verdict
 
-**Recommendation: Standardize on Microsoft Agent Framework (MAF 1.0) immediately as the single agent and workflow runtime for both ACA Plan B (`WP-02` Stage 0 Spike) and future Microsoft Foundry Hosted Agents.**
+**Recommendation: Evaluate Microsoft Agent Framework (MAF) for the ACA Plan B `WP-02` spike using the execution boundaries and tests below; treat Foundry portability and production adoption as decisions requiring separate evidence.**
 
-MAF reached **v1.0 General Availability (GA) on April 2, 2026** for both **Python** and **.NET**. Its architecture directly resolves the core strategic tension uncovered in our November 2026 ALZ experiment:
+MAF reached **v1.0 General Availability (GA) on April 2, 2026** for both **Python** and **.NET**. Its architecture offers mechanisms relevant to the strategic tension uncovered in the November 2026 ALZ experiment; deployment and portability claims require separate verification:
 
-1. **Zero-rewrite portability:** The same MAF agent and workflow graph codebase can run today inside a private **Azure Container App (Plan B)** calling the BC Gov AI Services Hub `/openai/v1/chat/completions` endpoint via `AzureOpenAIChatClient`, and later be promoted to **Microsoft Foundry Hosted Agents** by swapping only the outer hosting adapter (`azure-ai-agentserver-agentframework` / `Azure.AI.AgentServer.AgentFramework`) and model client.
-2. **Native alignment with Front Door invariants:** MAF provides first-class support for **A2A v1.0** (`A2AAgent`, `A2AExecutor`, `MapA2AHttpJson`), **MCP over Streamable HTTP** (`MCPStreamableHTTPTool`), **progressive disclosure of `SKILL.md` packages** (`FileAgentSkillsProvider` / `AgentSkillsProvider`), **deterministic directed-graph workflows with human-in-the-loop checkpoints** (`WorkflowBuilder`, `CheckpointManager`, `request_info`), and **PII-safe OpenTelemetry** (`enable_sensitive_data=False` by default).
+1. **Portability seam:** A shared MAF agent can be composed behind separate hosting and model-client adapters. Small Claims uses `OpenAIChatCompletionClient` with `AsyncOpenAI` against the Hub chat-completions endpoint. A zero-rewrite Foundry promotion has not been demonstrated; validate workflow hosting, identity, networking, and feature compatibility in the target environment.
+2. **Framework mechanisms:** MAF offers workflow, middleware, context, tool, and observability primitives. Domain rules, authorization, PII-safe configuration, retries, and governance remain application and platform responsibilities. Python runtime skills in the pinned Small Claims implementation use `SkillsProvider(FileSkillsSource(...))`; other protocol and hosting integrations require independent validation.
 3. **Unblocks `WP-02` today:** Because MAF's chat-completions client targets standard `/chat/completions`, it works cleanly through the current BC Gov AI Services Hub private APIM gateway despite the Hub's `pii-anonymization.xml` policy currently breaking `/openai/v1/responses`.
 
 > **Empirical Python 3.12 Verification (`WP-01B`, Nov 2026 — `JAG-CSO-Assistant` `feat/small-claims-v2-maf`):** Live `pip-compile` + `pytest` (`20/20` passed, zero conflicts with `fastapi==0.165.0` / `opentelemetry-api==1.45.2`) confirmed four concrete 1.0 GA packaging details:
@@ -21,6 +21,89 @@ MAF reached **v1.0 General Availability (GA) on April 2, 2026** for both **Pytho
 > 2. Pre-GA `FileAgentSkillsProvider` evolved at 1.0 GA into **`SkillsProvider(FileSkillsSource(...))`** exported directly from `agent_framework` (`ContextProvider`).
 > 3. `Agent(middleware=[...])` executes `AgentMiddleware` for all `SupportsChatGetResponse` clients (including mock `BaseChatClient` stubs), whereas `ChatMiddleware` runs on clients inheriting `ChatMiddlewareLayer` (e.g., `OpenAIChatCompletionClient`).
 > 4. `agent-framework-a2a` (`1.0.0b261112`) and `azure-ai-agentserver-agentframework` (`1.0.0b17`) remain **pre-release**; isolating them in `requirements-foundry.in` keeps core ACA `requirements.txt` 100% GA.
+
+---
+
+## Implementation evidence update: Small Claims V2 (November 2026)
+
+This update draws on the sibling JAG-CSO-Assistant application’s `small-claims-agent-app/docs/maf-implementation-guide.md` and `maf-implementation-flow.mmd`, and its mocked-model tests. It qualifies older design and portability claims throughout this research: treat proposed features as targets until exercised in Front Door and its actual infrastructure.
+
+### Four MAF capability areas: Small Claims implementation map
+
+This map describes the Small Claims source and test paths, not a claim that every
+feature is live in Front Door or that a particular deployment revision is healthy.
+The overall citizen-facing Small Claims application is the assistant; MAF `Agent`
+is one framework object inside it. **Executed by MAF does not mean provided by MAF.**
+
+| Microsoft capability area | Small Claims status | What is actually wired and who supplies behaviour |
+|---|---|---|
+| **Agents** | **USED** | The application constructs MAF `Agent`. Its `ClarifyAgentExecutor` calls `Agent.run()` when application-owned deterministic routing forwards a turn. MAF `OpenAIChatCompletionClient` connects the agent pipeline to the app-configured OpenAI `AsyncOpenAI` Hub/APIM connection. |
+| **Harness Agent** | **NOT USED** | The app does not construct a MAF Harness Agent or use its planning, todos, compaction, harness file/memory facilities, background agents, or autonomous long-running loops. |
+| **Workflows** | **USED** | MAF `WorkflowBuilder`, `Workflow`, `Executor`, `handler`, and `WorkflowContext` execute `TurnGateExecutor -> StepValidatorExecutor -> ClarifyAgentExecutor`. The app supplies the turn gate, JSON rules engine, validations, deterministic replies and decision to seek clarification. |
+| **Integrations** | **USED** | The app wires the model client, native Agent Skills provider, skill-tool invocation, agent/chat middleware and OpenTelemetry configuration described below. The provider and tool loop are framework mechanisms; skill content, runner controls, retries, fallback and logging policy are application code. |
+
+The configured host is FastAPI/Uvicorn in Azure Container Apps, with MAF used as
+Python libraries. `hosts/foundry_server.py` is an optional Foundry Hosted Agent
+entrypoint; it is not the current ACA host or proof of a Foundry deployment. The
+normal Small Claims chat path does not use MCP servers/tools, MAF multi-agent
+orchestration, or an app-managed MAF session/history passed across turns. Tests
+create sessions for isolated tool/approval scenarios; that is not evidence of
+persistent production chat history. The A2A agent-card capability listing is not
+MAF Agent Skills or proof of a MAF A2A executor.
+
+The app configures MAF `configure_otel_providers(enable_sensitive_data=False)`;
+framework instrumentation is distinct from the app's metadata-only logging and
+retry policies. Actual export depends on runtime configuration. Native MAF Agent,
+Chat, and applicable Function middleware are mechanisms; the app has custom Agent
+and Chat middleware but no custom `FunctionMiddleware` subclass.
+
+### Ownership and execution
+
+| MAF mechanism | Small Claims application responsibility |
+|---|---|
+| `Agent`, `WorkflowBuilder`, `Executor`, `handler`, `WorkflowContext` | Factory, graph wiring, deterministic turn gate, JSON rules, postal-code validation, FAQs and routing decisions |
+| `OpenAIChatCompletionClient` and function-invocation pipeline | Hub URL parsing, API-version query, authentication headers, deployment selection and application error mapping |
+| `FileSkillsSource`, `SkillsProvider`, `ContextProvider` | Packaged skill content and application-owned `SmallClaimsSkillSource` / `LocalSmallClaimsSkillSource` adapter |
+| Agent/chat/function middleware hooks and invocation contexts | Application retry, telemetry and tool-execution policies; host-owned fallback |
+| Skill discovery, native tool operations and script-approval mechanism | Script implementation, allowlist, host workspace, execution policy and approval/resume integration |
+
+`AsyncOpenAI` is the OpenAI SDK's asynchronous HTTP transport, not a MAF class. The application configures it with the Hub base URL, `default_query`, and API Management (APIM) headers, then passes it into `OpenAIChatCompletionClient`. Microsoft’s [Python pipeline documentation](https://learn.microsoft.com/en-us/agent-framework/concepts/agents/agent-pipeline?pivots=programming-language-python) distinguishes the outer Agent pipeline from the interchangeable chat-client pipeline.
+
+```mermaid
+flowchart LR
+    API["Application API"] --> WF["MAF Workflow"]
+    WF --> GATE["Application gate + validation"]
+    GATE -->|"Handled"| API
+    GATE -->|"Clarification"| AGENT["MAF Agent"]
+    SOURCE["Application skill packages"] --> FILES["MAF FileSkillsSource"]
+    FILES --> PROVIDER["MAF SkillsProvider"]
+    PROVIDER -->|"Context provider + tools"| AGENT
+    AGENT --> CLIENT["MAF OpenAIChatCompletionClient"]
+    CLIENT --> SDK["OpenAI AsyncOpenAI"]
+    SDK --> HUB["BC Gov Hub APIM"]
+    CLIENT -->|"Model-requested operation"| TOOL["MAF skill tool"]
+    TOOL --> PROVIDER
+    PROVIDER -->|"Approved script + host workspace"| RUNNER["Application script runner"]
+    PROVIDER -->|"Tool result"| CLIENT
+```
+
+The diagram is conceptual: the outer workflow and agent pipeline are separate, and a deterministic gate may return without a model call. Agent middleware wraps a run; chat middleware runs per model request; function middleware intercepts tool calls. MAF supplies interception, while the application implements the policies. Small Claims uses application-written agent/chat telemetry and retries; it does not establish a custom function middleware policy merely by registering the provider. SDK, chat and agent retries can compound latency and request counts.
+
+### Prompt loading, runtime skills and execution
+
+Small Claims directly reads its agent markdown and intake skill markdown into the system instructions. Its `load_agent_instructions()` and `load_skill_instructions()` helpers are application code; they are not MAF tools. Separately, the MAF `SkillsProvider` advertises discovered skills and supplies `load_skill`, `read_skill_resource`, and `run_skill_script`. A model may request those operations through the chat client's tool loop; direct preloading does not prove a native tool was called. Loading instructions does not execute a script.
+
+The configured flags `disable_load_skill_approval=True` and `disable_read_skill_resource_approval=True` turn off approval prompts for those reads; they do not disable the functions. Script approval is separate. The Small Claims runner requires both approval and a host-supplied workspace passed as tool runtime context. Its allowlist, path checks, subprocess environment and timeout are application controls and do not constitute an OS sandbox for arbitrary code. Its normal `/api/chat` path does not provide an approval-resume flow or script workspace, so script execution is not established as an enabled citizen chat action. The PDF endpoint calls the skill-owned renderer through an application adapter without a model/tool call; its filing adapter creates local mock artifacts only.
+
+### Evidence and open work
+
+- **Observed with mocks:** Small Claims tests exercised its real MAF Agent, OpenAI chat client and skill provider against mocked HTTP model responses, including load, resource read and approved script execution for three packages, plus generated artifact checks and denial cases. These tests do not demonstrate live Hub tool calling or live model tool-selection frequency.
+- **Not established:** improved answer quality, reliability, latency or cost compared with a direct SDK implementation. A configured framework integration is not itself a measured benefit.
+- **Hosting limits:** the Small Claims FastAPI host uses an application JSON-RPC A2A dispatcher; it does not instantiate MAF `A2AExecutor`. Its Foundry wrapper is optional code, not evidence of a deployed Foundry host. Test agent *and workflow* portability, dependencies, identity, networking and runtime semantics before promising a zero-rewrite migration.
+- **Provenance limits:** `WorkflowTurnResult.llm_calls=1` labels a clarification invocation; it does not measure individual HTTP requests. Tool loops and retries can yield more than one request.
+- **Safety and governance:** MAF hooks, structured outputs, checkpointing and provider abstractions do not independently prove authorization, semantic correctness, durable recovery, privacy or provider feature parity. Implement and verify controls outside prompts, including this repository's trust-zone boundaries.
+
+Use the [Microsoft middleware documentation](https://learn.microsoft.com/en-us/agent-framework/concepts/agents/middleware/?pivots=programming-language-python) and [Python Agent Skills documentation](https://learn.microsoft.com/en-us/agent-framework/agents/skills?pivots=programming-language-python) alongside the pinned package implementation. The earlier sections contain historical API names and proposed patterns; the pinned SDK and the evidence in this update take precedence for the Small Claims implementation.
 
 ---
 
@@ -86,7 +169,7 @@ flowchart TB
 ### 2.2 Concrete Hosting Patterns
 
 #### Pattern A: Azure Container Apps (ACA Plan B — Works in BC Gov ALZ Today)
-In Python (matching the validated `small-claims-agent-app` stack), the container runs **FastAPI / Starlette + Uvicorn** exposing:
+The following is a **proposed Front Door Python host pattern**, not a description of what the Small Claims app already implements. The Small Claims container uses FastAPI/Uvicorn and its own A2A JSON-RPC dispatcher; it does not instantiate `A2AExecutor` or an AG-UI endpoint:
 - `GET /bcgovhealthcheck` returning HTTP `200` (required by the BC Gov ALZ perimeter health contract, degrading gracefully if AI dependencies are unavailable).
 - Citizen UI / BFF streaming via `agent_framework.ag_ui` (`add_agent_framework_fastapi_endpoint`).
 - Standards-compliant A2A v1.0 endpoints via `A2AExecutor` + `a2a-sdk`.
@@ -110,6 +193,8 @@ Microsoft Foundry Hosted Agents run containerized custom code inside managed, se
 - **.NET (`Azure.AI.AgentServer.AgentFramework`):** Equivalent NuGet hosting extension wrapping an `AIAgent` or MAF workflow for the Foundry Responses (`/responses`) and Invocations (`/invocations`) protocols.
 
 #### Portability Assessment
+
+The table below is a proposed target, not a demonstrated zero-change migration. Validate each row in the actual Foundry host, including workflow execution and service integrations.
 | Layer | Changes Required Moving ACA Plan B → Foundry Hosted Agents |
 |---|---|
 | MAF Workflow graph, executors, routing rules | **None** |
@@ -146,7 +231,7 @@ MAF treats remote A2A agents as first-class `AIAgent` instances, keeping protoco
 - **Distributed tracing:** Current MAF MCP integration (aligned with MCP SDK 2.x lifecycles) automatically propagates W3C OpenTelemetry trace context via MCP `_meta` fields, giving end-to-end spans from Front Door → APIM → MCP Function server.
 
 ### 3.3 Mapping Progressive Disclosure to MAF (`manifest → AGENT.md/SKILL.md → references → scoped MCP tools`)
-A standout finding of this research is that **MAF natively implements the open Agent Skills (`SKILL.md`) progressive-disclosure pattern** via **`FileAgentSkillsProvider`** (Python) and **`AgentSkillsProvider`** (.NET), which are built on `AIContextProvider`:
+MAF supports the Agent Skills (`SKILL.md`) progressive-disclosure pattern. The Small Claims pinned Python packages use `SkillsProvider(FileSkillsSource(...))` registered as a `ContextProvider`; the following signed-Blob and search stages are proposed Front Door design work, not existing Small Claims functionality:
 
 | Progressive Disclosure Stage | Front Door Architecture Requirement | Native MAF Implementation Pattern |
 |---|---|---|
@@ -262,8 +347,93 @@ In our November 2026 experiment ([alz-ai-hub-experiment-2026-11.md](alz-ai-hub-e
 
 ---
 
+## 7. Official Overview Cross-Check (Microsoft Learn, updated 2026-10-28)
+
+Source: [Microsoft Agent Framework Overview](https://learn.microsoft.com/en-us/agent-framework/overview/?pivots=programming-language-python) (Python pivot), plus the linked Harness and Workflows concept pages (fetched November 2026). This section adds what the earlier sections did not cover and records where the official quickstart differs from our BC Gov path.
+
+### 7.1 Four Primary Areas (Official Framing)
+
+| Area | What Microsoft says it is | Front Door relevance |
+|---|---|---|
+| **Agents** | LLM-driven units that call tools and MCP servers; providers include Microsoft Foundry, Anthropic, Azure OpenAI, OpenAI, Ollama, and others. | Core leaf-agent primitive (§1.2). |
+| **Harness Agent** | An opinionated, batteries-included agent for long multi-step work: planning/todos, context compaction, file access and memory, "don't ask again" tool approval, observability. | **New to this doc.** Could accelerate `WP-02` spikes, but its defaults need review before any citizen-facing use (§7.3). |
+| **Workflows** | Functional and graph-based execution paths connecting agents and functions. | Matches the deterministic routing graph in §4. Python also has an *experimental* functional API (`@workflow`, `@step`). |
+| **Integrations** | Model providers, agent services, tools, context providers, middleware, evaluation, UI frameworks. | Confirms the model-client seam in §2 and §5.3. |
+
+Official guidance on the core decision: **use an agent** for open-ended or conversational work that needs autonomous tool use; **use a workflow** when steps are well-defined or execution order must be explicit; and **if a plain function can handle the task, use the function instead of an agent**. This is the same deterministic-first principle the Front Door already enforces (§4.2, item 1).
+
+### 7.2 Harness Agent: What It Composes
+
+The Harness is a composition of existing MAF building blocks, not a separate runtime. Its default capability matrix (Python `create_harness_agent`, .NET `AsHarnessAgent`, Go `harness.AgentConfig`) is:
+
+| Capability | Default state | Governance note for BC Gov |
+|---|---|---|
+| Function invocation with iteration limit | On | Set the per-request limit to align with the `<= 2` LLM-hop rule (§4.2, item 2). |
+| Per-service-call history persistence | On | Persistence location must match the trust zone (Zone 1 in-memory only, §4.2 item 3). |
+| Compaction | On only when token limits or a custom strategy are supplied | Compacted summaries can retain personal data; treat as a PII review item. |
+| Todo tracking and plan/execute modes | On | Benign; useful for audit trails. |
+| **File memory** | **On (session-scoped)** | **Write-capable persistence of user content. Disable for Zone 1 unless approved.** |
+| File access (shared workspace) | Off (opt-in) | Keep off; citizen-facing agents must not get a shared filesystem. |
+| **Tool approval, standing and auto-approval rules** | **On** | Auto-approval can bypass human confirmation. Require explicit allowlists; do not accept the default for `WP-05` actions (BCSC/CIBA). |
+| OpenTelemetry | On | Still subject to `enable_sensitive_data=False` (§5.1). |
+| **Web search** | **On where the chat client supports it** | Sends queries outside the APIM/MCP tool boundary (§5.3). Disable explicitly. |
+| Agent Skills | On in .NET and Go; opt-in in Python | Python opt-in is the safer default for the signed-skill provider (§3.3). |
+| Background agents | Opt-in (.NET, Python; not Go) | Experimental. Out of scope for `WP-02`. |
+| Shell execution | Opt-in (Python, pre-release `agent-framework-tools`) | Excluded by architecture: no shell in citizen-facing agents. |
+| Looping | Opt-in, evaluator or predicate driven | Use for bounded re-invocation only; pair with the hop cap. |
+
+**Python release status (per the official note):** `create_harness_agent` is GA; background agents, file access, and looping are **experimental**; shell tooling is in the **pre-release** `agent-framework-tools` package. This aligns with §6.4: keep experimental and pre-release packages in `requirements-foundry.in`, not the core GA requirements.
+
+**Sample pattern (Python):**
+
+```python
+from agent_framework import create_harness_agent
+from agent_framework.openai import OpenAIChatClient
+
+agent = create_harness_agent(client=OpenAIChatClient(model="gpt-4o"))
+session = agent.create_session()
+response = await agent.run("...", session=session)
+```
+
+Note that this sample uses the OpenAI client, not the BC Gov Hub configuration. For `WP-02`, the same factory should receive the Hub-targeted `OpenAIChatCompletionClient` from §5.3 and §6.3.
+
+**Recommendation:** Evaluate the Harness only as a *reference* for planning and todo patterns in the `WP-02` spike. Do not adopt it as the production orchestrator. Its value is overlap with our own deterministic workflow, and its defaults (file memory, web search, auto-approval) each conflict with a Front Door invariant until explicitly disabled.
+
+### 7.3 Workflow API Choice
+
+| Dimension | Functional (`@workflow`, Python experimental) | Graph (`WorkflowBuilder`, all SDKs) |
+|---|---|---|
+| Control flow | Native `if`, loops, `asyncio.gather` | Edges and conditions |
+| Best for | Sequential pipelines, custom loops | Fixed graphs, fan-out/fan-in, type-validated routing |
+| Human-in-the-loop | `ctx.request_info()` | `RequestInfoExecutor` |
+| Checkpointing | Per-`@step` result caching | Superstep-boundary checkpoints |
+
+**Recommendation:** Use the **graph API** for the Front Door router. Its typed edges and superstep checkpoints map directly to the `<= 2` hop cap and HITL requirements in §4. Do not use the experimental functional API in the `WP-02` spike, since it is not yet GA. Note that the §4.2 wording on `CheckpointManager` and `with_checkpointing(storage)` predates this page. Verify the exact builder method names against the Workflows checkpoint article before coding.
+
+### 7.4 Language and Packaging Notes
+
+- **Python** and **.NET** are first-class. **Go** is public preview (requires Go 1.26+) and does not implement declarative agents, CodeAct, or functional workflows. Go supports the harness, looping, planning/todos, RAG, chat-history memory, and vector stores.
+- **Quickstart packaging differs from §3.** The overview installs a single `agent-framework` package and uses `Agent(client=FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential()))`. That path needs a Foundry project endpoint. The BC Gov Hub currently returns `404` for `/api/projects` (§5.3), so the **Hub path must use the `OpenAIChatCompletionClient` route in §6.3**, not the quickstart client.
+- **`.env` files are not loaded automatically.** Call `load_dotenv()` at startup or export variables in the shell. This matters for Key Vault-injected config in ACA: inject secrets as environment variables, not as a checked-in `.env`.
+- **Agent Builder skill:** the overview points to the Microsoft-maintained `agent-framework-builder-python` skill for coding agents (confirmed; see §1.1).
+
+### 7.5 Third-Party Systems Disclaimer (Relevant to Data Residency)
+
+The official overview states that using MAF with third-party servers, agents, code, or non-Azure direct models is at the user's risk, with third-party terms applying. It explicitly makes the **deploying team responsible** for reviewing data sent to and received from third-party systems, for data residency and geographic boundaries, and for responsible-AI mitigations (metaprompt, content filters, safety systems). This reinforces the existing FOIPPA residency gap (§6.4) and means that any MCP server, A2A specialist, or model endpoint outside the BC Gov boundary must be classified as a third-party system in the `WP-03` data-flow review.
+
+### 7.6 Open Questions From This Cross-Check
+
+1. Does the Hub's `/chat/completions` path support the Harness's function-invocation loop, including streaming and parallel tool calls? Test in `WP-02`.
+2. Can file memory and web search be disabled through `create_harness_agent` options in the pinned version? Confirm before any Zone 1 use.
+3. Confirm the checkpoint API names for the graph builder in the pinned GA version (§4.2 vs. the Workflows page).
+
+---
+
 ## Sources
 
+- **Microsoft Agent Framework — Overview (Microsoft Learn, updated 2026-10-28):** https://learn.microsoft.com/en-us/agent-framework/overview/?pivots=programming-language-python
+- **Microsoft Agent Framework — Agent Harness concept (updated 2026-11-01):** https://learn.microsoft.com/en-us/agent-framework/concepts/harness
+- **Microsoft Agent Framework — Workflow concepts (updated 2026-10-28):** https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
 - **Microsoft Agent Framework — Official Documentation (Microsoft Learn):** https://learn.microsoft.com/en-us/agents/
 - **Microsoft Agent Framework — GitHub Repository (Python, .NET, Go):** https://github.com/microsoft/agent-framework
 - **Microsoft Agent Framework — Hosting in ASP.NET Core (`Microsoft.Agents.AI.Hosting`):** https://learn.microsoft.com/en-us/agent-framework/user-guide/hosting/
