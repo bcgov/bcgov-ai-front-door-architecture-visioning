@@ -94,7 +94,7 @@
           "title": "Live POC: ACA Plan B + MAF 1.0 ALZ deployment",
           "src": "../../diagrams/aca-maf-plan-b-alz-deployment.mmd",
           "intro": "Real deployment proven live in B.C. Government's TEST Azure Landing Zone (BC Small Claims Assistant V2): private Container Apps ILB, Private Endpoints, Bastion/jumpbox access, and private AI Services Hub APIM.",
-          "points": ["Live POC reference: JAG-CSO-Assistant small-claims-agent-app V2", "Separates working Hub /chat/completions from WP-01A requests", "Adapter-only portability to Foundry Hosted Agents (PORT=8088)"]
+          "points": ["Live POC reference: JAG-CSO-Assistant small-claims-agent-app V2", "Separates working Hub /chat/completions from WP-01A requests", "Adapter built for optional Foundry Hosted Agents (PORT=8088), not deployed"]
         },
         {
           "slug": "maf-specialist-workflow-sequence",

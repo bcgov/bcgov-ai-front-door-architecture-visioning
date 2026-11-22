@@ -18,9 +18,9 @@ flowchart LR
     %% ── 3. Orchestration & Guardrails ──
     subgraph Orchestration["3. Orchestration & Guardrails (≤ 2 LLM Hops)"]
         Shields["<b>Prompt Shields + Sanitizer</b><br/>Mandatory LLM / RAG / MCP Boundary"]
-        FD["<b>BC.Gov Front Door</b><br/>Foundry Hosted / ACA Plan B<br/>Pre-loads & Verifies SKILL.md In-Process"]
+        FD["<b>BC.Gov Front Door</b><br/>MAF on ACA Plan B (Foundry optional)<br/>Pre-loads & Verifies SKILL.md In-Process"]
         RuleNodes["<b>Deterministic Rule / Registry Nodes</b><br/>Courts (CRT/Prov/Supreme), Housing/RTB, Benefits"]
-        LeafSpec["<b>Leaf Specialist Agents</b><br/>Foundry Prompt Agents (Small Claims, Probate, Family, RTB)"]
+        LeafSpec["<b>Leaf Specialist Agents</b><br/>MAF specialists on ACA (Small Claims live in TEST; Probate, Family, RTB planned)"]
         CopilotZ3["<b>Copilot Studio</b><br/>Zone 3 Internal M365 Only"]
     end
 

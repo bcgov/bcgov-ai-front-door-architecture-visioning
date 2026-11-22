@@ -21,7 +21,7 @@ Defines where every data asset lives, how vector databases and registries are pa
 - **Second-order prompt injection & Markdown/YAML hygiene:** Treat all RAG documents, PDF/CMS extractors, legacy MCP tool outputs, and tickets as untrusted data, never instructions (OWASP LLM01). Apply `yaml.safe_load`, Unicode/hidden-comment/PDF-annotation sanitization, and Prompt Shields `documents` inspection across **all** RAG indexers and MCP tool responses; sanitize rendered Markdown output by disabling raw HTML passthrough, stripping image embeds (`![]()`), and restricting links strictly to **`https://*.gov.bc.ca` / `*.bc.ca`** (ban `http:`).
 
 ## 4. Session, task, and escalation state (Single Source of Truth)
-- **Foundry Agent Service:** Owns conversation/thread state (with Zone 1 short ephemeral TTL and **Zero Data Retention / Modified Abuse Monitoring opt-out** in Canada Central).
+- **Conversation state:** on ACA Plan B (today) the MAF app owns session state and keeps routine turns stateless; if Foundry Agent Service is adopted it owns conversation/thread state (with Zone 1 short ephemeral TTL and **Zero Data Retention / Modified Abuse Monitoring opt-out** in Canada Central).
 - **BC-owned Task & Idempotency Store (Cosmos DB in Stage 2+):** Owns only BC-owned task state and `operation_id` idempotency records (`/task_id` partition key, separate accounts per zone).
 - **Zone 1 vs. Zone 2 Escalation:** Zone 1 uses deep-link routes and a citizen-carried summary with opaque reference IDs (no unconsented PII in Service Bus). Zone 2+ uses **Azure Service Bus** with minimized typed handoffs after explicit citizen consent.
 

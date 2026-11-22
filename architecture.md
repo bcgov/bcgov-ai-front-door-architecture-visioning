@@ -18,7 +18,7 @@ Citizens (directly or via authorized personal/business AI agents) state an outco
 Citizen (or External AI Agent)
   → BC.Gov Front Door (Experience & Edge + Hybrid Orchestration)
   → Domain Discovery (Runtime Capability Registry)
-  → Domain Capability Node / Specialist (Foundry Agent Service via A2A v1.0)
+  → Domain Capability Node / Specialist (MAF specialist on ACA, or Foundry Agent Service if enabled, via A2A v1.0)
   → Progressive Disclosure (Manifest → AGENT.md / SKILL.md → References → Scoped MCP Tools)
   → Government Systems of Record (via APIM /mcp) or Human Service Escalation
 ```
@@ -36,8 +36,8 @@ Citizen (or External AI Agent)
 | Plane | Core Components | Responsibility |
 |---|---|---|
 | **1. Experience & Edge** | Azure Front Door + WAF + DDoS, BC.Gov Web App (ACA), External AI Agent Ingress (A2A v1.0 + signed `agent-card.json`) | Public web/mobile and governed machine-to-machine entry, abuse protection, notice/consent |
-| **2. Orchestration & Discovery** | BC.Gov Front Door (Foundry Hosted Agent / MAF), Runtime Capability Registry (Azure AI Search), Domain Capability Nodes | Hybrid routing (rules + semantic shortlisting + LLM fallback), typed A2A v1.0 handoff envelopes |
-| **3. Domain Capability** | Foundry Agent Service (Prompt/Hosted Agents), Copilot Studio (Zone 3 internal only), signed `AGENT.md` / `SKILL.md` in Blob Storage, Azure Service Bus | Domain-owned specialist execution, deterministic statutory thresholds, async human escalation |
+| **2. Orchestration & Discovery** | BC.Gov Front Door (MAF 1.0 on ACA Plan B; Foundry Hosted Agent optional), Runtime Capability Registry (Azure AI Search), Domain Capability Nodes | Hybrid routing (rules + semantic shortlisting + LLM fallback), typed A2A v1.0 handoff envelopes |
+| **3. Domain Capability** | MAF specialists on ACA (default), Foundry Agent Service (Prompt/Hosted Agents, gated by `WP-01A`), Copilot Studio (Zone 3 internal only), signed `AGENT.md` / `SKILL.md` in Blob Storage, Azure Service Bus | Domain-owned specialist execution, deterministic statutory thresholds, async human escalation |
 | **4. Knowledge & Action** | Security-trimmed Azure AI Search RAG indexes, Azure API Management (`/mcp` AI Gateway), Azure Functions / ACA MCP servers, LoB systems | Authoritative BC.Gov content, schema-validated tool execution, case/filing/booking systems |
 | **5. Governance & Assurance** | Microsoft Agent 365, Microsoft Entra Agent ID, Microsoft Defender for Cloud / XDR for AI, Purview, Azure Monitor (OpenTelemetry) | Out-of-band agent inventory, non-human identity/OBO, threat detection, DLP, FinOps & tracing |
 

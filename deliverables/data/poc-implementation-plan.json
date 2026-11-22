@@ -55,7 +55,7 @@
         {
           "id": "Step 4",
           "title": "Deploy MAF 1.0 Front Door & specialists on ACA Plan B (WP-01B / WP-02)",
-          "description": "Use the verified [MAF 1.0](technology-profiles.html#maf-1-0) 3-layer seam (core/clients/hosts, [workflow sequence](diagrams/maf-specialist-workflow-sequence.html)) on private [ACA](technology-profiles.html#hosting-profiles) (internal_load_balancer_enabled=true, ingress.external_enabled=true, /bcgovhealthcheck=200) calling private [Hub APIM](technology-profiles.html#ai-services-hub) /chat/completions, with drop-in [Foundry Hosted Agent](technology-profiles.html#hosting-profiles) (PORT=8088) and [Decision 1.1](technology-profiles.html#decision-1-1) seams pending WP-01A.",
+          "description": "Use the verified [MAF 1.0](technology-profiles.html#maf-1-0) 3-layer seam (core/clients/hosts, [workflow sequence](diagrams/maf-specialist-workflow-sequence.html)) on private [ACA](technology-profiles.html#hosting-profiles) (internal_load_balancer_enabled=true, ingress.external_enabled=true, /bcgovhealthcheck=200) calling private [Hub APIM](technology-profiles.html#ai-services-hub) /chat/completions, with an optional (built, not deployed) [Foundry Hosted Agent](technology-profiles.html#hosting-profiles) (PORT=8088) and [Decision 1.1](technology-profiles.html#decision-1-1) seams pending WP-01A.",
           "tag": "WP-01B Verified / WP-02",
           "tone": "success",
           "committed": true,
