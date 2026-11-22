@@ -80,4 +80,4 @@ To avoid loading every ministry's instructions, forms, and tools into top-level 
 | [contracts/](contracts) | Conceptual YAML capability manifests and typed handoff examples |
 | [implementation-plan.md](implementation-plan.md) | TOGAF ADM delivery stages & [work-packages/](work-packages/README.md) (`WP-01`–`WP-06`) |
 | [research/](research/README.md) | Microsoft/Azure capability research, protocol notes, and assurance references |
-| [history/](history/README.md) | Preserved architectural lineage and [source-material/](source-material/README.md) |
+| [history/](history/README.md) | Preserved architectural lineage and local-only, git-ignored `source-material/` |
