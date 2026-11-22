@@ -36,7 +36,7 @@ flowchart TB
 
                 subgraph SCA["Small Claims V2 Specialist — MAF 1.0 (WP-01B, Verified Today)"]
                     direction TB
-                    SCA_Host["<b>hosts/:</b> FastAPI + BC Sans React UI<br/>POST /api/chat, /api/render, /bcgovhealthcheck<br/>Opt-in A2A v1.0 | Drop-in Foundry PORT=8088"]
+                    SCA_Host["<b>hosts/:</b> FastAPI + BC Sans React UI<br/>POST /api/chat, /api/render, /bcgovhealthcheck<br/>Opt-in A2A (A2A_ENABLED, message/send, not yet peer-tested) | Foundry PORT=8088 adapter (not deployed)"]
                     SCA_Core["<b>core/:</b> MAF 1.0 WorkflowBuilder + RuleTurnGate<br/>FileAgentSkillsProvider (AGENT.md / SKILL.md)<br/>Deterministic PDF Boundary (0 LLM Hops)"]
                     SCA_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>(Swappable to Responses / Decision 1.1)"]
                     SCA_Host --> SCA_Core --> SCA_Client
@@ -44,7 +44,7 @@ flowchart TB
 
                 subgraph FD["BC.Gov Front Door Router — MAF 1.0 (WP-02 Spike)"]
                     direction TB
-                    FD_Core["<b>core/:</b> Hybrid WorkflowBuilder<br/>Rules + AI Search Top-K + TurnGate<br/>&lt;= 2 LLM Hops, A2A v1.0 Delegation"]
+                    FD_Core["<b>core/:</b> Hybrid WorkflowBuilder<br/>Rules + AI Search Top-K + TurnGate<br/>&lt;= 2 LLM Hops, A2A delegation (target v1.0)"]
                     FD_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>+ MCPStreamableHTTPTool"]
                     FD_Core --> FD_Client
                 end
@@ -76,7 +76,7 @@ flowchart TB
     CI -- "OIDC Image Push" --> ACR
     ILB --> SCA_Host
     ILB -. "WP-02" .-> FD_Core
-    FD_Core -. "A2A v1.0" .-> SCA_Host
+    FD_Core -. "A2A (target v1.0 SendMessage)" .-> SCA_Host
 
     ACR -. "Managed Identity AcrPull" .-> ACASubnet
     ACASubnet -- "Managed Identity / PE" --> KV
@@ -119,6 +119,8 @@ flowchart TB
     style AIHub fill:#FEFDF5,stroke:#F9E79F,stroke-width:1.5px
 ```
 
+> **Reading the diagram:** solid arrows are exercised in TEST (Bastion/jumpbox access, ACR push, ILB ingress, Hub `/chat/completions`); the telemetry arrow is still a `WP-01B`+ target. Dotted arrows are `WP-02` targets or adapters. The Foundry host is optional and not deployed. The A2A host handles `message/send` today, while Foundry hosted A2A expects v1.0 `SendMessage` ([hosting profiles §2.1–2.2](../technologies/hosting-profiles-aca-vs-foundry.md)).
+
 ---
 
 ## 2. Deployed Component & Guardrail Matrix
@@ -126,7 +128,7 @@ flowchart TB
 | Layer / Component | Azure / Tech Piece | Status | Key BC Gov ALZ Guardrail or Portability Seam |
 |---|---|---|---|
 | **Runtime Host** | Azure Container Apps (`ACA Plan B`) | **Live / Verified** | Private environment (`internal_load_balancer_enabled = true`) + app `ingress.external_enabled = true` (otherwise Envoy returns `404`), `GET /bcgovhealthcheck` (`200`), multi-app routing via TLS SNI + `Host` header. |
-| **Agent Framework** | **Microsoft Agent Framework (MAF 1.0, Python)** | **WP-01B / WP-02** | 3-layer seam (`core/`, `clients/`, `hosts/`): `core/` has zero FastAPI/ACA/Foundry imports, native `FileAgentSkillsProvider` (`SKILL.md`), deterministic `WorkflowBuilder`, and drop-in Foundry Hosted Agent entrypoint (`PORT=8088`). |
+| **Agent Framework** | **Microsoft Agent Framework (MAF 1.0, Python)** | **Live on ACA (TEST); Foundry and A2A hosts are adapters, not deployed** | 3-layer seam (`core/`, `clients/`, `hosts/`): `core/` has zero FastAPI/ACA/Foundry imports, native `FileAgentSkillsProvider` (`SKILL.md`), deterministic `WorkflowBuilder`, and drop-in Foundry Hosted Agent entrypoint (`PORT=8088`). |
 | **Hybrid Turn Gating** | `RuleTurnGate` → **Microsoft Decision 1.1** | **Rule Today; 1.1 Requested (`WP-01A`)** | Routes turns to deterministic code/validation (0 LLM hops), scoped MCP tools, LLM clarification, or human escalation. Decision 1.1 (`/providers/microsoft/v1/systemone`, ~123 ms, $0 output tokens) drops in behind the same `TurnGate` protocol once Hub-enabled. |
 | **Model Gateway** | BC Gov Shared **AI Services Hub** (Private APIM) | **Chat Live; Responses/Agents Blocked (`WP-01A`)** | Reached privately via `ai-services-hub-<env>-apim.azure-api.net` (`privatelink`, avoiding public App Gateway WAF `403`). `/openai/v1/chat/completions` works today; `/openai/v1/responses` (`pii-anonymization.xml` 400), Decision 1.1, Regional `Standard` residency, and Foundry Agent Service are tracked in `WP-01A`. |
 | **Container Supply Chain** | Private Azure Container Registry (PE) + GitHub OIDC | **Live / Verified** | `public_network_access_enabled = false`, Managed Identity `AcrPull`, `hadolint`/`trivy`/`pip-compile` gates. Public container registries are blocked. |
@@ -134,3 +136,7 @@ flowchart TB
 | **Developer Private Access** | Azure Bastion Standard + Jumpbox VM | **Live / Verified** | Entra MFA SSH tunnel (`-D` SOCKS + local SNI/`Host` proxy or jumpbox loopback systemd proxy on `127.0.0.1:8081`). Deallocate jumpbox when idle. |
 | **Observability** | Azure Monitor / App Insights (OpenTelemetry) | **Target (`WP-01B`+)** | MAF defaults to `enable_sensitive_data=False` (zero prompt/citizen PII body logging); W3C `traceparent` across A2A and MCP (`_meta`). |
 | **Network & DNS** | Platform Spoke VNet + Hub DNS Resolver | **Enforced by Policy** | Never create team VNets; atomic subnet + NSG via `azapi_resource`; `lifecycle { ignore_changes = [private_dns_zone_group] }` on all Private Endpoints; Canadian regions only (`canadacentral` / `canadaeast`). |
+
+## Technology Profiles Referenced
+
+[MAF 1.0](../technologies/microsoft-agent-framework.md) • [Hosting profiles](../technologies/hosting-profiles-aca-vs-foundry.md) • [Decision 1.1](../technologies/microsoft-decision-1-1.md) • [AI Services Hub](../technologies/bc-gov-ai-services-hub.md) • [APIM AI Gateway](../technologies/azure-api-management-ai-gateway.md) • [Observability](../technologies/azure-monitor-opentelemetry-observability.md) • [Private ACR](../technologies/private-acr-container-supply-chain.md)

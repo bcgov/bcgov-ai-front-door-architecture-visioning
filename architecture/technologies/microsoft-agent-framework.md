@@ -30,6 +30,8 @@ hosts/      # fastapi_host.py (ACA), a2a_host.py (A2A v1.0), foundry_server.py (
 
 - **Core GA packages:** `agent-framework-core==1.26.0` + `agent-framework-openai==1.18.2` (superseding pre-GA `agent-framework-azure-ai`, which stopped at `1.0.0rc6`; `agent-framework-foundry==1.16.2` is also GA).
 - **Hub `/chat/completions` compatibility:** Use `OpenAIChatCompletionClient` with `api-key` / `Ocp-Apim-Subscription-Key` headers and split `?api-version=...` into `default_query` before stripping `/chat/completions`.
+- **Learn quickstart vs our lockfile:** Learn now shows `pip install agent-framework` (metapackage) and `agent_framework.foundry.FoundryChatClient`. We deliberately keep the GA-only `core` + `openai` split (no metapackage, no `-foundry`) per the `building-maf-agents` skill (JAG-CSO-Assistant `jag-azure-platform` plugin), constraint 6; Hub `/chat/completions` is not a Foundry endpoint. Exact versions above are unverified against PyPI as of 2026-11-22.
+- **Foundry hosting package:** `agent-framework-foundry-hosting` (`ResponsesHostServer`, `InvocationsHostServer`) is **prerelease** per Learn, even though the hosted-agents service is GA. Python can host a native `Workflow` directly. Constraints for A2A on hosted agents: [hosting-profiles §2.1](hosting-profiles-aca-vs-foundry.md).
 - **Pre-release adapters isolated:** Keep `agent-framework-a2a` and Foundry hosting adapters (`azure-ai-agentserver-agentframework` / `agent-framework-foundry-hosting`) in `requirements-foundry.in` so the core ACA `requirements.txt` remains 100% GA.
 
 ## 4. Official Capability Map (Microsoft Learn Overview, Nov 2026)
@@ -67,3 +69,13 @@ The Harness turns on several capabilities by default. Each one must be explicitl
 
 ### 4.4 Third-Party Systems
 Microsoft states that third-party servers, agents, code, and non-Azure direct models are used at the deploying team's own risk, and the team is responsible for data flows and residency. Any MCP server, A2A specialist, or model endpoint outside the BC Gov boundary is a third-party system and must be classified in the `WP-03` data-flow review.
+
+## 5. Build and Audit Tooling (Skills)
+
+| Tool | Where it lives today | Use |
+|---|---|---|
+| `building-maf-agents` skill | Private: JAG-CSO-Assistant, `plugins/jag-azure-platform/.apm/skills/building-maf-agents`. **Planned:** move to the reusable `bcgov-devops-platform-workbench` repo, then publish under `github.com/bcgov/` (not yet public; no link until then) | Interactive build interview, minimal ACA template, new-app checklist, 9-check conformance script for the 3-layer seam, Small Claims capability status and open risks |
+| `agent-framework-builder-python` | Microsoft-maintained; see Learn "build with coding agents" | Current MAF Python guidance for coding agents; pair with the skill above |
+| Microsoft Learn MCP server | `https://learn.microsoft.com/api/mcp` | Verify framework and Foundry facts before changing these docs |
+
+Where this page and the skill's constraints disagree on packaging or the `core/clients/hosts` seam, treat the skill's constraints as the working rule and reconcile the page. Update these references when the skill's home repo changes.

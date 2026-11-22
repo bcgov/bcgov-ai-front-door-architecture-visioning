@@ -27,7 +27,7 @@ flowchart TB
 
                 subgraph SCA["Small Claims V2 Specialist — MAF 1.0 (WP-01B, Verified Today)"]
                     direction TB
-                    SCA_Host["<b>hosts/:</b> FastAPI + BC Sans React UI<br/>POST /api/chat, /api/render, /bcgovhealthcheck<br/>Opt-in A2A v1.0 | Drop-in Foundry PORT=8088"]
+                    SCA_Host["<b>hosts/:</b> FastAPI + BC Sans React UI<br/>POST /api/chat, /api/render, /bcgovhealthcheck<br/>Opt-in A2A (A2A_ENABLED, message/send, not yet peer-tested) | Foundry PORT=8088 adapter (not deployed)"]
                     SCA_Core["<b>core/:</b> MAF 1.0 WorkflowBuilder + RuleTurnGate<br/>FileAgentSkillsProvider (AGENT.md / SKILL.md)<br/>Deterministic PDF Boundary (0 LLM Hops)"]
                     SCA_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>(Swappable to Responses / Decision 1.1)"]
                     SCA_Host --> SCA_Core --> SCA_Client
@@ -35,7 +35,7 @@ flowchart TB
 
                 subgraph FD["BC.Gov Front Door Router — MAF 1.0 (WP-02 Spike)"]
                     direction TB
-                    FD_Core["<b>core/:</b> Hybrid WorkflowBuilder<br/>Rules + AI Search Top-K + TurnGate<br/>&lt;= 2 LLM Hops, A2A v1.0 Delegation"]
+                    FD_Core["<b>core/:</b> Hybrid WorkflowBuilder<br/>Rules + AI Search Top-K + TurnGate<br/>&lt;= 2 LLM Hops, A2A delegation (target v1.0)"]
                     FD_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>+ MCPStreamableHTTPTool"]
                     FD_Core --> FD_Client
                 end
@@ -67,7 +67,7 @@ flowchart TB
     CI -- "OIDC Image Push" --> ACR
     ILB --> SCA_Host
     ILB -. "WP-02" .-> FD_Core
-    FD_Core -. "A2A v1.0" .-> SCA_Host
+    FD_Core -. "A2A (target v1.0 SendMessage)" .-> SCA_Host
 
     ACR -. "Managed Identity AcrPull" .-> ACASubnet
     ACASubnet -- "Managed Identity / PE" --> KV
