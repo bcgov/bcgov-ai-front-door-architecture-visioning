@@ -115,3 +115,7 @@ A core lesson from the Small Claims V2 MAF implementation is **not to replace pr
 - **Skill-Owned Declarative Rules & Host Portability:** Keeping `step-rules.json` inside `agent/skills/<skill>/assets/` and `validators.py` inside `core/` (zero FastAPI/host imports) aligns with Progressive Disclosure (`ADR-003`) and Key Vault Signed Skill Bundles (`ADR-012`)—the exact same deterministic validation runs automatically whether requests arrive via the React UI (`/api/chat`), an A2A v1.0 caller (`/a2a`), or a future Foundry Hosted Agent (`PORT=8088`).
 - **Graceful Degradation & Health Safety:** Any Hub timeout or exhausted HTTP 429 retry raises `AssistantUnavailable` and falls back cleanly to scripted help (`ai: False`) while keeping `GET /bcgovhealthcheck` at HTTP `200`.
 - **PII-Free Observability:** MAF OpenTelemetry runs with `enable_sensitive_data=False` so Azure Monitor receives latency, route (`turn_gate` / `validator` / `llm`), and token metadata only—never citizen prompts or replies.
+
+## Technology Profiles Referenced
+
+[MAF 1.0](../technologies/microsoft-agent-framework.md) • [Hosting profiles](../technologies/hosting-profiles-aca-vs-foundry.md) • [Decision 1.1](../technologies/microsoft-decision-1-1.md) • [AI Services Hub](../technologies/bc-gov-ai-services-hub.md) • [APIM AI Gateway](../technologies/azure-api-management-ai-gateway.md) • [Observability](../technologies/azure-monitor-opentelemetry-observability.md) • [Private ACR](../technologies/private-acr-container-supply-chain.md)

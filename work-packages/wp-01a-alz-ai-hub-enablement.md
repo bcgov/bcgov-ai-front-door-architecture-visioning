@@ -16,6 +16,7 @@ Resolve the BC Gov Azure Landing Zone (ALZ) and shared **AI Services Hub** platf
    - Clarify **Key Vault secret ownership and rotation** with the Hub team (confirming the working assumption that spoke Key Vault keys are populated when the Hub AI key is issued vs. reading from the hub-provisioned per-tenant Key Vault `<tenant short name>kv<random suffix>` or `/internal/apim-keys`), and enforce explicit expiration dates on all Key Vault secret writes per Azure Policy `Enforce-GR-KeyVault` (*"Secrets should have the specified maximum validity period"*, 90-day pattern).
 2. **Protocol & Gateway Compatibility (APIM / Responses API / Private Route)**
    - Confirm official tenant support for the private Hub APIM endpoint (`ai-services-hub-<env>-apim.azure-api.net` over `privatelink`) from Container Apps subnets (or register spoke CIDRs in `external_peered_projects`) to avoid public App Gateway WAF `403` errors.
+   - Record the Foundry-side A2A constraints (Learn, 2026-11-22) in the gateway design: v1.0 only, `A2A-Version: 1.0`, single-turn text `SendMessage`, requires the Responses protocol. The tested app's A2A host handles `message/send`, so this dependency on `/responses` makes the PII-policy fix a gate for Foundry-hosted A2A as well as for Responses.
    - Resolve the Hub APIM PII-redaction policy conflict (`pii-anonymization.xml` rewriting `input` to `messages` and returning HTTP `400` on `/openai/v1/responses`) for test/agent tenants.
 3. **FOIPPA Residency & Model Deployment Alignment**
    - Verify availability of Canadian-resident (`Standard` / Canada-pinned) model deployments instead of `GlobalStandard` deployments before processing any real citizen text in `WP-03`.
@@ -36,4 +37,5 @@ Resolve the BC Gov Azure Landing Zone (ALZ) and shared **AI Services Hub** platf
 - Written response from the **BC Gov AI Services Hub team** on Agent Service enablement, private APIM support, PII-redaction/Responses API compatibility, and Canada-resident model deployments.
 - Decision recorded for `WP-02`: proceed with **Foundry Hosted Agents** (via Hub or approved policy exemption) **or** execute `WP-02` on the validated **ACA Plan B** runtime with a swappable adapter seam.
 - ACA default-domain private DNS resolution verified across spoke subnets (not just jumpbox loopback proxy).
+- Hub tenant project and hosted-agent availability confirmed for Canada Central/East (Learn lists both as hosted-agent regions; Hub exposure is still unconfirmed).
 - MAF and Foundry Hosted Agents research notes added to `research/`.

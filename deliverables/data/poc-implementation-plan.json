@@ -3,7 +3,7 @@
   "subtitle": "Agent-executable Stage 0 / WP-02 build plan for a private-network basic agent accessed via Azure Bastion",
   "org_trail": "Government of British Columbia • Technical Delivery & Stage 0 Spike",
   "audience": "Delivery agents, platform/cloud engineers, and security reviewers",
-  "date": "2026-11-21",
+  "date": "2026-11-22",
   "status": "WP-01B ACA Plan B + MAF 1.0 Verified Live; WP-01A & WP-02 Active",
   "summary": "Step-by-step implementation plan reflecting the empirically verified [ACA Plan B](technology-profiles.html#hosting-profiles) + [MAF 1.0](technology-profiles.html#maf-1-0) Small Claims specialist (WP-01B, live via Azure Bastion in B.C. Government's [Azure Landing Zone](technology-profiles.html#azure-landing-zone)) alongside WP-01A [AI Services Hub](technology-profiles.html#ai-services-hub) enablement and the 3-day Stage 0 Front Door spike (WP-02) using synthetic non-PII data only. Unfamiliar acronyms are defined in the [Glossary](technology-profiles.html#glossary).",
   "highlights": [

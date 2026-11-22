@@ -3,14 +3,38 @@
   "subtitle": "Plain-language & architectural guide to the Azure Landing Zone, MAF 1.0, ACA, Foundry Hosted Agents, Decision 1.1, AI Services Hub, and key terms",
   "org_trail": "Government of British Columbia • Architecture Workbench • Technologies & Glossary",
   "audience": "Executive reviewers, product owners, architects, and platform engineers",
-  "date": "2026-11-21",
-  "status": "Driven by architecture/technologies/ & research/ (Nov 2026)",
+  "date": "2026-11-22",
+  "status": "Driven by architecture/technologies/ & research/ (Nov 2026); verified against Microsoft Learn and the tested small-claims-agent-app (2026-11-22)",
   "summary": "Explains every core cloud and AI technology powering the BC.Gov AI Front Door in plain language: B.C. Government's private cloud ([Azure Landing Zone](#azure-landing-zone)), how we build intelligent applications ([Microsoft Agent Framework](#maf-1-0) using [Know -> Decide -> Reason](#know-decide-reason)), where we run them ([Azure Container Apps vs. Foundry Hosted Agents](#hosting-profiles)), how we route and check answers ([Decision 1.1](#decision-1-1)), how we reach shared models ([AI Services Hub](#ai-services-hub)), plus an [A-Z Acronym Glossary](#glossary).",
   "highlights": [
-    { "label": "Private Cloud", "value": "Azure Landing Zone", "badge": "Protected B Canadian foundation", "tone": "info", "href": "#azure-landing-zone" },
-    { "label": "How we build", "value": "MAF 1.0 GA", "badge": "Deterministic + AI workflows", "tone": "success", "href": "#maf-1-0" },
-    { "label": "Where we run", "value": "ACA vs. Foundry", "badge": "Two profiles, one codebase", "tone": "success", "href": "#hosting-profiles" },
-    { "label": "Fast switchboard", "value": "Decision 1.1", "badge": "~123ms routing & output check", "tone": "warning", "href": "#decision-1-1" }
+    {
+      "label": "Private Cloud",
+      "value": "Azure Landing Zone",
+      "badge": "Protected B Canadian foundation",
+      "tone": "info",
+      "href": "#azure-landing-zone"
+    },
+    {
+      "label": "How we build",
+      "value": "MAF 1.0 GA",
+      "badge": "Deterministic + AI workflows",
+      "tone": "success",
+      "href": "#maf-1-0"
+    },
+    {
+      "label": "Where we run",
+      "value": "ACA vs. Foundry",
+      "badge": "Two profiles, one codebase",
+      "tone": "success",
+      "href": "#hosting-profiles"
+    },
+    {
+      "label": "Fast switchboard",
+      "value": "Decision 1.1",
+      "badge": "~123ms routing & output check",
+      "tone": "warning",
+      "href": "#decision-1-1"
+    }
   ],
   "sections": [
     {
@@ -79,7 +103,7 @@
         {
           "id": "PROFILE-B",
           "title": "Microsoft Foundry Hosted Agents — Agent PaaS",
-          "description": "Microsoft operates the dedicated agent endpoint, per-agent Entra Agent Identity, VM-isolated $HOME / /files session persistence, scaling, and immutable versioning around your container (hosts/foundry_server.py, port 8088). Python can host a native MAF Workflow directly (agent-framework-foundry-hosting is currently prerelease).",
+          "description": "Microsoft operates the dedicated agent endpoint, per-agent Entra Agent Identity, VM-isolated $HOME / /files session persistence, scaling, and immutable versioning around your container (hosts/foundry_server.py, port 8088). Python can host a native MAF Workflow directly (agent-framework-foundry-hosting is currently prerelease). Foundry-hosted A2A is v1.0 only: single-turn text SendMessage with an A2A-Version: 1.0 header, and only for agents using the Responses protocol.",
           "tag": "Blocked pending WP-01A",
           "tone": "warning",
           "committed": false,
@@ -88,7 +112,8 @@
       ],
       "bullets": [
         "Billing trade-off: Foundry Hosted Agents bill hourly for each active VM session's allocated vCPU/RAM (including idle time before suspension) and lack native canary traffic splitting—making stateless ACA more cost-predictable for Zone 1 Front Door routing, while Hosted Agents shine for long-running stateful specialists.",
-        "ALZ prerequisites for Foundry Hosted Agents: requires AIServices + child project (not classic Hub/Workspace), Standard BYO setup (private Storage/Search/Cosmos) + dedicated Microsoft.App/environments subnet configured at initial account creation, and post-2026-06-25 project creation for private ACR pulls."
+        "ALZ prerequisites for Foundry Hosted Agents: requires AIServices + child project (not classic Hub/Workspace), Standard BYO setup (private Storage/Search/Cosmos) + dedicated Microsoft.App/environments subnet configured at initial account creation, and post-2026-06-25 project creation for private ACR pulls.",
+        "What is actually tested: the ACA host runs in the TEST landing zone today. The Foundry host and the A2A host are built as thin adapters but are not deployed or tried against a peer. Our A2A host currently answers 'message/send'; Foundry expects v1.0 'SendMessage', so that alignment is a known follow-up."
       ],
       "images": [
         {
@@ -128,12 +153,23 @@
       "bullets": [
         "Working today: Private Hub APIM (ai-services-hub-<env>-apim.azure-api.net via privatelink, bypassing public App Gateway WAF 403) serves /openai/v1/chat/completions (gpt-5.6-luna, gpt-4.1-mini), Document Intelligence, and Storage proxy.",
         "Current blockers (WP-01A): Management-group policy 'Deny deployment of selected Azure AI Services' blocks team-owned Foundry projects; Hub ai_agent.enabled is false; Hub pii-anonymization.xml rewrites input to messages and breaks /openai/v1/responses (HTTP 400); observed Hub models are GlobalStandard in Canada East (Regional Standard needed for FOIPPA s.30.1); Decision 1.1 /providers/microsoft/v1/systemone is not yet exposed to tenants.",
-        "Key Vault guardrail: Azure Policy Enforce-GR-KeyVault denies secret writes without an explicit expiration date (90-day pattern); WP-01A confirms Hub-provisioned vs. spoke Key Vault ownership."
+        "Key Vault guardrail: Azure Policy Enforce-GR-KeyVault denies secret writes without an explicit expiration date (90-day pattern); WP-01A confirms Hub-provisioned vs. spoke Key Vault ownership.",
+        "Why the PII policy matters twice: Foundry-hosted A2A needs the Responses protocol, so fixing the Hub PII policy unlocks both /openai/v1/responses and Foundry-hosted specialist delegation. Microsoft lists Canada Central and Canada East as hosted-agent regions; whether the Hub exposes them to tenants is still open."
+      ]
+    },
+    {
+      "id": "gateway-observability-supply-chain",
+      "heading": "7. Gateway, Observability and Container Supply Chain",
+      "body": "Three supporting technologies keep agents governed, observable and safely deployed. Each has a detailed profile under architecture/technologies/.",
+      "bullets": [
+        "API gateway (Azure API Management / AI Gateway): the single governed door for agent-to-tool traffic over MCP (/mcp) and for agent-to-agent calls. Policies must never rewrite request bodies in a way that breaks the Responses API, A2A or MCP. Microsoft now distinguishes a newer 'AI Gateway' product from the API Management service, so the choice is an open decision.",
+        "Observability (Azure Monitor / OpenTelemetry): traces and metrics record which step ran and how long it took, never what the citizen typed. MAF sensitive-data capture is off by default and stays off.",
+        "Container supply chain (private Azure Container Registry): images are built in CI, pushed with keyless GitHub sign-in, and deployed to the Container App by digest from a private registry. Public registries are blocked. Foundry hosted agents can use a private registry only in projects created after 2026-06-25."
       ]
     },
     {
       "id": "glossary",
-      "heading": "7. Plain-Language Glossary of Terms & Acronyms",
+      "heading": "8. Plain-Language Glossary of Terms & Acronyms",
       "body": "Quick reference for acronyms used across the technical architecture, diagrams, and implementation plan.",
       "bullets": [
         "ALZ (Azure Landing Zone): B.C. Government's centrally governed, Protected B-aligned private cloud environment in Microsoft Azure.",
@@ -153,7 +189,10 @@
         "PIA / STRA (Privacy Impact Assessment / Security Threat and Risk Assessment): Mandatory B.C. Government privacy and security reviews required before testing/launching citizen services.",
         "FOIPPA (Freedom of Information and Protection of Privacy Act): B.C. privacy law governing collection, disclosure, and Canadian residency of personal information.",
         "WORM (Write-Once-Read-Many): Immutable storage lock used for the independent static fallback website so it cannot be altered during an incident.",
-        "OTel (OpenTelemetry): Open observability standard for distributed tracing and latency/cost metrics (configured with enable_sensitive_data=False so zero citizen text is logged)."
+        "OTel (OpenTelemetry): Open observability standard for distributed tracing and latency/cost metrics (configured with enable_sensitive_data=False so zero citizen text is logged).",
+        "OTel (OpenTelemetry): the open standard Microsoft Agent Framework uses to emit traces, metrics and logs.",
+        "SendMessage / message/send: the A2A v1.0 and earlier names for the call that hands a task to another agent. Mixing them is a common interoperability bug.",
+        "AI Gateway: Microsoft's newer gateway product for governing model and tool traffic, related to but distinct from the API Management service."
       ]
     }
   ],

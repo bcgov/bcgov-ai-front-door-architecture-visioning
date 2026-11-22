@@ -25,3 +25,7 @@
   1. Hub APIM must explicitly expose `/providers/microsoft/v1/systemone` over `privatelink`.
   2. Hub APIM must bypass `pii-anonymization.xml` (which expects OpenAI `messages` and breaks non-chat payloads).
   3. Confirm **Regional `Standard`** deployment in `canadacentral` (FOIPPA s.30.1 residency) before sending real citizen text.
+
+## Related Profiles
+
+[MAF 1.0](microsoft-agent-framework.md) • [BC Gov AI Services Hub](bc-gov-ai-services-hub.md) (Decision 1.1 is not yet routable through the tenant gateway) • [APIM AI Gateway](azure-api-management-ai-gateway.md)
