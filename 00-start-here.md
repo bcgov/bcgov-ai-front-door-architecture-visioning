@@ -61,7 +61,7 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 - [Capability contract examples](contracts/README.md)
 - [Research notes](research/README.md)
 - [Historical lineage](history/README.md)
-- [Shared source material](source-material/README.md)
+- Shared source material: local-only, git-ignored `source-material/` (summaries remain in [history/](history/README.md))
 
 ## How to use this workspace with Copilot
 

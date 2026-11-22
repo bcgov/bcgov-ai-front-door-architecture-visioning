@@ -26,7 +26,7 @@ Microsoft platform, protocols/registry, assurance, and source links under `resea
 
 ## History and provenance
 
-Architectural lineage under `history/`; original shared skill and four images under `source-material/`.
+Architectural lineage under `history/`; original shared skill and four images kept locally under git-ignored `source-material/`.
 
 ## Maintenance convention
 

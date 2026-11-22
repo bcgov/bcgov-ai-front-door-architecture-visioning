@@ -18,7 +18,7 @@ Documentation-only repository; validate syntax and links before finalizing edits
 
 ## Non-Negotiable Rules / Invariants
 - Agents MUST treat `00-start-here.md` as the authoritative entry point and iterate rather than rewrite from scratch.
-- Agents MUST preserve historical provenance under `history/` and `source-material/` without silent rewrites.
+- Agents MUST preserve historical provenance under `history/` without silent rewrites. `source-material/` is git-ignored and local-only (original conversation artifacts); never re-add it.
 - Architecture updates MUST keep the runtime capability registry (Azure AI Search + Cosmos DB) distinct from the out-of-band governance plane (Microsoft Agent 365).
 - Protocol boundaries MUST keep A2A v1.0 for agent-to-agent delegation and MCP over Streamable HTTP (`/mcp`) via Azure API Management for agent-to-tool access.
 - Trust boundaries (Zone 1 public, Zone 2 authenticated citizen, Zone 3 employee) MUST be enforced outside prompts via separate Entra Agent Identity Blueprints and policy filters.
