@@ -14,7 +14,7 @@
     {
       "title": "2. Orchestration & Discovery",
       "color": "#1E5189",
-      "items": ["[MAF 1.0](technology-profiles.html#maf-1-0) ([ACA Plan B live -> Foundry Hosted](technology-profiles.html#hosting-profiles))", "[Decision 1.1](technology-profiles.html#decision-1-1) pre/post switchboard (WP-01A)", "Signed SKILL.md + step-rules.json bundles"]
+      "items": ["[MAF 1.0](technology-profiles.html#maf-1-0) ([ACA Plan B live; Foundry Hosted optional](technology-profiles.html#hosting-profiles))", "[Decision 1.1](technology-profiles.html#decision-1-1) pre/post switchboard (WP-01A)", "Signed SKILL.md + step-rules.json bundles"]
     },
     {
       "title": "3. Tools & Delegation",

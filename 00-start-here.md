@@ -33,8 +33,8 @@ The authoritative principle set is in [Architecture principles](06-architecture-
 | Concern | Target option | Architectural role |
 |---|---|---|
 | Public & agent experience | BC.Gov Web App (Azure Container Apps) + External A2A Ingress + Azure Front Door / WAF / DDoS | Entry point for human citizens and external AI agents (e.g., Grok, Muse, Duet, Autopilot) |
-| Front-door runtime | Microsoft Foundry Agent Service (Hosted Agent / MAF) | Hybrid orchestration (rules + semantic shortlisting + LLM fallback) |
-| Domain & specialist agents | Microsoft Foundry Agent Service (Hosted / Prompt Agents) via A2A v1.0 | Governed specialist execution (Copilot Studio restricted to Zone 3 internal) |
+| Front-door runtime | **MAF 1.0 on Azure Container Apps (Plan B, proven in TEST ALZ)**; Foundry Hosted Agent is an optional later host (`WP-01A` gate) | Hybrid orchestration (rules + semantic shortlisting + LLM fallback) |
+| Domain & specialist agents | **MAF 1.0 specialists on ACA today**; Foundry Hosted Agents for stateful specialists and Prompt Agents only once Hub/policy gates clear; delegation via A2A v1.0 | Governed specialist execution (Copilot Studio restricted to Zone 3 internal) |
 | Runtime discovery | Git → asymmetrically signed Blob bundles → Azure AI Search | Compact Level-1 semantic shortlisting + signed revocation list (Cosmos DB added in Stage 2+) |
 | Instructions & references | Azure Storage (Blob) + GitOps CI/CD | Versioned, asymmetrically signed `AGENT.md`, `SKILL.md`, and authoritative refs (Key Vault key) |
 | Tool interoperability | Azure API Management (AI Gateway) over Streamable HTTP (`/mcp`) | Mandatory MCP/API gateway, JWT/Entra Agent ID validation, tool rate/quota & schema enforcement |

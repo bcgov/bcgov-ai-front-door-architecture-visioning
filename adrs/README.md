@@ -84,7 +84,7 @@ Statuses are **working hypothesis**, **proposed**, or **accepted for MVP**. Noth
 
 ## ADR-009: Standardize public-facing agents on Microsoft Foundry Agent Service
 
-**Status:** Proposed
+**Status:** Proposed. **Amended 2026-11-22:** the standard is now **MAF 1.0 as the agent framework, hosted on ACA Plan B (proven in the TEST ALZ via `small-claims-agent-app`, `WP-01B`)**; Foundry Agent Service remains the preferred option for stateful specialists and Prompt Agents but is gated by `WP-01A` (shared Hub `ai_agent.enabled=false`; policy blocks team-owned Foundry projects). The original decision text below is preserved for provenance.
 
 **Decision:** Standardize the public-facing BC.Gov Front Door and federated domain/specialist agents (Zone 1 & Zone 2) on **Microsoft Foundry Agent Service** (Hosted + Prompt Agents). Restrict **Copilot Studio** to internal employee-facing M365/Teams agents (Zone 3).
 
@@ -134,7 +134,7 @@ Statuses are **working hypothesis**, **proposed**, or **accepted for MVP**. Noth
 
 ## ADR-014: Cap LLM delegation at two hops and adopt ACA as Foundry Hosted Agent Plan B
 
-**Status:** Proposed
+**Status:** Proposed. **Update 2026-11-22:** Plan B is no longer only a fallback: a MAF 1.0 specialist (`small-claims-agent-app`) runs on ACA in the TEST ALZ and is the current baseline; Foundry Hosted Agents remain the optional, gated host.
 
 **Decision:** Cap synchronous routing at **at most 2 LLM hops** (Front Door hybrid orchestrator → leaf specialist), making intermediate domain front doors deterministic rule/registry nodes. Name **Azure Container Apps (MAF container in spoke)** as the approved **Plan B** if Microsoft Foundry Hosted Agents lack BYO VNet, memory snapshots, A2A, or PTU parity in Canada Central during the Stage 0 spike.
 

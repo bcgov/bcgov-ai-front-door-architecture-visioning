@@ -27,7 +27,7 @@ flowchart TB
     %% ── 4. Runtime State ──
     subgraph RuntimeState["4. Single-Source Session, Task & Escalation State"]
         direction LR
-        FoundryState["<b>Foundry Agent Service</b><br/>Conversation/Thread State<br/>(Zone 1 Zero-Retention Opt-Out)"]
+        FoundryState["<b>App session state (ACA); Foundry Agent Service if adopted</b><br/>Conversation/Thread State<br/>(Zone 1 Zero-Retention Opt-Out)"]
         CosmosTask[("<b>Azure Cosmos DB (Stage 2+ Zone 2)</b><br/>Task & Idempotency Store (/task_id)")]
         SBQueue[("<b>Azure Service Bus (Zone 2+ Only)</b><br/>Consented Escalation Envelopes")]
     end
