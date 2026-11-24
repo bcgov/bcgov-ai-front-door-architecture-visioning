@@ -6,10 +6,11 @@ Architecture workbench for the BC Government AI Front Door: Markdown specificati
 ## Architecture & Layout
 High-level architectural pointers. For full layout and maintenance rules, see [00-start-here.md](00-start-here.md) and [MANIFEST.md](MANIFEST.md).
 - Current target architecture and TOGAF BDAT views: [02-architecture.md](02-architecture.md)
-- Architecture Decision Records (ADR-001 to ADR-015): [adrs/README.md](adrs/README.md)
+- Architecture Decision Records (ADR-001 to ADR-022): [adrs/README.md](adrs/README.md)
 - Implementation plan & TOGAF work packages: [implementation-plan.md](implementation-plan.md) • [work-packages/README.md](work-packages/README.md)
 - Editable Mermaid source diagrams: [diagrams/README.md](diagrams/README.md)
 - Capability manifest and handoff examples: [contracts/README.md](contracts/README.md)
+- Generated audience deliverables (HTML site, SVGs, exec deck): `deliverables/` — see [Updating deliverables](#updating-deliverables)
 
 ## Core Commands
 Documentation-only repository; validate syntax and links before finalizing edits:
@@ -30,6 +31,14 @@ Documentation-only repository; validate syntax and links before finalizing edits
 - Read [05-mvp-three-domains.md](05-mvp-three-domains.md) when planning the 3-day prototype or Zone 1 production pilot.
 - Read [research/external/bc_gov_ai_front_door_architecture_research.md](research/external/bc_gov_ai_front_door_architecture_research.md) when verifying Microsoft/Azure service capabilities and constraints.
 - Read [research/alz-ai-hub-experiment-2026-11.md](research/alz-ai-hub-experiment-2026-11.md) when checking empirical BC Gov Azure Landing Zone, AI Services Hub, and ACA Plan B constraints.
+
+## Updating deliverables
+`deliverables/` is **generated output**: HTML, SVGs and the deck are rendered from `deliverables/data/*.json`, which summarise the architecture Markdown. Never hand-edit generated files. Full procedure: [deliverables/README.md](deliverables/README.md).
+
+- **Prerequisite:** the `strategic-planning` plugin installed globally via `apm install` (see `../strategic-planning-workbench/INSTALL.md`); scripts are in `~/.claude/skills/rendering-strategic-visuals-and-decks/scripts/` (`$S`).
+- **After editing any source Markdown** (`02-architecture.md`, `architecture/`, `adrs/`, `work-packages/`, `diagrams/*.mmd`, ...): run `python3 $S/deliverable_lock.py status`. If pages are stale, tell the user, and update them when asked or as part of the task.
+- **Deterministic first:** use `{{adr.range}}`, `{{tech.count}}`, `{{wp.ids}}`, `{{diagram.count}}` tokens for mechanical facts; for narrative, run `worklist --diff`, edit the JSON, then `stamp <page>.json` (only after the edit or an explicit confirmation).
+- **Render only on request:** `python3 $S/build_deliverables.py` (refuses stale pages; `--check` validates only). Then review `git diff`.
 
 ## Companion Skill Repositories & Skill Evolution Routine
 This project is also used to refine and improve strategic planning, architecture development, platform/DevOps, and agent skills in sibling repositories located one level up (`../`):

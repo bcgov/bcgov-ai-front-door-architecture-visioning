@@ -3,14 +3,36 @@
   "subtitle": "Agent-executable Stage 0 / WP-02 build plan for a private-network basic agent accessed via Azure Bastion",
   "org_trail": "Government of British Columbia • Technical Delivery & Stage 0 Spike",
   "audience": "Delivery agents, platform/cloud engineers, and security reviewers",
-  "date": "2026-11-22",
-  "status": "WP-01B ACA Plan B + MAF 1.0 Verified Live; WP-01A & WP-02 Active",
+  "date": "2026-11-24",
+  "status": "WP-01B ACA Plan B + MAF 1.0 verified in TEST; WP-01A, WP-01C & WP-02 active; production gates per ADR-016",
   "summary": "Step-by-step implementation plan reflecting the empirically verified [ACA Plan B](technology-profiles.html#hosting-profiles) + [MAF 1.0](technology-profiles.html#maf-1-0) Small Claims specialist (WP-01B, live via Azure Bastion in B.C. Government's [Azure Landing Zone](technology-profiles.html#azure-landing-zone)) alongside WP-01A [AI Services Hub](technology-profiles.html#ai-services-hub) enablement and the 3-day Stage 0 Front Door spike (WP-02) using synthetic non-PII data only. Unfamiliar acronyms are defined in the [Glossary](technology-profiles.html#glossary).",
   "highlights": [
-    { "label": "Target region", "value": "Canada Central", "badge": "Synthetic data only", "tone": "info" },
-    { "label": "Verified runtime", "value": "ACA + MAF 1.0", "badge": "WP-01B live (0.144s gate)", "tone": "success", "href": "technology-profiles.html#hosting-profiles" },
-    { "label": "Work packages", "value": "WP-01A/B -> WP-02", "badge": "AI Hub gate + 3-day spike", "tone": "info", "href": "technology-profiles.html#ai-services-hub" },
-    { "label": "Entry gate", "value": "STRA-before-TEST", "badge": "Required before deploy", "tone": "warning" }
+    {
+      "label": "Target region",
+      "value": "Canada Central",
+      "badge": "Synthetic data only",
+      "tone": "info"
+    },
+    {
+      "label": "Verified runtime",
+      "value": "ACA + MAF 1.0",
+      "badge": "WP-01B live (0.144s gate)",
+      "tone": "success",
+      "href": "technology-profiles.html#hosting-profiles"
+    },
+    {
+      "label": "Work packages",
+      "value": "WP-01A/B/C -> WP-02",
+      "badge": "Hub gate + security baseline + 3-day spike",
+      "tone": "info",
+      "href": "technology-profiles.html#ai-services-hub"
+    },
+    {
+      "label": "Entry gate",
+      "value": "STRA-before-TEST",
+      "badge": "Required before deploy",
+      "tone": "warning"
+    }
   ],
   "sections": [
     {
@@ -80,11 +102,47 @@
       ]
     },
     {
+      "heading": "Hardening acceptance gates for this spike (2026-11-24)",
+      "body": "A passing health check or a successful synthetic run does not close a work package. Each package closes only when its accountable owner and a security reviewer accept versioned evidence. Owners are roles awaiting named assignment.",
+      "cards": [
+        {
+          "id": "WP-01C",
+          "title": "Reusable security baseline and POC containment",
+          "description": "Fix the plugin first, the court binder second, and remaining POCs third: safe generated fixtures, private locked Terraform state, pinned delivery, verified TLS, and auth, encoding and bounds controls with no open Critical or High findings in scope.",
+          "tag": "Synthetic data only",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Named owner and accepted evidence pack"
+        },
+        {
+          "id": "WP-02",
+          "title": "Private-network proof, not just connectivity",
+          "description": "Prove private WAF/APIM/ACA topology, actual workload identity, direct-backend bypass denial, forged-header and cross-zone rejection, verified TLS, bounded retries, and private SHA/digest-pinned delivery. Health 200 is never a production claim.",
+          "tag": "Gate: ADR-016",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Platform network and identity owner acceptance"
+        },
+        {
+          "id": "WP-03A",
+          "title": "Cross-cutting assurance and operations",
+          "description": "Negative auth, privacy and output tests in CI, forensic review, detection and recovery drills, secret rotation and retention evidence. Runs before each of WP-03 to WP-06 admits.",
+          "tag": "Continuous",
+          "tone": "info",
+          "committed": false,
+          "missing_evidence": "Security assurance and operations owner"
+        }
+      ]
+    },
+    {
       "heading": "Non-negotiable Landing Zone & Bastion guardrails",
       "bullets": [
         "Control-plane vs. data-plane split: Run Terraform/ARM calls (management.azure.com) from GitHub-hosted runners via OIDC; tunnel through Bastion ONLY for private data-plane operations (testing private agent/APIM endpoints, ACR push, AI Search indexing, Key Vault secrets).",
         "DNS verification inside VNet only: Always resolve private-endpoint FQDNs from the jumpbox or --socks5-hostname tunnel, never from a local laptop.",
-        "Zero real PII in Stage 0: Use synthetic test utterances and mocked statutory responses only until Zone 1 PIA/STRA and Foundry Zero-Data-Retention opt-out are approved."
+        "Zero real PII in Stage 0: Use synthetic test utterances and mocked statutory responses only until Zone 1 PIA/STRA and Foundry Zero-Data-Retention opt-out are approved.",
+        "No public endpoint and no insecure workaround: keep the Container Apps environment internal with public network access disabled, expose app ingress only on the approved private route, and never use --insecure proxies or disable TLS verification.",
+        "Pin everything: full commit SHAs for GitHub Actions and image digests for containers, delivered from a private registry; use scoped federated (OIDC) credentials only.",
+        "Fail safe: an AI check that did not run is SKIPPED, never PASS; malformed model output means unavailable."
       ]
     }
   ],
@@ -100,6 +158,12 @@
       "owner": "Security / Privacy Leads",
       "target_date": "Before Step 4",
       "impact": "Unblocks deploying the basic Foundry/ACA agent and APIM /mcp endpoint"
+    },
+    {
+      "decision": "Assign named owners and security reviewers for WP-01C, WP-02, and WP-03A evidence",
+      "owner": "Program leadership / Platform / Security",
+      "target_date": "Before Step 4",
+      "impact": "Packages cannot close on health checks alone; evidence is versioned and accepted by owner and reviewer"
     }
   ],
   "indigenous_acknowledgment": true
