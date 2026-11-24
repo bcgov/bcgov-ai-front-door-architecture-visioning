@@ -28,7 +28,7 @@ Refactor the proven V1 Small Claims Azure Container App prototype (`small-claims
      - **Foundry Hosted Agent Entrypoint:** Include a minimal `hosts/foundry_server.py` (`azure-ai-agentserver-agentframework` on port `8088`) proving the same `core/` container image can run as a Foundry Hosted Agent once `WP-01A` unblocks private ACR + VNet injection.
 2. **Container & ALZ Operational Hygiene**
    - Pin exact MAF and A2A package versions in `requirements.txt` and verify `hadolint` + `trivy` container scans and private ACR import.
-   - Preserve startup resilience so missing/degraded AI config degrades to scripted mode without triggering ACA `ActivationFailed` or failing `/bcgovhealthcheck`.
+   - Fail startup with `RuntimeError` when AI is enabled but required configuration/credentials are missing; deterministic-only mode must be explicit. Runtime optional-model outages may degrade to scripted guidance while the service remains usable.
    - Keep existing `pytest` API/UI contract tests green using mocked MAF clients.
 
 ## Exit Criteria
@@ -50,3 +50,11 @@ Implemented and locally verified (`20/20` `pytest`, `0` `flake8` findings, `5/5`
 - **Deployment & live verification (Completed Nov 2026):** Merged to `main` (`bcgov-c/JAG-CSO-Assistant#29`, merge commit `ae3f738`), deployed in-place to the TEST ALZ Container App via `deploy-small-claims-agent.yml` (`environment: test`, `action: apply`), and verified live over the Bastion/jumpbox tunnel (`localhost:9001`):
   - `GET /.well-known/agent-card.json` → `404 {"detail":"A2A federation is disabled"}` (confirming V2 `a2a_host.py` safely gated behind `A2A_ENABLED`).
   - `POST /api/chat` (`"My claim is for $45,000"`) → `200 OK` deterministic `$35,000` cap reply from `TurnGateExecutor` in **`0.144s`** (0 LLM calls).
+
+## 2026-11-24 acceptance amendment
+
+Historical observations above remain evidence of the paths exercised, not production certification. [ADR-017](../adrs/README.md#adr-017-deterministic-enforcement-bounded-execution-and-explicit-approvals) requires parity tests for each enabled host, a mandatory rule gate before any classifier, strict typed output validation, bounded execution, and scoped script approval. Follow the [current application boundary](../architecture/application-architecture.md#4-mandatory-maf-runtime-boundaries) rather than pre-GA package/type names in the original scope. Security remediation remains tracked in the Justice reviews.
+
+## Stage 3 sequencing and acceptance amendment
+
+Consume WP-01C G1a secured templates and G1c Small Claims fixes before reference-specialist acceptance. The [unified register](README.md#unified-exit-gate-and-ownership-register--stage-3-synthesis) requires actual A2A v1.0 negotiation, caller authentication, result schema, complete bounds and host parity. Legacy `message/send`, a health 200 or an import-only optional host test cannot close this package. WP-03A privacy/negative tests accompany implementation; Foundry stays disabled until WP-01A proves its route. This package does not precede and block the security fixes on which it depends.

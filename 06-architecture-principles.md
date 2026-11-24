@@ -55,3 +55,7 @@ Treat **agents** (reasoning/coordinating actors), **skills/instructions** (proce
 Grow the ecosystem organically from bounded, high-value domains—proving routing, controls, and citizen outcomes first, then expanding as ministries register new capabilities conforming to shared manifest, handoff, and evaluation contracts.
 
 **Implication:** Avoid big-bang, all-of-government rewrites. Onboarding a new ministry, domain, or skill should happen incrementally and plug-in-like via GitOps CI/CD without redesigning the front door.
+
+## 10. Classify developer harnesses separately
+
+Developer control planes and learning benches are synthetic-only harnesses, never runtime capability-registry entries. Local listeners bind to loopback with authentication, origin/CSRF and host checks; container runtime control is isolated from model credentials. A deployed harness uses authenticated private ingress, separate non-production credentials and a low workload quota. Copying a harness into an agent does not grant production readiness (SVR-06; WP-01C and ADR-016).

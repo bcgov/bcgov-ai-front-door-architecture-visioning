@@ -1,142 +1,100 @@
-# Solution Deployment Architecture: ACA Plan B + MAF 1.0 in BC Gov Azure Landing Zone
+# Solution Deployment Architecture: ACA Plan B + MAF 1.0+
 
-> **Editable Mermaid source:** [diagrams/aca-maf-plan-b-alz-deployment.mmd](../../diagrams/aca-maf-plan-b-alz-deployment.mmd)
+> **Status — 2026-11-24:** Proposed hardened deployment baseline. The [November experiment](../../research/alz-ai-hub-experiment-2026-11.md) establishes synthetic TEST connectivity; the [Justice security review](../../../JAG-CSO-Assistant/docs/reviews/security-index.md) leaves production controls open. This pattern does not certify or change deployed apps.
 >
-> **Status:** Active immediate deployment baseline (`WP-01B` / `WP-02`), grounded in the [November 2026 ALZ & AI Services Hub experiment](../../research/alz-ai-hub-experiment-2026-11.md), [MAF 1.0 Deep Dive](../../research/microsoft-agent-framework-maf.md), [Foundry Hosted Agents Deep Dive](../../research/foundry-hosted-agents-deep-dive.md), and [Microsoft Decision 1.1 Research](../../research/microsoft-decision-1-1-routing.md).
+> **Decision:** [ADR-016](../../adrs/README.md#adr-016-production-admission-is-separate-from-poc-connectivity). **Editable diagram:** [aca-maf-plan-b-alz-deployment.mmd](../../diagrams/aca-maf-plan-b-alz-deployment.mmd).
 
-## 1. Deployment Diagram (BC Gov Azure Landing Zone)
+## 1. Target deployment path
 
 ```mermaid
 flowchart TB
-    %% Developer / Operator & Citizen Access
-    subgraph Access["Access &amp; Delivery Entry Points"]
-        direction LR
-        Dev["<b>Developer Workstation</b><br/>Entra MFA + Bastion SSH Tunnel<br/>(localhost:9000 / 9001)"]
-        CI["<b>GitHub Actions CI/CD</b><br/>Entra OIDC Federated Identity<br/>pip-compile, hadolint, trivy, pytest"]
-        Citizen["<b>Citizens &amp; External Agents</b><br/>(Stage 1+ via AFD Premium + WAF<br/>Private Link + /bcgovhealthcheck)"]
+    Citizen["Citizen / external agent"]
+    Edge["Approved WAF edge
+AFD private origin or regional Application Gateway
+Topology and TLS termination: Q3 / Q7"]
+    APIM["Zone APIM
+Authentication, admission and protocol policy"]
+    subgraph Spoke["Platform-provisioned hub-peered spoke VNet"]
+        ILB["Internal ACA environment
+Public network access disabled
+App external ingress only within private boundary"]
+        Host["hosts/
+Trusted identity, limits, composition, cancellation"]
+        Core["core/
+Typed contracts and deterministic gates
+Optional bounded MAF reasoning"]
+        Clients["clients/
+Injected model / registry / tool adapters"]
+        ToolGW["Zone APIM /mcp
+Per-tool and caller authorization"]
+        Tools["Private tools / APIs
+Resource authorization and idempotency"]
+        Data["Private Search / Blob / Cosmos / PostgreSQL
+Zone-isolated, least-privilege access"]
+        KV["Private Key Vault
+Fail-closed secrets and signing"]
+        ACR["Private ACR
+Approved image digest"]
+        Audit["Restricted audit / metadata telemetry
+No prompts, tokens or personal payloads"]
     end
+    Hub["Shared AI Services Hub private gateway
+Chat completions observed in TEST
+Canadian model processing: WP-01A gate"]
+    Gov["Agent 365
+Approved metadata only
+Asynchronous governance, no per-turn dependency"]
+    CI["Private runner
+SHA-pinned GitHub Actions + scoped OIDC"]
+    Operator["Operator via Bastion / loopback proxy
+Verified SSH key and HTTPS certificate/SNI"]
+    Static["Independent versioned public fallback
+No model or registry dependency"]
+    Citizen --> Edge --> APIM
+    APIM -->|"Private origin + authenticated workload"| ILB
+    ILB --> Host --> Core
+    Host -. "Inject adapters" .-> Clients
+    Core -->|"Abstract ports"| Clients
+    Clients --> ToolGW --> Tools --> Data
+    Clients --> Data
+    Clients --> Hub
+    Host --> KV
+    Host --> Audit
+    CI --> ACR
+    ACR -->|"Managed-identity pull by digest"| ILB
+    Operator -->|"Operator auth still required"| ILB
+    Audit -. "Field-allowlisted export, gated" .-> Gov
+    Edge --> Static
 
-    %% BC Gov Azure Landing Zone
-    subgraph ALZ["BC Gov Azure Landing Zone — Protected B Aligned (Canada Central)"]
-        subgraph HubVNet["Platform-Managed Hub VNet / vWAN"]
-            direction LR
-            HubDNS["<b>Hub DNS Resolver</b><br/>Central privatelink.* Zones<br/>(Policy-Managed A Records)"]
-            HubFW["<b>Azure Firewall / NVA</b><br/>&amp; ExpressRoute / 3PG"]
-        end
-
-        subgraph SpokeVNet["Platform-Provisioned Spoke VNet (*-vwan-spoke — No Team VNets, Atomic Subnet+NSGs)"]
-            subgraph BastionZone["Private Operator Access Subnets"]
-                direction LR
-                Bastion["<b>Azure Bastion Standard</b><br/>Entra MFA Native Tunnel"]
-                Jumpbox["<b>Jumpbox VM (snet-vm)</b><br/>SOCKS / Loopback SNI+Host Proxy<br/>(Deallocated Off-Hours)"]
-            end
-
-            subgraph ACASubnet["Private Container Apps Environment (internal_load_balancer_enabled = true)"]
-                ILB["<b>Private ILB VIP</b><br/>Routes by TLS SNI + Host Header<br/>(ingress.external_enabled = true)"]
-
-                subgraph SCA["Small Claims V2 Specialist — MAF 1.0 (WP-01B, Verified Today)"]
-                    direction TB
-                    SCA_Host["<b>hosts/:</b> FastAPI + BC Sans React UI<br/>POST /api/chat, /api/render, /bcgovhealthcheck<br/>Opt-in A2A (A2A_ENABLED, message/send, not yet peer-tested) | Foundry PORT=8088 adapter (not deployed)"]
-                    SCA_Core["<b>core/:</b> MAF 1.0 WorkflowBuilder + RuleTurnGate<br/>FileAgentSkillsProvider (AGENT.md / SKILL.md)<br/>Deterministic PDF Boundary (0 LLM Hops)"]
-                    SCA_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>(Swappable to Responses / Decision 1.1)"]
-                    SCA_Host --> SCA_Core --> SCA_Client
-                end
-
-                subgraph FD["BC.Gov Front Door Router — MAF 1.0 (WP-02 Spike)"]
-                    direction TB
-                    FD_Core["<b>core/:</b> Hybrid WorkflowBuilder<br/>Rules + AI Search Top-K + TurnGate<br/>&lt;= 2 LLM Hops, A2A delegation (target v1.0)"]
-                    FD_Client["<b>clients/:</b> AzureOpenAIChatClient<br/>+ MCPStreamableHTTPTool"]
-                    FD_Core --> FD_Client
-                end
-            end
-
-            subgraph PESubnet["Private Endpoints Subnet (public_network_access_enabled = false, ignore private_dns_zone_group)"]
-                direction LR
-                ACR["<b>Private ACR (PE)</b><br/>Pinned Images Only<br/>(Public Registries Blocked)"]
-                KV["<b>Spoke Key Vault (PE)</b><br/>Managed Identity Read<br/>Enforce-GR-KeyVault (90d Expiry)"]
-                Search["<b>Azure AI Search (PE)</b><br/>Level-1 Manifests &amp; RAG<br/>(WP-02 / Stage 1)"]
-                Blob["<b>Azure Storage (PE)</b><br/>Signed SKILL.md Bundles<br/>(Key Vault Asymmetric Verify)"]
-                SpokeAPIM["<b>Spoke APIM /mcp + Functions</b><br/>Deterministic Tools (WP-02+)<br/>payloadBytes=0, &lt;=15s CRL"]
-            end
-
-            Obs["<b>Azure Monitor / App Insights</b><br/>OpenTelemetry (enable_sensitive_data=False)<br/>W3C traceparent, Zero Prompt/PII Logging"]
-        end
-    end
-
-    %% Shared BC Gov AI Services Hub
-    subgraph AIHub["BC Gov Shared AI Services Hub (Canada East — Separate Hub Subscription)"]
-        HubAPIM["<b>Hub APIM Private Endpoint</b><br/>ai-services-hub-env-apim.azure-api.net<br/>(privatelink 10.x — Skips Public WAF 403)"]
-        HubChat["<b>Working Today: /openai/v1/chat/completions</b><br/>gpt-5.6-luna, gpt-4.1-mini, Doc Intelligence<br/>(Currently GlobalStandard — Confirm Regional Standard)"]
-        HubBlocked["<b>Requested / Blocked (WP-01A)</b><br/>1. /openai/v1/responses (pii-anonymization.xml 400)<br/>2. Microsoft Decision 1.1 (/providers/microsoft/v1/systemone)<br/>3. Foundry Hosted Agents (ai_agent.enabled=false)<br/>   or Spoke Exemption (post-2026-06-25 ACR + /27+ Subnet)"]
-    end
-
-    %% Flows
-    Dev -- "Bastion Tunnel" --> Bastion --> Jumpbox -- "SNI + Host HTTPS" --> ILB
-    Citizen -. "Stage 1+ Private Link" .-> ILB
-    CI -- "OIDC Image Push" --> ACR
-    ILB --> SCA_Host
-    ILB -. "WP-02" .-> FD_Core
-    FD_Core -. "A2A (target v1.0 SendMessage)" .-> SCA_Host
-
-    ACR -. "Managed Identity AcrPull" .-> ACASubnet
-    ACASubnet -- "Managed Identity / PE" --> KV
-    FD_Core -. "PE (WP-02)" .-> Search
-    FD_Core -. "PE (WP-02)" .-> Blob
-    FD_Client -. "MCP Streamable HTTP" .-> SpokeAPIM
-
-    SCA_Client -- "Private APIM /chat/completions" --> HubAPIM
-    FD_Client -. "Private APIM (WP-02)" .-> HubAPIM
-    HubAPIM --> HubChat
-    HubAPIM -. "Pending WP-01A" .-> HubBlocked
-
-    SpokeVNet <--> HubDNS
-    SpokeVNet <--> HubFW
-    ACASubnet -- "OTel Telemetry (No PII)" --> Obs
-
-    %% Styling
-    classDef access fill:#EBF5FB,stroke:#2E86C1,stroke-width:1.5px,color:#1B4F72
-    classDef hub fill:#F4F6F7,stroke:#5D6D7E,stroke-width:1.5px,color:#212F3C
-    classDef aca fill:#EAFAF1,stroke:#28B463,stroke-width:1.5px,color:#145A32
-    classDef pe fill:#F5EEF8,stroke:#8E44AD,stroke-width:1.5px,color:#4A235A
-    classDef aihub fill:#FEF9E7,stroke:#D4AC0D,stroke-width:1.5px,color:#7D6608
-    classDef blocked fill:#FDEDEC,stroke:#CB4335,stroke-width:1.5px,stroke-dasharray: 5 5,color:#78281F
-
-    class Dev,CI,Citizen access
-    class HubDNS,HubFW,Bastion,Jumpbox hub
-    class ILB,SCA_Host,SCA_Core,SCA_Client,FD_Core,FD_Client aca
-    class ACR,KV,Search,Blob,SpokeAPIM,Obs pe
-    class HubAPIM,HubChat aihub
-    class HubBlocked blocked
-
-    style Access fill:#F8FBFE,stroke:#AED6F1,stroke-width:1px
-    style ALZ fill:#FBFCFC,stroke:#808B96,stroke-width:1.5px
-    style HubVNet fill:#F8F9F9,stroke:#AEB6BF,stroke-width:1px
-    style SpokeVNet fill:#F6FCF8,stroke:#82E0AA,stroke-width:1.5px
-    style ACASubnet fill:#EBF9F0,stroke:#28B463,stroke-width:1px
-    style SCA fill:#FFFFFF,stroke:#28B463,stroke-width:1px
-    style FD fill:#FFFFFF,stroke:#58D68D,stroke-width:1px,stroke-dasharray: 4 4
-    style PESubnet fill:#FBF8FD,stroke:#D2B4DE,stroke-width:1px
-    style AIHub fill:#FEFDF5,stroke:#F9E79F,stroke-width:1.5px
 ```
 
-> **Reading the diagram:** solid arrows are exercised in TEST (Bastion/jumpbox access, ACR push, ILB ingress, Hub `/chat/completions`); the telemetry arrow is still a `WP-01B`+ target. Dotted arrows are `WP-02` targets or adapters. The Foundry host is optional and not deployed. The A2A host handles `message/send` today, while Foundry hosted A2A expects v1.0 `SendMessage` ([hosting profiles §2.1–2.2](../technologies/hosting-profiles-aca-vs-foundry.md)).
+All arrows describe the target. Observed TEST paths are documented in the experiment; dotted arrows identify injection or asynchronous governance, not security exemptions. The diagram's `core → clients` flow is a runtime call through an abstract port; `core/` must not import `clients/`.
 
----
+Anonymous citizens access an approved public service at the edge. Behind it, APIM authenticates to the private backend and supplies only validated caller context. Direct access to the public CAE hostname must fail; direct private access without the right identity must also fail. App `external_enabled=true` is required for private VNet callers when the environment uses an internal load balancer (ILB); it is not a reason to create a public environment. [Microsoft ingress/networking semantics](https://learn.microsoft.com/en-us/azure/container-apps/networking).
 
-## 2. Deployed Component & Guardrail Matrix
+The exact AFD → APIM → ILB Private Link/VNet combination remains a SKU/region compatibility test. A supported ACA private-origin connection does not prove an arbitrary APIM chain. Regional Application Gateway WAF is the candidate if global edge processing or Tier B mutual TLS cannot meet requirements. Keep threat filtering and quotas on machine protocols while avoiding browser-only challenges. [Microsoft AFD/private ACA example](https://learn.microsoft.com/en-us/azure/container-apps/how-to-integrate-with-azure-front-door).
 
-| Layer / Component | Azure / Tech Piece | Status | Key BC Gov ALZ Guardrail or Portability Seam |
-|---|---|---|---|
-| **Runtime Host** | Azure Container Apps (`ACA Plan B`) | **Live / Verified** | Private environment (`internal_load_balancer_enabled = true`) + app `ingress.external_enabled = true` (otherwise Envoy returns `404`), `GET /bcgovhealthcheck` (`200`), multi-app routing via TLS SNI + `Host` header. |
-| **Agent Framework** | **Microsoft Agent Framework (MAF 1.0, Python)** | **Live on ACA (TEST); Foundry and A2A hosts are adapters, not deployed** | 3-layer seam (`core/`, `clients/`, `hosts/`): `core/` has zero FastAPI/ACA/Foundry imports, native `FileAgentSkillsProvider` (`SKILL.md`), deterministic `WorkflowBuilder`, and drop-in Foundry Hosted Agent entrypoint (`PORT=8088`). |
-| **Hybrid Turn Gating** | `RuleTurnGate` → **Microsoft Decision 1.1** | **Rule Today; 1.1 Requested (`WP-01A`)** | Routes turns to deterministic code/validation (0 LLM hops), scoped MCP tools, LLM clarification, or human escalation. Decision 1.1 (`/providers/microsoft/v1/systemone`, ~123 ms, $0 output tokens) drops in behind the same `TurnGate` protocol once Hub-enabled. |
-| **Model Gateway** | BC Gov Shared **AI Services Hub** (Private APIM) | **Chat Live; Responses/Agents Blocked (`WP-01A`)** | Reached privately via `ai-services-hub-<env>-apim.azure-api.net` (`privatelink`, avoiding public App Gateway WAF `403`). `/openai/v1/chat/completions` works today; `/openai/v1/responses` (`pii-anonymization.xml` 400), Decision 1.1, Regional `Standard` residency, and Foundry Agent Service are tracked in `WP-01A`. |
-| **Container Supply Chain** | Private Azure Container Registry (PE) + GitHub OIDC | **Live / Verified** | `public_network_access_enabled = false`, Managed Identity `AcrPull`, `hadolint`/`trivy`/`pip-compile` gates. Public container registries are blocked. |
-| **Secrets & Signing** | Spoke Azure Key Vault (PE) | **Live / Verified** | Managed Identity access only; all secret writes MUST set explicit expiry dates per `Enforce-GR-KeyVault` (90-day pattern). |
-| **Developer Private Access** | Azure Bastion Standard + Jumpbox VM | **Live / Verified** | Entra MFA SSH tunnel (`-D` SOCKS + local SNI/`Host` proxy or jumpbox loopback systemd proxy on `127.0.0.1:8081`). Deallocate jumpbox when idle. |
-| **Observability** | Azure Monitor / App Insights (OpenTelemetry) | **Target (`WP-01B`+)** | MAF defaults to `enable_sensitive_data=False` (zero prompt/citizen PII body logging); W3C `traceparent` across A2A and MCP (`_meta`). |
-| **Network & DNS** | Platform Spoke VNet + Hub DNS Resolver | **Enforced by Policy** | Never create team VNets; atomic subnet + NSG via `azapi_resource`; `lifecycle { ignore_changes = [private_dns_zone_group] }` on all Private Endpoints; Canadian regions only (`canadacentral` / `canadaeast`). |
+## 2. Required deployment controls
 
-## Technology Profiles Referenced
+| Boundary | Control and evidence |
+|---|---|
+| Platform network | Existing platform VNet and allocated CIDRs; atomic subnet/NSG association; deny-by-default flows; hub-managed DNS; no PaaS public-access workaround. Budget subnets/Private Endpoint addresses for the selected SKU before provisioning |
+| Ingress | WAF/APIM route only; private CAE; verify audience/issuer/principal/scopes and backend object authorization. Probe no-token, wrong-zone, wrong-audience and direct-backend requests |
+| Runtime | `hosts/` composes injected `clients/` ports into transport-independent `core/`. Every enabled host runs deterministic gates and strict Pydantic validation. A2A v1.0/Foundry adapters remain gated until peer and failure tests pass |
+| Workload identity | Separate image-pull, deploy and runtime permissions. Entra Agent Identity is explicitly provisioned and verified; MI is used for infrastructure access and, where supported, blueprint federation. No client-supplied identity header is trusted |
+| Hub | Private route confirmed by Hub owner from ACA subnet; `OpenAIChatCompletionClient` for chat completions. Responses/Foundry/Decision availability remains `WP-01A`; never disable redaction globally or infer Canadian processing from the gateway location |
+| TLS | Verify chain, hostname and SNI on ACA, Hub, gateway and operator proxy; trusted CA roots; no `--insecure` or `CERT_NONE`. Bind proxy to loopback; verify SSH host key. A working tunnel does not replace API authorization |
+| Database | Private PostgreSQL, Entra-only authentication, runtime MI token refresh, `sslmode=verify-full`, current CA roots, pool pre-ping and least-privilege DML. Apply Justice DAS-121 physical-schema standards where relevant |
+| Secrets | Private Key Vault, explicit expiry/rotation and least privilege. Missing critical secret or invalid AI-enabled configuration raises `RuntimeError` at startup in deployed TEST/production. No public/default signing key or secret in Terraform/image/logs |
+| Delivery | Private ACR runtime and base images pinned by digest; hash-locked dependencies, non-root runtime, SBOM/provenance and scan evidence. Full SHA pins for GitHub Actions/reusable workflows; OIDC repo/environment subjects; private runner/state access; no deployment credentials for untrusted PR code |
+| Observability | Explicit `enable_sensitive_data=False` plus export allowlist and synthetic canary tests across app, APIM, SDK, errors and telemetry. Bounded audit buffer; no personal filenames or raw subject identifiers in FinOps |
 
-[MAF 1.0](../technologies/microsoft-agent-framework.md) • [Hosting profiles](../technologies/hosting-profiles-aca-vs-foundry.md) • [Decision 1.1](../technologies/microsoft-decision-1-1.md) • [AI Services Hub](../technologies/bc-gov-ai-services-hub.md) • [APIM AI Gateway](../technologies/azure-api-management-ai-gateway.md) • [Observability](../technologies/azure-monitor-opentelemetry-observability.md) • [Private ACR](../technologies/private-acr-container-supply-chain.md)
+Detailed identity, database and delivery references are in [technology architecture §§5–7](../technology-architecture.md#5-production-topology-and-identity-enforcement-2026-11-24); runtime budgets and approvals are in [contracts-v0 §§7–9](../contracts-v0.md#7-bounded-request-and-execution-profile).
+
+## 3. Health, fallback and release gates
+
+`/health` and readiness reflect whether the configured application can serve safely. `/bcgovhealthcheck` remains 200 during an optional model outage while deterministic guidance works; it must not mask startup misconfiguration. A separate dependency signal and in-app circuit breaker select independent static fallback. The fallback has signed, versioned public content and no model/Search/Cosmos/Agent 365 dependency; publish and rollback procedures must work with immutable storage controls.
+
+Before a real-citizen pilot, produce evidence of: private ingress/no bypass; invalid token and TLS rejection; current Canadian inference and provider retention approval; complete-before-truncation redaction; malformed-output refusal; deadline/429 exhaustion; expired/revoked skill and approval denial; duplicate-action protection; privacy-safe telemetry; representative load/fallback behavior; approved PIA/STRA/records and staffed escalation. Record exact image, package, policy and contract versions with results. Unexercised paths remain unverified.
+
+`WP-01A` resolves platform/model prerequisites; `WP-01B` owns host parity and reference-specialist remediation; `WP-02` proves the gateway/identity combination; `WP-03` is production admission; `WP-05` owns citizen delegation and transactions. Migration must establish remote state and verify replacement privately before any teardown. This review performs no deployment or app/plugin remediation.

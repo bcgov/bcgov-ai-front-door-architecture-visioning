@@ -35,3 +35,7 @@ Private Link scope for Azure Monitor in the ALZ; log retention vs. records polic
 ## 5. Sources
 
 [Agent Framework observability](https://learn.microsoft.com/agent-framework/agents/observability) • [Workflow observability](https://learn.microsoft.com/agent-framework/workflows/observability) • [Hosted agents: Observability](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+
+## 6. Privacy acceptance clarification (2026-11-24)
+
+`enable_sensitive_data=False` is required but does not prove all app/SDK/gateway exporters are body-free. Apply the [data-view allowlist](../data-architecture.md#8-lifecycle-audit-and-finops) and test synthetic sensitive canaries in success/error paths. Exclude raw citizen `sub`, filenames, exception text and URL query strings. Agent 365 export is a separate, disabled-by-default integration pending field/residency approval; an Azure Monitor workspace's region does not control its geography.

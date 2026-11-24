@@ -46,3 +46,7 @@ Registry SKU and geo-replication (Premium needed for Private Link) vs. cost; ima
 ## 5. Sources
 
 [Hosted agents: Private networking](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) • [Deploy a hosted agent: container requirements](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent#container-requirements)
+
+## 6. Promotion requirement (2026-11-24)
+
+The POC evidence above does not close supply-chain gaps. The target requires base and deployed image digests, hash-locked dependencies, SBOM/scan/provenance bound to the promoted image, full SHA-pinned Actions/reusable workflows and narrowly scoped OIDC environment subjects. Build and promote through a private runner; never temporarily expose Terraform state. See [technology controls](../technology-architecture.md#6-transport-secrets-database-and-delivery-controls).

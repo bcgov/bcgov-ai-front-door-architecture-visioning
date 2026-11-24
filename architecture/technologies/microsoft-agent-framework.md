@@ -79,3 +79,7 @@ Microsoft states that third-party servers, agents, code, and non-Azure direct mo
 | Microsoft Learn MCP server | `https://learn.microsoft.com/api/mcp` | Verify framework and Foundry facts before changing these docs |
 
 Where this page and the skill's constraints disagree on packaging or the `core/clients/hosts` seam, treat the skill's constraints as the working rule and reconcile the page. Update these references when the skill's home repo changes.
+
+## 6. Hardening clarification (2026-11-24)
+
+The [application architecture](../application-architecture.md#4-mandatory-maf-runtime-boundaries) is the target boundary contract: `core/` imports neither `clients/` nor `hosts/`; hosts inject abstract ports. The same gate is required on every host but is not proven merely by a shared workflow. Rule gates remain mandatory even if Decision 1.1 is added. `SkillsProvider` read approval can be narrow; script approval cannot be blanket. Strict Pydantic output validation and missing-evidence handling remain app-owned. Version figures above describe the recorded POC, not a freshly verified package catalogue.

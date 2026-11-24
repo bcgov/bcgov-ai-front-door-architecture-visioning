@@ -40,7 +40,7 @@ The authoritative principle set is in [Architecture principles](06-architecture-
 | Tool interoperability | Azure API Management (AI Gateway) over Streamable HTTP (`/mcp`) | Mandatory MCP/API gateway, JWT/Entra Agent ID validation, tool rate/quota & schema enforcement |
 | Human escalation | Deep-link + citizen-carried summary (Zone 1); Azure Service Bus (Zone 2+) | Warm handoff without collecting unconsented Zone 1 PII |
 | Agent inventory/governance | Microsoft Agent 365 | Out-of-band enterprise inventory, lifecycle, and risk control plane (deferred to Stage 2+) |
-| Agent identity/access | Microsoft Entra Agent ID (1 Blueprint per trust boundary) + Entra External ID (BCSC OIDC) | Non-human agent identity, OBO delegation, and Zone 2 citizen auth |
+| Agent identity/access | Microsoft Entra Agent ID (1 Blueprint per trust boundary) + Entra External ID (BCSC OIDC) | Non-human agent identity; Zone 2 citizen delegation gated by ADR-015 / WP-05 (OBO unproven) |
 | Security/compliance | Microsoft Defender for Cloud / XDR for AI, Purview, Azure Monitor (OpenTelemetry) | Threat detection, audit, DLP, and distributed tracing |
 
 This target architecture is synthesized in [external/bc_gov_ai_front_door_architecture_research.md](research/external/bc_gov_ai_front_door_architecture_research.md) and remains subject to BC Government PIA/STRA, FOIPPA data-residency, and Microsoft licensing/OBO validation.
@@ -51,6 +51,7 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 - [Repository architecture overview](architecture.md) — high-level planes, invariants, and repository map
 - [Agent rules & invariants](AGENTS.md) — repository conventions and non-negotiable constraints
 - [Vision](01-vision.md)
+- [Hardening review (2026-11-24)](architecture/architecture-hardening-changelog.md) — release gates, evidence and contract gaps
 - [Current architecture](02-architecture.md) (executive hub, with TOGAF BDAT domain views, [contracts-v0.md](architecture/contracts-v0.md), and [architecture-registry.json](architecture/architecture-registry.json) under `architecture/`)
 - [Architecture decisions](adrs/README.md)
 - [Implementation plan](implementation-plan.md) & [TOGAF work packages](work-packages/README.md)

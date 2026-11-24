@@ -2,7 +2,7 @@ flowchart LR
     %% ── Zone 1: Anonymous Public ──
     subgraph Z1["Zone 1: Anonymous Public"]
         A["<b>Anonymous Citizen</b>"]
-        PF["<b>Public Front Door</b><br/>Foundry"]
+        PF["<b>Public Front Door</b><br/>MAF on private ACA; Foundry gated"]
         BP1["<b>Entra Agent Blueprint</b><br/>Zone 1"]
         PR[("<b>Zone 1 AI Search</b><br/>+ Public Manifests")]
         PK["<b>Public Read-Only</b><br/>RAG & MCP Tools"]
@@ -16,19 +16,19 @@ flowchart LR
     subgraph Z2["Zone 2: Authenticated Citizen"]
         C["<b>Authenticated Citizen</b><br/>BC Services Card OIDC + Entra External ID"]
         AF["<b>Authenticated Service Boundary</b>"]
-        BP2["<b>Entra Agent Blueprint</b><br/>Zone 2 (OBO Mode)"]
+        BP2["<b>Entra Agent Blueprint</b><br/>Zone 2 (delegation gated: ADR-015)"]
         AR[("<b>Zone 2 Authorized</b><br/>Capabilities")]
         CD["<b>Citizen-Specific Data</b><br/>& HITL Transactions"]
 
         C --> AF
-        BP2 -. "propagates LoA 2/3 claims" .-> AF
+        BP2 -. "verified delegation only after WP-05" .-> AF
         AF --> AR --> CD
     end
 
     %% ── Zone 3: Government Employee ──
     subgraph Z3["Zone 3: Government Employee"]
         E["<b>Government Employee</b><br/>Workforce Entra ID"]
-        EF["<b>Internal Boundary</b><br/>Separate Foundry Project / Copilot Studio"]
+        EF["<b>Internal Boundary</b><br/>Private workforce path; low-code gated Q16"]
         BP3["<b>Entra Agent Blueprint</b><br/>Zone 3"]
         ER[("<b>Internal Approved</b><br/>Capabilities")]
         ID["<b>Internal M365</b><br/>& Protected B Workflows"]
@@ -39,7 +39,7 @@ flowchart LR
     end
 
     %% ── Cross-Zone Policy Enforcement ──
-    Policy["<b>Deterministic Policy & APIM Product Enforcement</b><br/>blueprint, audience, LoA, classification, approval"]
+    Policy["<b>Deterministic Policy & APIM Product Enforcement</b><br/>exact principal, zone blueprint, audience, LoA, classification, approval"]
 
     Policy -. "filters" .-> PR
     Policy -. "filters" .-> AR

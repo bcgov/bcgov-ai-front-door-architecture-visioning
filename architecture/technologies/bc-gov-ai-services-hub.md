@@ -27,8 +27,8 @@ Spoke ACA app (MAF clients/)  ──private endpoint──▶  Hub APIM (private
 
 ## 3. Constraints That Shape Our Design
 
-- **Residency (FOIPPA s.30.1):** observed tenant deployments are `GlobalStandard` fronted from Canada East, so inference may run outside Canada. Regional `Standard` / DataZone must be confirmed before real citizen input.
-- **PII redaction side-effects:** entity masking replaces names and addresses with `#`, which breaks form-intake workflows unless `excluded_categories` is scoped.
+- **Residency:** observed tenant deployments are `GlobalStandard` fronted from Canada East. Confirm an approved Canadian-geography `Standard` or Regional Provisioned deployment before real citizen input; DataZone does not mean Canada-only. See [current interpretation](../business-architecture.md#privacy-and-residency-interpretation).
+- **PII redaction side-effects:** entity masking replaces names and addresses with `#`, which breaks form-intake workflows when those fields are sent to a model. Keep exact form fields in deterministic processing; any category exception needs privacy review and must not become blanket redaction disablement.
 - **SDK detail:** deployment URLs with `?api-version=...` must be split into `default_query` before stripping `/chat/completions`.
 - **Secrets:** Hub keys land in Key Vault with a 90-day expiry (`Enforce-GR-KeyVault`); ownership and rotation path is open question 6 in the research.
 - **Portability:** because `clients/` is swappable, a future `/responses`, Decision 1.1 or Foundry-hosted client replaces the adapter without touching `core/`.

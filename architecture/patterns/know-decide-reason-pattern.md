@@ -93,7 +93,7 @@ notice-of-claim-intake/
 ```
 
 - **Two-Sided Decision 1.1 Sandwich:**
-  - *Before generation:* Decision 1.1 decides **what the agent may do** (capability routing, tool selection, escalation gating).
+  - *Before generation:* Decision 1.1 ranks **already authorized choices** (capability routing, tool selection, escalation signals); deterministic policy decides what may execute.
   - *After generation:* Decision 1.1 evaluates **what the agent did** (procedural information vs. legal advice, groundedness against supplied references, consistency with `step-rules.json`, absence of unsupported promises).
 - **Traceable Government Provenance:** Responses can emit structured metadata without logging citizen PII (`enable_sensitive_data=False`):
 
