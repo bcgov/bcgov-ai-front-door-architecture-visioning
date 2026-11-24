@@ -23,8 +23,8 @@
 - **Structured ≠ Deterministic:** Decision 1.1 is still a **probabilistic model**. Never use it for exact arithmetic/regexes/statutory limits that Python/JSON can prove conclusively, and never use it as a security/trust-zone boundary. Enforce calibrated confidence bands (`high` → route, `medium` → clarify, `low` / `"Cannot determine"` → abstain/escalate).
 - **BC Gov AI Services Hub Blockers (`WP-01A`):**
   1. Hub APIM must explicitly expose `/providers/microsoft/v1/systemone` over `privatelink`.
-  2. Hub APIM must bypass `pii-anonymization.xml` (which expects OpenAI `messages` and breaks non-chat payloads).
-  3. Confirm **Regional `Standard`** deployment in `canadacentral` (FOIPPA s.30.1 residency) before sending real citizen text.
+  2. Hub APIM must apply a protocol-aware minimization/redaction policy for the System One payload; do not bypass privacy checks merely because the existing policy expects OpenAI `messages`.
+  3. Confirm an approved **Canadian-geography deployment** and privacy/retention settings before sending real citizen text; FOIPPA section 30.1 is repealed (see the business view).
 
 ## Related Profiles
 

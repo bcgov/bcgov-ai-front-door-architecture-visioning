@@ -24,7 +24,7 @@ Selection criteria:
 
 ### Stage 0 — Architecture, contracts, and 3-day compatibility spike
 
-- Freeze `architecture/contracts-v0.md` (manifest schema, unified A2A execution envelope, result taxonomy, `get_skill` signature/revocation contract) and pre-provision `/24` subnets and firewall egress approvals **before day 1**.
+- Freeze `architecture/contracts-v0.md` (manifest schema, unified A2A execution envelope, result taxonomy, in-process skill signature/revocation contract) and pre-provision `/24` subnets and firewall egress approvals **before day 1**.
 - Run a **3-day private-network compatibility spike** in the Zone 1 spoke (Canada Central): 1 Front Door agent (Python/MAF on **ACA Plan B in spoke, the proven baseline**; a Foundry Hosted Agent only if `WP-01A` clears), leaf specialists as MAF containers on ACA (Foundry Prompt Agents only if enabled) (Courts, Housing, Benefits), Git → asymmetrically signed Blob bundle → 1 Zone 1 Azure AI Search service (capability index + 3 domain indexes) + signed revocation list, and 1 spoke APIM instance wrapping mocked Azure Functions MCP servers (`estimate_filing_fee`, `check_rtb_deadline`), testing go/no-go questions `Q1–Q6` on a 50–80 utterance smoke set.
 - Build the 200+ golden-utterance evaluation set in a **parallel SME track** (including ambiguous jurisdiction, stale references, injection, and unauthorized tool attempts), measuring **routing coverage alongside precision** (>95% precision, structural 0 unauthorized tool calls) before production pilot.
 
@@ -63,3 +63,7 @@ Selection criteria:
 - Typed handoffs meet minimization and audit requirements.
 - Human handoffs include a useful summary and do not force citizens to start over.
 - Service owners agree the result improves—not merely deflects—the interaction.
+
+## Hardening gate amendment (2026-11-24)
+
+Stage transitions also require [ADR-016–018](adrs/README.md#adr-016-production-admission-is-separate-from-poc-connectivity) and [Q7–Q13](04-open-questions.md#2026-11-24-hardening-decisions-and-release-evidence). Stage 0 remains synthetic-only; Stage 1 never inherits the POC's authentication, TLS or residency gaps. Stage 2 Zone 1 tasks are public, read-only/deterministic; citizen-record writes wait for Stage 3 identity/approval evidence. No automatic Foundry migration or Agent 365 export is implied.

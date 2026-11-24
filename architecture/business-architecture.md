@@ -25,3 +25,23 @@ New ministries and service areas onboard incrementally by registering capabiliti
 ## Business boundaries
 - **Legal information vs. legal advice:** Courts agents provide procedural information and form checklists; requests for legal advice or outcome prediction trigger immediate human escalation.
 - **Hard statutory thresholds:** Monetary and jurisdictional rules (e.g., CRT <= $5,000 vs. Small Claims $5,001–$35,000) are enforced deterministically, never left to LLM guesswork.
+
+## Service accountability and release boundaries (2026-11-24)
+
+These are proposed target obligations, not evidence of deployment or enterprise approval. The provincial product owner is still unassigned; role names below identify accountability to resolve before release. See [ADR-016](../adrs/README.md#adr-016-production-admission-is-separate-from-poc-connectivity).
+
+| Boundary | Accountable service role | Permitted purpose and data | Release and human-review obligation |
+|---|---|---|---|
+| Zone 1 — anonymous public | Provincial product owner for routing; ministry owner for each published answer and escalation route | Public information and minimized routing facts. Anonymous text can still contain personal information; no case lookup, filing, personal-document upload, or employee authoring | Plain-language collection notice, AI/legal-information disclaimer, cited effective sources, accessible human contact. No claim that a referral was received without acknowledgement |
+| Zone 2 — authenticated citizen | Ministry service owner and system-of-record custodian | Subject- and purpose-scoped citizen records after verified authentication, authority and consent where required; Protected B handling when classified | Bind confirmation to exact action, recipient, data and expiry. A designated authorized human reviews consequential filings/decisions under the service's approved process; an agent cannot attest for a citizen |
+| Zone 3 — employee | Ministry internal service owner and delegated business approver | Employee-authorized case work or prescribed-form policy authoring in separately isolated resources; employee login alone does not grant every case or policy privilege | Role/object authorization, separation of author/reviewer/publisher for prescribed forms, recorded approval and correction route |
+
+The domain owner owns legal boundaries, rules, content freshness and benchmark cases. The platform owner owns private ingress, gateway policies, identities and incident isolation. Privacy, security and records officers approve collection/use/disclosure, retention and risk treatment; they do not delegate these decisions to an LLM. Cross-program handoff requires a recorded purpose and approved data-sharing authority, not just a matching registry result.
+
+Human-in-the-loop (HITL) routes must declare a receiving team, hours, expected acknowledgement time, accessible alternatives and what the user sees when no receiver is available. Legal advice, uncertainty about jurisdiction, disputed facts, distress and explicit requests for a person exit automated guidance. Preserve the ability to correct supplied facts and challenge consequential outcomes. Published monetary examples above are illustrative; only effective-dated, SME-approved rules can decide a jurisdiction, including exceptions and claim type.
+
+## Privacy and residency interpretation
+
+The Freedom of Information and Protection of Privacy Act (FOIPPA) section 30.1 was repealed; do not describe Canadian-only processing as its current blanket requirement. The architecture retains Canadian processing as a proposed Protected B/landing-zone design constraint, subject to the applicable policy, Privacy Impact Assessment (PIA) and Security Threat and Risk Assessment (STRA). Collection authority, notices, disclosure and records schedules require service-specific review. [Current Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96165_03), [outside-Canada storage regulation](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/294_2021).
+
+Canada-hosted compute alone does not establish compliance: model inference, abuse monitoring, edge TLS termination, diagnostics, backups, support access and governance exports are separate data flows. Zone 1 release still needs privacy review because unsolicited personal information is foreseeable. Named approvers and receiving-team commitments remain release gates in [open questions](../04-open-questions.md).

@@ -2,6 +2,8 @@
 
 This architecture is governed by the explicit principles in [06-architecture-principles.md](06-architecture-principles.md), with progressive disclosure as the core scalability mechanism.
 
+> **Review baseline — 2026-11-24:** Proposed target, not enterprise approval or production certification. [ADR-016–018](adrs/README.md#adr-016-production-admission-is-separate-from-poc-connectivity) distinguish TEST observations from release requirements. [Hardening changelog](architecture/architecture-hardening-changelog.md) records evidence, validation and unresolved gaps.
+
 ## Summary
 
 The architecture combines a unified citizen and external-agent experience with a federation of domain-owned capabilities, enforcing a strict separation between the **Public Request Path** (stateless, zero-trust, low-latency, progressive disclosure) and the **Governance & Control Plane** (Microsoft Agent 365, Entra Agent ID, Defender, Purview).
@@ -36,7 +38,7 @@ Normative pre-spike contracts live in [contracts-v0.md](architecture/contracts-v
 - **BC.Gov Front Door (MAF 1.0 on ACA Plan B; Foundry Hosted Agent optional — Know → Decide → Reason):** hybrid orchestration fabric combining **deterministic software** (`Python` / `step-rules.json`, 0 LLM calls), **decision intelligence** (**Microsoft Decision 1.1** `/providers/microsoft/v1/systemone` pre-generation routing & post-generation evaluation once Hub-enabled in `WP-01A`, never treated as deterministic), **Azure AI Search** semantic shortlisting, and **generative LLM reasoning** only for genuine ambiguity or nuanced communication (see [Know → Decide → Reason Pattern](architecture/patterns/know-decide-reason-pattern.md)).
 - **Runtime Capability Registry (Git → Asymmetrically Signed Blob Bundles → Azure AI Search; Cosmos DB in Stage 2+):** compact manifests for `a2a_v1` agents, `deterministic_api` workflows, `web_form_redirect`, `authoritative_content`, and `human_service` routes.
 - **Domain Capability Nodes & Leaf Specialists:** intermediate domain front doors are deterministic rule/registry nodes (capping synchronous routing at **<= 2 LLM hops** per `ADR-014`); leaf specialists run on **MAF 1.0** (verified live on **ACA Plan B** in `WP-01B`, portable to **Foundry Hosted Agents** via `PORT=8088`).
-- **External AI Agent Ingress (Two-Tier A2A + Read-Only MCP):** governed ingress via **edge APIM** (stripping inbound `front-door-envelope/v0`) for Tier A (anonymous cached/structured) and Tier B (`mTLS` + `RFC 9421` verified platforms), plus a signed static `agent-card.json`.
+- **External AI Agent Ingress (Two-Tier A2A + Read-Only MCP):** governed ingress via **edge APIM** (stripping inbound `front-door-envelope/v0`) for Tier A (anonymous cached/structured) and Tier B (verified platforms, with `mTLS` termination and `RFC 9421` verification gated by Q7), plus a signed static `agent-card.json`.
 - **Typed handoff envelope (A2A v1.0):** structured context, provenance, consent, identity assurance, and routing rationale. **A2A v1.0** is used strictly for agent-to-agent delegation; **MCP** is reserved for agent-to-tool/data.
 
 ### 3. Domain capability plane
@@ -103,14 +105,14 @@ The top-level front door needs enough metadata to discover Courts—not every Sm
 ## Trust boundaries
 
 - **Zone 1 — Anonymous public:** no citizen identity; agents run under a **Zone 1 Entra Agent Identity Blueprint** with distinct least-privilege `AgentIdentity` registrations per domain, scoped strictly to public read-only RAG indexes and public read-only MCP tools (e.g., fee estimators, form lookups). Zero access to internal or personal data.
-- **Zone 2 — Authenticated citizen:** citizen authenticates via **BC Services Card (OIDC)** federated through **Entra External ID**. Specialist agents operate in **Interactive (OBO) mode**, propagating verified claims and assurance level (e.g., LoA 2/3) to APIM; authorization is re-evaluated at every delegation hop.
+- **Zone 2 — Authenticated citizen:** citizen authenticates via **BC Services Card (OIDC)** federated through **Entra External ID**. Specialist agents require an approved delegated flow under ADR-015; native on-behalf-of (OBO) compatibility is unproven. Re-evaluate citizen assurance and resource authorization at every hop; do not trust forwarded claims alone.
 - **Zone 3 — Government employee:** internal Entra ID user with a separate Entra Agent Identity Blueprint, separate Foundry project (if Foundry hosting is adopted), and separate M365/Purview/Copilot Studio boundary.
 
 Classification, audience, environment, identity assurance, and approval status must be deterministic registry/policy filters. The model may rank only the candidates it is authorized to consider.
 
 ## Resilience and zero-trust controls
 
-- **Asymmetric signing & kill-switch revocation:** Capability manifests, `AGENT.md`, and `SKILL.md` release bundles are signed with **Key Vault-protected asymmetric keys** in GitOps CI/CD; runtime loaders verify signer, version, approval, and emergency revocation state independent of Search refresh, while APIM validates JSON schemas on all MCP inputs/outputs.
+- **Asymmetric signing & kill-switch revocation:** Capability manifests, `AGENT.md`, and `SKILL.md` release bundles are signed with **Key Vault-protected asymmetric keys** in GitOps CI/CD; runtime loaders verify signer, version, approval, and emergency revocation state independent of Search refresh, while APIM applies supported token/admission policies and MCP backends validate every tool input/output and resource permission.
 - **Execution budgets & loop prevention:** Every A2A delegation propagates an absolute deadline, `max_depth`, call/token budget, `operation_id` idempotency key, and visited-capability list, with per-domain concurrency caps and circuit breakers.
 - **Untrusted external agent defense:** Payloads arriving from third-party citizen/business AI agents are treated as untrusted input—subject to strict schema validation, indirect prompt-injection filtering, separate admission/rate-limit pools, and out-of-band human confirmation (e.g., BC Services Card step-up) before any Zone 2 state-changing action.
 - **Independent graceful degradation:** If the LLM orchestrator **or** Azure AI Search fails or rate-limits, the Front Door falls back to a **signed, static/cached last-known-good directory** of authoritative BC.Gov service links and human contact routes.
@@ -137,3 +139,13 @@ Classification, audience, environment, identity assurance, and approval status m
 - Training a bespoke model for every service before validating simpler grounding/agent patterns.
 - Full autonomous resolution of high-impact or discretionary decisions.
 - Treating Agent 365 inventory as a substitute for runtime semantic capability discovery.
+
+## Production admission and responsibilities
+
+The provincial service owner owns the routing contract and cross-domain experience; each ministry owns its rules, data authority, disclaimer and staffed escalation path. Named owners and approvals remain outstanding. Zone 1 is anonymous public guidance with no personal-record authority; Zone 2 requires proven citizen delegation and action confirmation; Zone 3 uses isolated workforce resources and approval roles. [Business obligations](architecture/business-architecture.md#service-accountability-and-release-boundaries-2026-11-24).
+
+All ACA target runtimes use a private CAE behind approved WAF/APIM ingress, authenticated backend calls, verified TLS, least-privilege Entra identities, fail-closed Key Vault secrets, passwordless PostgreSQL where used, digest-pinned private ACR images and SHA-pinned OIDC delivery. The shared AI Services Hub remains the model gateway; its regional processing and private routing must be confirmed before real citizen input. A working chat-completion call does not establish Foundry hosting or Responses compatibility. [Technology controls](architecture/technology-architecture.md#5-production-topology-and-identity-enforcement-2026-11-24).
+
+MAF `core/clients/hosts` separation, rule-first gates, strict Pydantic contracts and bounded A2A/MCP execution apply to every host. Reading a verified skill does not authorize running its scripts. Unavailable AI falls back to reviewed deterministic guidance and never invents a compliance pass. Runtime registry authority, privacy-preserving audit and Agent 365 exports remain separate responsibilities. [Application controls](architecture/application-architecture.md#4-mandatory-maf-runtime-boundaries), [data controls](architecture/data-architecture.md#6-authority-publication-and-governance-synchronization).
+
+The YAML examples and Justice POCs remain migration inputs. Publication requires schema, endpoint, identity and approval evidence under [contracts-v0](architecture/contracts-v0.md#9-existing-yaml-publication-compatibility). No architecture amendment closes the implementation security findings by itself.

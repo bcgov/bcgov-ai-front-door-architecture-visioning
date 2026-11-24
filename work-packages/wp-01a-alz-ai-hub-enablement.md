@@ -39,3 +39,7 @@ Resolve the BC Gov Azure Landing Zone (ALZ) and shared **AI Services Hub** platf
 - ACA default-domain private DNS resolution verified across spoke subnets (not just jumpbox loopback proxy).
 - Hub tenant project and hosted-agent availability confirmed for Canada Central/East (Learn lists both as hosted-agent regions; Hub exposure is still unconfirmed).
 - MAF and Foundry Hosted Agents research notes added to `research/`.
+
+## Stage 3 acceptance amendment
+
+The [unified register](README.md#unified-exit-gate-and-ownership-register--stage-3-synthesis) supersedes any implication that TEST reachability closes security. Add SVR-07 per-workload credentials in Key Vault, documented single header, workload quota isolation, rotation/expiry drill and confirmed managed-identity support (Unknown until tested). Q9 covers embeddings and Document Intelligence as well as inference. Do not disable PII controls globally or approve a protocol redaction bypass; require a protocol-preserving policy. Unsupported Foundry or Decision routes remain disabled while the secured ACA baseline proceeds with synthetic data. Document the supported private-state bootstrap path with WP-01C.

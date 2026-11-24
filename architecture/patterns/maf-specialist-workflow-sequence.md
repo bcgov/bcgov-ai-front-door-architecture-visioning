@@ -105,17 +105,21 @@ A core lesson from the Small Claims V2 MAF implementation is **not to replace pr
 
 | Stage | Mechanism | Handles | LLM Calls | Latency / Benefit |
 |---|---|---|---:|---|
-| **1. `TurnGateExecutor`** | `RuleTurnGate` today → **Decision 1.1** (`/systemone`) after `WP-01A` | Statutory thresholds (`$5,000` CRT / `$35,000` Small Claims), legal-advice refusal, explicit human escalation, fuzzy intent routing | **0** *(or 1 fast classifier call)* | `~140 ms` verified live over Bastion; non-improvised legal/policy boundaries |
+| **1. `TurnGateExecutor`** | `RuleTurnGate` always; optional **Decision 1.1** classifier after `WP-01A` | Statutory thresholds (`$5,000` CRT / `$35,000` Small Claims), legal-advice refusal, explicit human escalation, fuzzy intent routing | **0** *(or 1 fast classifier call)* | `~140 ms` verified live over Bastion; non-improvised legal/policy boundaries |
 | **2. `StepValidatorExecutor`** | Declarative `step-rules.json` (versioned inside the skill bundle) | Exact choices, aliases (`"my company"` → `Organization`), Canadian postal codes, 10-digit phones, full legal names, reviewed per-step FAQs | **0** | `< 50 ms`; zero hallucinated choices or formats; auditable & SME-reviewable |
 | **3. `ClarifyAgentExecutor`** | MAF 1.0 `Agent` + `SkillsProvider` + `OpenAIChatCompletionClient` | Genuine out-of-the-box citizen nuance (e.g., *"I'm a sole proprietor DBA Acme — is that Individual or Organization?"*) | **1** | Constrained by the active step's `choices` and `invalid_reply` from `step-rules.json` so the LLM never contradicts deterministic rules |
 | **4. Deterministic Action Boundary** | `app/render/` (`POST /api/render`) or scoped APIM `/mcp` tools | Form validation, PDF generation, fee calculation, systems of record | **0** | Strict separation between conversational guidance and authoritative output |
 
 ## 3. Additional Properties Verified
 
-- **Skill-Owned Declarative Rules & Host Portability:** Keeping `step-rules.json` inside `agent/skills/<skill>/assets/` and `validators.py` inside `core/` (zero FastAPI/host imports) aligns with Progressive Disclosure (`ADR-003`) and Key Vault Signed Skill Bundles (`ADR-012`)—the exact same deterministic validation runs automatically whether requests arrive via the React UI (`/api/chat`), an A2A v1.0 caller (`/a2a`), or a future Foundry Hosted Agent (`PORT=8088`).
+- **Skill-Owned Declarative Rules & Host Portability:** Keeping `step-rules.json` inside `agent/skills/<skill>/assets/` and `validators.py` inside `core/` (zero FastAPI/host imports) aligns with Progressive Disclosure (`ADR-003`) and Key Vault Signed Skill Bundles (`ADR-012`)—the same deterministic validation is required on React/API, A2A and Foundry hosts; cross-host parity remains unverified until each enabled route is exercised by negative tests.
 - **Graceful Degradation & Health Safety:** Any Hub timeout or exhausted HTTP 429 retry raises `AssistantUnavailable` and falls back cleanly to scripted help (`ai: False`) while keeping `GET /bcgovhealthcheck` at HTTP `200`.
 - **PII-Free Observability:** MAF OpenTelemetry runs with `enable_sensitive_data=False` so Azure Monitor receives latency, route (`turn_gate` / `validator` / `llm`), and token metadata only—never citizen prompts or replies.
 
 ## Technology Profiles Referenced
 
 [MAF 1.0](../technologies/microsoft-agent-framework.md) • [Hosting profiles](../technologies/hosting-profiles-aca-vs-foundry.md) • [Decision 1.1](../technologies/microsoft-decision-1-1.md) • [AI Services Hub](../technologies/bc-gov-ai-services-hub.md) • [APIM AI Gateway](../technologies/azure-api-management-ai-gateway.md) • [Observability](../technologies/azure-monitor-opentelemetry-observability.md) • [Private ACR](../technologies/private-acr-container-supply-chain.md)
+
+## Hardening interpretation (2026-11-24)
+
+This sequence describes POC behavior and intended extensions. Recorded timings are individual observations, not service-level guarantees. Mandatory rules must precede any optional classifier; malformed output, exhausted budgets or privacy-check failure use the [application failure matrix](../application-architecture.md#6-fail-safe-degradation-and-execution-controls). A missing critical startup credential fails configuration; only a configured, usable deterministic service may remain healthy during an optional-model outage. See [contracts-v0](../contracts-v0.md#7-bounded-request-and-execution-profile) for A2A bounds and skill approvals.

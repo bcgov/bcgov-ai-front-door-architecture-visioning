@@ -7,7 +7,7 @@ Concise, durable architectural profiles for the core AI application, decision, a
 1. **Microsoft Agent Framework (MAF 1.0)** is **how you build** the intelligent application (deterministic executors + decision gates + generative agents + skills).
 2. **Azure Container Apps (ACA)** is **where you run** that MAF application today inside the BC Gov Azure Landing Zone with full network/ingress control and predictable stateless scaling.
 3. **Microsoft Foundry Hosted Agents** is an **Agent-PaaS place to run the exact same MAF application** when you want Microsoft to operate per-session VM sandboxes, persistent files/state, dedicated Entra Agent Identities, and managed agent endpoints.
-4. **Microsoft Decision 1.1** is **MAF's fast probabilistic switchboard and output grader** (deciding before generation what the agent may do, and evaluating after generation what it produced—without generating prose).
+4. **Microsoft Decision 1.1** is **MAF's fast probabilistic switchboard and output grader** (ranking already-authorized choices before generation, and evaluating after generation what it produced—without generating prose).
 
 | Profile | Role in Architecture | Deep-Dive Research |
 |---|---|---|

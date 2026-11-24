@@ -36,3 +36,7 @@ Tier and region availability in the ALZ; Private Endpoint and DNS integration fo
 ## 5. Sources
 
 [AI gateway in API Management](https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities) • [About MCP servers in API Management](https://learn.microsoft.com/azure/api-management/mcp-server-overview) • [AI Gateway vs API Management service](https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service) • [Govern MCP tools by using a gateway](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/governance)
+
+## 6. Enforcement ownership clarification (2026-11-24)
+
+The [contracts profile](../contracts-v0.md#8-mcp-authorization-and-approval-profile) separates APIM token/admission policies from backend resource authorization, global budgets, durable approval and idempotency. Validate the chosen APIM SKU's MCP and private-network support rather than assuming feature parity with the separate AI Gateway product. `payloadBytes=0` controls diagnostic body capture; streaming behavior and response buffering require separate tests. A 15-second revocation refresh is our implementation target, not a built-in APIM guarantee. Do not blindly forward citizen tokens to a different audience. [Microsoft MCP authorization](https://learn.microsoft.com/en-us/azure/api-management/secure-mcp-servers).
