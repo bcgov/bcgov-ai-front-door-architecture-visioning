@@ -37,7 +37,7 @@ style: |
 # BC Government AI Front Door
 ## One door, right expertise, right service
 
-Government of British Columbia • Executive Overview • Architecture & Service Design • 2026-11-21
+Government of British Columbia • Executive Overview • Architecture & Service Design • 2026-11-24
 <div class="ack">We acknowledge with respect that the Government of British Columbia operates on the traditional territories of Indigenous Peoples across the province, and we recognize their continuing relationships with the land.</div>
 
 ---
@@ -98,12 +98,36 @@ Citizens experience life events and goals, not ministry org charts.
 </div>
 ---
 
+## Proof before production
+
+<div class="columns">
+<div>
+
+### What the prototype shows
+
+- The design runs in B.C. Government's private cloud
+- Clear rule checks answer without calling an AI model
+- Routing and hosting choices stay swappable
+
+</div>
+<div>
+
+### What must be proven before release
+
+- Private network path, real workload identity, and no public endpoint
+- Personal information removed before text is shortened or logged
+- Named owners accept evidence; a healthy test endpoint is never approval
+
+</div>
+</div>
+---
+
 ## Incremental delivery stages
 
 | Stage | Focus | Approval gate |
 | --- | --- | --- |
 | Phase 0 | Small Claims private-cloud prototype verified live; AI Hub & 3-day routing check (synthetic) | AI Hub & security check |
-| Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off |
+| Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off; named owners |
 | Stage 2 | Guided ministry tasks & governed external AI assistants | Stage 2 privacy & cost tracking |
 | Stage 3 | Signed-in citizen services (BC Services Card) + staff handoff | Identity, legal, & AIA sign-off |
 ---
@@ -112,6 +136,7 @@ Citizens experience life events and goals, not ministry org charts.
 - Approve the 3-day technical check using synthetic (non-personal) data only.
 - Confirm zero-data-retention and Canadian data residency for the public pilot.
 - Confirm ministry subject-matter experts to build initial service test sets.
+- Name accountable owners for each work-package gate and review the security recommendations (ADR-019 to ADR-022).
 ---
 
 <!-- _class: closing-slide -->

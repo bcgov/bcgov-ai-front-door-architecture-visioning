@@ -2,7 +2,7 @@
   "title": "BC Government AI Front Door — Architecture Deliverables",
   "subtitle": "Centralized governance, federated discovery, progressive disclosure",
   "org_trail": "Government of British Columbia • Architecture Workbench",
-  "date": "2026-11-22",
+  "date": "2026-11-24",
   "summary": "Audience-ready architecture deliverables generated deterministically from structured JSON and Mermaid diagrams. Start with the Executive Brief for a plain-language overview, or open Technologies & Glossary to look up any cloud or AI term.",
   "pages": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "label": "Architecture Diagrams",
-      "description": "Domain-grouped gallery of all 12 visual architecture and workflow diagrams rendered to full-resolution SVG.",
+      "description": "Domain-grouped gallery of all {{diagram.count}} visual architecture and workflow diagrams rendered to full-resolution SVG.",
       "filename": "architecture-diagrams.html",
       "type": "diagram-gallery",
       "input": "architecture-diagrams.json"

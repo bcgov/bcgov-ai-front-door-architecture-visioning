@@ -1,7 +1,7 @@
 {
   "title": "BC Government AI Front Door — Program Logic Model",
   "org_trail": "Government of British Columbia • Service Vision & Strategy",
-  "date": "2026-11-20",
+  "date": "2026-11-24",
   "layout": "LR",
   "style_mode": "classDef",
   "need": {
@@ -77,7 +77,8 @@
   "assumptions": [
     "Ministries keep their authoritative service rules and policy content accurate and up to date.",
     "Early technical and privacy checks confirm that public sessions retain zero personal information.",
-    "Factual accuracy, equity, accessibility, and escalation quality are measured alongside speed."
+    "Factual accuracy, equity, accessibility, and escalation quality are measured alongside speed.",
+    "Named service, privacy, security and records owners accept measured evidence for each production-admission gate before real citizens are served; a healthy test endpoint is not approval."
   ],
   "external_risks": [
     "Cross-agency privacy, legal, or licensing approvals may pace when signed-in services can launch.",

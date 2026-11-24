@@ -3,7 +3,7 @@
   "subtitle": "Plain-language & architectural guide to the Azure Landing Zone, MAF 1.0, ACA, Foundry Hosted Agents, Decision 1.1, AI Services Hub, and key terms",
   "org_trail": "Government of British Columbia • Architecture Workbench • Technologies & Glossary",
   "audience": "Executive reviewers, product owners, architects, and platform engineers",
-  "date": "2026-11-22",
+  "date": "2026-11-24",
   "status": "Driven by architecture/technologies/ & research/ (Nov 2026); verified against Microsoft Learn and the tested small-claims-agent-app (2026-11-22)",
   "summary": "Explains every core cloud and AI technology powering the BC.Gov AI Front Door in plain language: B.C. Government's private cloud ([Azure Landing Zone](#azure-landing-zone)), how we build intelligent applications ([Microsoft Agent Framework](#maf-1-0) using [Know -> Decide -> Reason](#know-decide-reason)), where we run them ([Azure Container Apps vs. Foundry Hosted Agents](#hosting-profiles)), how we route and check answers ([Decision 1.1](#decision-1-1)), how we reach shared models ([AI Services Hub](#ai-services-hub)), plus an [A-Z Acronym Glossary](#glossary).",
   "highlights": [
@@ -139,7 +139,7 @@
       "heading": "5. B.C. Government Azure Landing Zone (ALZ) — Private Government Cloud",
       "body": "The B.C. Government Azure Landing Zone (ALZ) is the pre-built, Protected B-aligned Microsoft Azure cloud foundation managed centrally by OCIO Public Cloud. Instead of each ministry inventing its own cloud security and networking from scratch, teams deploy into platform-provisioned private networks with automatic security guardrails enforced by Azure Policy.",
       "bullets": [
-        "Canadian data residency: All resources, databases, vaults, and logs must stay in Canada Central (primary) or Canada East (secondary/DR) to meet FOIPPA requirements.",
+        "Canadian data residency: All resources, databases, vaults, and logs must stay in Canada Central (primary) or Canada East (secondary/DR) as the target residency constraint, pending a current privacy and legal determination.",
         "No public data endpoints: Storage, databases, Key Vault, and Container Registry must disable public internet access and connect only over Private Endpoints with centrally managed Hub DNS.",
         "Platform-managed hub-and-spoke network: Teams never create their own virtual networks; workloads run inside a hub-peered spoke VNet with deny-by-default Network Security Groups (NSGs) and central firewall/ExpressRoute connectivity.",
         "Private operator access (Azure Bastion): Engineers reach private test applications and databases through Azure Bastion (Entra MFA) and a no-public-IP jumpbox VM—never by opening public ports on VMs.",
@@ -152,9 +152,10 @@
       "body": "The BC Gov AI Services Hub is OCIO's centrally managed gateway for shared Azure AI models and services. Live November 2026 testing in a Protected B TEST landing zone clarified exactly what the shared Hub provides today versus what must be requested in WP-01A.",
       "bullets": [
         "Working today: Private Hub APIM (ai-services-hub-<env>-apim.azure-api.net via privatelink, bypassing public App Gateway WAF 403) serves /openai/v1/chat/completions (gpt-5.6-luna, gpt-4.1-mini), Document Intelligence, and Storage proxy.",
-        "Current blockers (WP-01A): Management-group policy 'Deny deployment of selected Azure AI Services' blocks team-owned Foundry projects; Hub ai_agent.enabled is false; Hub pii-anonymization.xml rewrites input to messages and breaks /openai/v1/responses (HTTP 400); observed Hub models are GlobalStandard in Canada East (Regional Standard needed for FOIPPA s.30.1); Decision 1.1 /providers/microsoft/v1/systemone is not yet exposed to tenants.",
+        "Current blockers (WP-01A): Management-group policy 'Deny deployment of selected Azure AI Services' blocks team-owned Foundry projects; Hub ai_agent.enabled is false; Hub pii-anonymization.xml rewrites input to messages and breaks /openai/v1/responses (HTTP 400); observed Hub models are GlobalStandard in Canada East (an approved Canadian-geography Standard or Regional Provisioned deployment is needed before real citizen input; DataZone does not mean Canada-only; FOIPPA s.30.1 is repealed, so Canadian processing is kept as the design constraint pending legal determination); Decision 1.1 /providers/microsoft/v1/systemone is not yet exposed to tenants.",
+        "Hardening clarifications (2026-11-24): keep exact form fields in deterministic processing rather than sending them to a model; any redaction-category exception needs privacy review; MAF core/ never imports clients/ or hosts/, and the same rule gate is required on every host; APIM admission policy is not backend resource authorization; promotion needs image digests, SHA-pinned workflows, scoped OIDC subjects and a private runner (never expose Terraform state).",
         "Key Vault guardrail: Azure Policy Enforce-GR-KeyVault denies secret writes without an explicit expiration date (90-day pattern); WP-01A confirms Hub-provisioned vs. spoke Key Vault ownership.",
-        "Why the PII policy matters twice: Foundry-hosted A2A needs the Responses protocol, so fixing the Hub PII policy unlocks both /openai/v1/responses and Foundry-hosted specialist delegation. Microsoft lists Canada Central and Canada East as hosted-agent regions; whether the Hub exposes them to tenants is still open."
+        "Why the PII policy matters twice: Foundry-hosted A2A needs the Responses protocol, so a protocol-aware Hub redaction policy (never disabling PII controls globally) unlocks both /openai/v1/responses and Foundry-hosted specialist delegation. Microsoft lists Canada Central and Canada East as hosted-agent regions; whether the Hub exposes them to tenants is still open."
       ]
     },
     {
@@ -187,7 +188,7 @@
         "Azure Bastion: Managed secure browser/SSH gateway (with Entra MFA) used by engineers to reach private jumpbox VMs without assigning public IP addresses.",
         "BCSC / OIDC (BC Services Card / OpenID Connect): B.C.'s citizen identity login standard used for authenticated Zone 2 services.",
         "PIA / STRA (Privacy Impact Assessment / Security Threat and Risk Assessment): Mandatory B.C. Government privacy and security reviews required before testing/launching citizen services.",
-        "FOIPPA (Freedom of Information and Protection of Privacy Act): B.C. privacy law governing collection, disclosure, and Canadian residency of personal information.",
+        "FOIPPA (Freedom of Information and Protection of Privacy Act): B.C. privacy law governing collection, use, and disclosure of personal information. The former s.30.1 residency rule is repealed; this design keeps Canadian processing as its target constraint pending current privacy and legal determinations.",
         "WORM (Write-Once-Read-Many): Immutable storage lock used for the independent static fallback website so it cannot be altered during an incident.",
         "OTel (OpenTelemetry): Open observability standard for distributed tracing and latency/cost metrics (configured with enable_sensitive_data=False so zero citizen text is logged).",
         "OTel (OpenTelemetry): the open standard Microsoft Agent Framework uses to emit traces, metrics and logs.",
@@ -198,7 +199,7 @@
   ],
   "decisions_needed": [
     {
-      "decision": "Confirm AI Services Hub roadmap for Foundry Agent Service (vs. spoke Policy Exemption), private APIM support, Responses API / PII-redaction fix, Regional Standard residency, and Decision 1.1 enablement",
+      "decision": "Confirm AI Services Hub roadmap for Foundry Agent Service (vs. spoke Policy Exemption), private APIM support, Responses API / protocol-aware PII-redaction fix, Canadian-geography model deployment, and Decision 1.1 enablement",
       "owner": "OCIO AI Services Hub Team & Architecture Leads (WP-01A)",
       "target_date": "Before WP-02 / WP-03",
       "impact": "Determines whether Stage 0/1 specialists run on ACA + MAF or Foundry Hosted Agents and unlocks Decision 1.1 routing"

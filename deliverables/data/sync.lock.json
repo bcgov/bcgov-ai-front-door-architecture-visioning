@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "pages": {
+    "architecture-diagrams.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "diagrams/aca-maf-plan-b-alz-deployment.mmd": "a7abfc9e59d5b997a205c423e033219308cc587fa9df680a0f87ea2463e2af28",
+        "diagrams/architecture-evolution.mmd": "9cf64cfc16402b367260d64ddc8a04135d45de476b9008575555f9e71aafc38b",
+        "diagrams/conceptual-architecture.mmd": "c879ba3be2ba0a3fc6684347ac5db474e7abed3369cf903fc35b9dd11343dad4",
+        "diagrams/data-architecture.mmd": "d0294eeb5342ae4e16865f4262a4bc009a354db9b381a3c46bb3a083589fff20",
+        "diagrams/federated-discovery.mmd": "8b8a1231c21e6bf11224d3359e46b516bccd41490cc2f660c8d56a63478e4cd1",
+        "diagrams/information-systems-architecture.mmd": "13edbbe7a71ca365bc1f618fc5910353ef6d09552a75daaa77e007560101657a",
+        "diagrams/maf-specialist-workflow-sequence.mmd": "231b08999b1fb8bbb375d87a08269e97b3c0182f03983fd7174a53ab47a79220",
+        "diagrams/microsoft-implementation.mmd": "bd6c2ad28653adfa3d22d6cb2e94386a5fed9194426a91ac6a64ced1a6955cf9",
+        "diagrams/progressive-disclosure.mmd": "5fc9f83068e55873ec2bb005f6c19c611974e99a0b1f6c642a97a2e7db07a565",
+        "diagrams/request-sequence.mmd": "e7fc5a081e09ef3c1c9342e968ad137aab064e49bf547c29b26410197315ea43",
+        "diagrams/technology-landing-zone.mmd": "f69d0024e49404b43e32fad1fdb05a34ec2a7e65ef32c87dbc83e1493d287127",
+        "diagrams/trust-boundaries.mmd": "ffe300f4b97252cd8fc4c2ccbbf16d01ce7e68c21b9288c6f54bc35ef94a51cd",
+        "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
+        "architecture/patterns/README.md": "43501df54cedc68991f727e5debd0f6715c105ff6923093d2bc1db37a5018928",
+        "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
+        "architecture/patterns/know-decide-reason-pattern.md": "a6aa0fdfec2624a1060ada4a9aa75ca3c6c32e0c24c244b9896a189a2ba27827",
+        "architecture/patterns/maf-specialist-workflow-sequence.md": "a1920de0f7aa150f63794ff9fa5b7e2863d2334826ac6bbf42ba135b8d21e6e7"
+      }
+    },
+    "architecture-on-a-page.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "02-architecture.md": "0c1b35ca31ce289668986fa381d328540f849d5117705dffee512945e065a2a3",
+        "06-architecture-principles.md": "119e42f27191e8c7e15b1c9c535ddce8e967dc05ddc3c61c946ef8fbcd3aa5d9",
+        "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5",
+        "diagrams/conceptual-architecture.mmd": "c879ba3be2ba0a3fc6684347ac5db474e7abed3369cf903fc35b9dd11343dad4"
+      }
+    },
+    "executive-brief.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "01-vision.md": "e16daf9c7b0bf8138181cd6ace73dde199ae91d2053ec44a219b2b8e6df2cc2f",
+        "02-architecture.md": "0c1b35ca31ce289668986fa381d328540f849d5117705dffee512945e065a2a3",
+        "05-mvp-three-domains.md": "1950824168933bd6b50a3a34c4bc44f6b78022290886ed6529ba4fba93f363f9",
+        "06-architecture-principles.md": "119e42f27191e8c7e15b1c9c535ddce8e967dc05ddc3c61c946ef8fbcd3aa5d9",
+        "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
+        "04-open-questions.md": "1a6dd8a51473e817368f44967f037d6039da9e6df5a07433c72d52c3c8027082",
+        "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5"
+      }
+    },
+    "executive-deck.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "01-vision.md": "e16daf9c7b0bf8138181cd6ace73dde199ae91d2053ec44a219b2b8e6df2cc2f",
+        "02-architecture.md": "0c1b35ca31ce289668986fa381d328540f849d5117705dffee512945e065a2a3",
+        "05-mvp-three-domains.md": "1950824168933bd6b50a3a34c4bc44f6b78022290886ed6529ba4fba93f363f9",
+        "06-architecture-principles.md": "119e42f27191e8c7e15b1c9c535ddce8e967dc05ddc3c61c946ef8fbcd3aa5d9",
+        "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
+        "04-open-questions.md": "1a6dd8a51473e817368f44967f037d6039da9e6df5a07433c72d52c3c8027082",
+        "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5"
+      }
+    },
+    "logic-model.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "01-vision.md": "e16daf9c7b0bf8138181cd6ace73dde199ae91d2053ec44a219b2b8e6df2cc2f",
+        "02-architecture.md": "0c1b35ca31ce289668986fa381d328540f849d5117705dffee512945e065a2a3",
+        "05-mvp-three-domains.md": "1950824168933bd6b50a3a34c4bc44f6b78022290886ed6529ba4fba93f363f9",
+        "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5"
+      }
+    },
+    "poc-implementation-plan.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5",
+        "work-packages/wp-01a-alz-ai-hub-enablement.md": "71e5964fde5ca8e9f219d8804eb1f9fd4b543eb1ec85abf46fe36ed73c86d239",
+        "work-packages/wp-01b-small-claims-v2-maf-specialist.md": "0832f258c8d47abcb968709ea0dad391b6e2d8c9047ff6d90bb6d07499f49d9e",
+        "work-packages/wp-01c-security-baseline.md": "0cdf90a84b8f31ece7f6608350a9013b5007b59d38c9b29a4859799f7b08261e",
+        "work-packages/wp-03a-assurance-and-operations.md": "578638b60e2309cb6c7b834b109b23da521e5099d251a6cfce8a4d63e3542f02",
+        "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
+        "04-open-questions.md": "1a6dd8a51473e817368f44967f037d6039da9e6df5a07433c72d52c3c8027082",
+        "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
+        "research/alz-ai-hub-experiment-2026-11.md": "dec74d4d2cc06044fb6f32f32a701ef113ac361ad53f1ce471b75f349141ec14",
+        "diagrams/technology-landing-zone.mmd": "f69d0024e49404b43e32fad1fdb05a34ec2a7e65ef32c87dbc83e1493d287127"
+      }
+    },
+    "site.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "diagrams/aca-maf-plan-b-alz-deployment.mmd": "a7abfc9e59d5b997a205c423e033219308cc587fa9df680a0f87ea2463e2af28",
+        "diagrams/architecture-evolution.mmd": "9cf64cfc16402b367260d64ddc8a04135d45de476b9008575555f9e71aafc38b",
+        "diagrams/conceptual-architecture.mmd": "c879ba3be2ba0a3fc6684347ac5db474e7abed3369cf903fc35b9dd11343dad4",
+        "diagrams/data-architecture.mmd": "d0294eeb5342ae4e16865f4262a4bc009a354db9b381a3c46bb3a083589fff20",
+        "diagrams/federated-discovery.mmd": "8b8a1231c21e6bf11224d3359e46b516bccd41490cc2f660c8d56a63478e4cd1",
+        "diagrams/information-systems-architecture.mmd": "13edbbe7a71ca365bc1f618fc5910353ef6d09552a75daaa77e007560101657a",
+        "diagrams/maf-specialist-workflow-sequence.mmd": "231b08999b1fb8bbb375d87a08269e97b3c0182f03983fd7174a53ab47a79220",
+        "diagrams/microsoft-implementation.mmd": "bd6c2ad28653adfa3d22d6cb2e94386a5fed9194426a91ac6a64ced1a6955cf9",
+        "diagrams/progressive-disclosure.mmd": "5fc9f83068e55873ec2bb005f6c19c611974e99a0b1f6c642a97a2e7db07a565",
+        "diagrams/request-sequence.mmd": "e7fc5a081e09ef3c1c9342e968ad137aab064e49bf547c29b26410197315ea43",
+        "diagrams/technology-landing-zone.mmd": "f69d0024e49404b43e32fad1fdb05a34ec2a7e65ef32c87dbc83e1493d287127",
+        "diagrams/trust-boundaries.mmd": "ffe300f4b97252cd8fc4c2ccbbf16d01ce7e68c21b9288c6f54bc35ef94a51cd"
+      }
+    },
+    "technical-architecture.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "architecture/technology-architecture.md": "32eedd32a8cc77c3f991344a33787078c8356d9cbffe7735452bde213e18da78",
+        "architecture/architecture-registry.json": "c547d3bbfd87a711de34323aafcdac7dd743d073a4c8bd7b74e012e9f779dd95",
+        "architecture/patterns/README.md": "43501df54cedc68991f727e5debd0f6715c105ff6923093d2bc1db37a5018928",
+        "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
+        "architecture/patterns/know-decide-reason-pattern.md": "a6aa0fdfec2624a1060ada4a9aa75ca3c6c32e0c24c244b9896a189a2ba27827",
+        "architecture/patterns/maf-specialist-workflow-sequence.md": "a1920de0f7aa150f63794ff9fa5b7e2863d2334826ac6bbf42ba135b8d21e6e7",
+        "architecture/security-vision-review.md": "b8219b28adba04e1afc329dffb8fdc243223b777e8bf7c411f26ccd4de255736",
+        "architecture/architecture-hardening-changelog.md": "c8603f24c67b8eb4bdfeecffffccce5c1e9409968925e3b2b9e739ac7257df10",
+        "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
+        "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5",
+        "research/alz-ai-hub-experiment-2026-11.md": "dec74d4d2cc06044fb6f32f32a701ef113ac361ad53f1ce471b75f349141ec14",
+        "diagrams/technology-landing-zone.mmd": "f69d0024e49404b43e32fad1fdb05a34ec2a7e65ef32c87dbc83e1493d287127",
+        "diagrams/aca-maf-plan-b-alz-deployment.mmd": "a7abfc9e59d5b997a205c423e033219308cc587fa9df680a0f87ea2463e2af28",
+        "diagrams/microsoft-implementation.mmd": "bd6c2ad28653adfa3d22d6cb2e94386a5fed9194426a91ac6a64ced1a6955cf9"
+      }
+    },
+    "technology-profiles.json": {
+      "stamped": "2026-11-24",
+      "commit": "006ad0a7e650a7b4f3e22c757966d88eff96aaa4",
+      "sources": {
+        "architecture/technologies/README.md": "c9021e39ad974b00fd6dc649b10439a6937aeb6b5b9206cb0c88da8562c65904",
+        "architecture/technologies/azure-api-management-ai-gateway.md": "404db69032aa2e03ad76fc2fb7a78955e077e442d4153d2f267a6808d8dbb620",
+        "architecture/technologies/azure-monitor-opentelemetry-observability.md": "a2e0be38220c08bd07cf1454792e1a770a7375bc36ef38d9d585b2f3a37f279d",
+        "architecture/technologies/bc-gov-ai-services-hub.md": "8725c097c4483f7a71cddde1bcea90164e17ff921fd3cad822267992f51c5c3c",
+        "architecture/technologies/hosting-profiles-aca-vs-foundry.md": "f77d3f28d4a2e43218e05d1d22d62cc4141926cbef0984023a54ab13f0f31940",
+        "architecture/technologies/microsoft-agent-framework.md": "52f4cbd99a5b5661259ef1267ad94466e12f76548ef523a25064abac8661a5c7",
+        "architecture/technologies/microsoft-decision-1-1.md": "2010abc268ddb723f8db2291f647825f1d05dbc59b5cb283b2f1b96fc19f8e69",
+        "architecture/technologies/private-acr-container-supply-chain.md": "9b597e5ecd5ff332e98c58431ebe1ca2dfbc60ec7b104578d720246c43c670e6",
+        "architecture/patterns/README.md": "43501df54cedc68991f727e5debd0f6715c105ff6923093d2bc1db37a5018928",
+        "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
+        "architecture/patterns/know-decide-reason-pattern.md": "a6aa0fdfec2624a1060ada4a9aa75ca3c6c32e0c24c244b9896a189a2ba27827",
+        "architecture/patterns/maf-specialist-workflow-sequence.md": "a1920de0f7aa150f63794ff9fa5b7e2863d2334826ac6bbf42ba135b8d21e6e7",
+        "architecture/architecture-registry.json": "c547d3bbfd87a711de34323aafcdac7dd743d073a4c8bd7b74e012e9f779dd95",
+        "research/alz-ai-hub-experiment-2026-11.md": "dec74d4d2cc06044fb6f32f32a701ef113ac361ad53f1ce471b75f349141ec14"
+      }
+    }
+  }
+}

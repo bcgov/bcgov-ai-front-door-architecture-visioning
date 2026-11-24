@@ -1,30 +1,46 @@
 {
   "title": "BC Government AI Front Door — Architecture on a Page",
   "org_trail": "Government of British Columbia • Architecture Workbench",
-  "status": "Target workbench (WP-01B ACA/MAF verified)",
-  "date": "2026-11-21",
+  "status": "Target workbench (WP-01B ACA/MAF verified in TEST; hardened target proposed)",
+  "date": "2026-11-24",
   "hypothesis": "Centralized governance, federated discovery, progressive disclosure — [Know -> Decide -> Reason](technology-profiles.html#know-decide-reason) (Deterministic -> [Decision 1.1](technology-profiles.html#decision-1-1) -> [MAF 1.0](technology-profiles.html#maf-1-0) Agent).",
-  "invariants": "Deterministic by default; A2A v1.0 for agent delegation; MCP over Streamable HTTP (/mcp) via APIM; trust zones enforced in infrastructure, never prompts; runtime discovery separate from Agent 365.",
+  "invariants": "Deterministic by default; A2A v1.0 for agent delegation; MCP over Streamable HTTP (/mcp) via APIM; trust zones enforced in infrastructure, never prompts; runtime discovery separate from Agent 365. Production admission is separate from POC connectivity (ADR-016); rules enforced in software with bounded execution (ADR-017).",
   "planes": [
     {
       "title": "1. Experience & Ingress",
       "color": "#013366",
-      "items": ["BC.Gov Web App ([ACA](technology-profiles.html#hosting-profiles))", "External A2A / MCP Ingress", "Azure Front Door + WAF + WORM Static Fallback"]
+      "items": [
+        "BC.Gov Web App ([ACA](technology-profiles.html#hosting-profiles))",
+        "External A2A / MCP Ingress",
+        "Azure Front Door + WAF + WORM Static Fallback"
+      ]
     },
     {
       "title": "2. Orchestration & Discovery",
       "color": "#1E5189",
-      "items": ["[MAF 1.0](technology-profiles.html#maf-1-0) ([ACA Plan B live; Foundry Hosted optional](technology-profiles.html#hosting-profiles))", "[Decision 1.1](technology-profiles.html#decision-1-1) pre/post switchboard (WP-01A)", "Signed SKILL.md + step-rules.json bundles"]
+      "items": [
+        "[MAF 1.0](technology-profiles.html#maf-1-0) ([ACA Plan B live; Foundry Hosted optional](technology-profiles.html#hosting-profiles))",
+        "[Decision 1.1](technology-profiles.html#decision-1-1) pre/post switchboard (WP-01A)",
+        "Signed SKILL.md + step-rules.json bundles"
+      ]
     },
     {
       "title": "3. Tools & Delegation",
       "color": "#2E5DD7",
-      "items": ["Azure API Management AI Gateway (/mcp)", "A2A v1.0 domain handoffs (<= 2 LLM hops)", "Prompt Shields + PII-free OTel tracing"]
+      "items": [
+        "Azure API Management AI Gateway (/mcp)",
+        "A2A v1.0 domain handoffs (<= 2 LLM hops)",
+        "Prompt Shields + PII-free OTel tracing"
+      ]
     },
     {
       "title": "4. Identity & Governance",
       "color": "#42814A",
-      "items": ["Entra Agent ID (1 Blueprint per zone)", "Entra External ID (BCSC OIDC)", "Microsoft Agent 365 (Stage 2+)"]
+      "items": [
+        "Entra Agent ID (1 Blueprint per zone)",
+        "Entra External ID (BCSC OIDC)",
+        "Microsoft Agent 365 (Stage 2+)"
+      ]
     }
   ],
   "diagram": {
@@ -35,30 +51,92 @@
     "gallery_href": "architecture-diagrams.html"
   },
   "trust_zones": [
-    { "name": "Zone 1 — Public unauthenticated", "summary": "Zero PII persisted; deep-link + citizen-carried summary escalation; WORM static fallback.", "color": "#013366" },
-    { "name": "Zone 2 — Authenticated citizen", "summary": "BCSC OIDC + OBO delegation; CIBA action confirmation; Service Bus warm handoff.", "color": "#2E5DD7" },
-    { "name": "Zone 3 — Internal employee", "summary": "Copilot Studio / internal Entra Blueprints; strict isolation from Zone 1/2.", "color": "#42814A" }
+    {
+      "name": "Zone 1 — Public unauthenticated",
+      "summary": "Zero PII persisted; deep-link + citizen-carried summary escalation; WORM static fallback.",
+      "color": "#013366"
+    },
+    {
+      "name": "Zone 2 — Authenticated citizen",
+      "summary": "BCSC OIDC + OBO delegation; CIBA action confirmation; Service Bus warm handoff.",
+      "color": "#2E5DD7"
+    },
+    {
+      "name": "Zone 3 — Internal employee",
+      "summary": "Copilot Studio / internal Entra Blueprints; strict isolation from Zone 1/2.",
+      "color": "#42814A"
+    }
   ],
-  "adr_summary": "ADR-001 to ADR-015 govern federated discovery, progressive disclosure, A2A vs. MCP boundaries, Key Vault signing, and Zone 1/2/3 isolation.",
+  "adr_summary": "{{adr.range}}: federated discovery, progressive disclosure, A2A vs. MCP boundaries, Key Vault signing, Zone 1/2/3 isolation, production admission (016), deterministic enforcement and approvals (017), minimized data and asynchronous governance (018); 019 to 022 (publisher trust, attestations, ministry zone isolation, policy ownership) are proposed.",
   "work_packages": [
-    { "id": "WP-01 (Active)", "summary": "Contracts v0 & /24 IP budget", "committed": true, "href": "poc-implementation-plan.html" },
-    { "id": "WP-01A (Gate)", "summary": "[AI Services Hub](technology-profiles.html#ai-services-hub) & [Decision 1.1](technology-profiles.html#decision-1-1)", "committed": false, "href": "technology-profiles.html#ai-services-hub" },
-    { "id": "WP-01B (Verified)", "summary": "Small Claims V2 [MAF 1.0](technology-profiles.html#maf-1-0) live on [ACA](technology-profiles.html#hosting-profiles)", "committed": true, "href": "diagrams/aca-maf-plan-b-alz-deployment.html" },
-    { "id": "WP-02 (Gate)", "summary": "3-day Stage 0 spike (Q1-Q6)", "committed": false, "href": "poc-implementation-plan.html" },
-    { "id": "WP-03 (Gate)", "summary": "Zone 1 public pilot + fallback", "committed": false },
-    { "id": "WP-04 (Gate)", "summary": "Deterministic MCP + edge ingress", "committed": false },
-    { "id": "WP-05 (Gate)", "summary": "Zone 2 BCSC OBO spike + pilot", "committed": false },
-    { "id": "WP-06 (Gate)", "summary": "Provincial scale + Agent 365", "committed": false }
+    {
+      "id": "WP-01 (Active)",
+      "summary": "Contracts v0 & /24 IP budget",
+      "committed": true,
+      "href": "poc-implementation-plan.html"
+    },
+    {
+      "id": "WP-01A (Gate)",
+      "summary": "[AI Services Hub](technology-profiles.html#ai-services-hub) & [Decision 1.1](technology-profiles.html#decision-1-1)",
+      "committed": false,
+      "href": "technology-profiles.html#ai-services-hub"
+    },
+    {
+      "id": "WP-01B (Verified)",
+      "summary": "Small Claims V2 [MAF 1.0](technology-profiles.html#maf-1-0) live on [ACA](technology-profiles.html#hosting-profiles)",
+      "committed": true,
+      "href": "diagrams/aca-maf-plan-b-alz-deployment.html"
+    },
+    {
+      "id": "WP-01C (Gate)",
+      "summary": "Reusable security baseline & POC containment",
+      "committed": false,
+      "href": "poc-implementation-plan.html"
+    },
+    {
+      "id": "WP-02 (Gate)",
+      "summary": "3-day Stage 0 spike (Q1-Q6) + private topology and identity proof",
+      "committed": false,
+      "href": "poc-implementation-plan.html"
+    },
+    {
+      "id": "WP-03 (Gate)",
+      "summary": "Zone 1 public pilot + fallback",
+      "committed": false
+    },
+    {
+      "id": "WP-03A (Gate)",
+      "summary": "Assurance & operational acceptance before each admission",
+      "committed": false,
+      "href": "poc-implementation-plan.html"
+    },
+    {
+      "id": "WP-04 (Gate)",
+      "summary": "Deterministic MCP + edge ingress",
+      "committed": false
+    },
+    {
+      "id": "WP-05 (Gate)",
+      "summary": "Zone 2 BCSC OBO spike + pilot",
+      "committed": false
+    },
+    {
+      "id": "WP-06 (Gate)",
+      "summary": "Provincial scale + Agent 365",
+      "committed": false
+    }
   ],
   "spikes": [
     "Foundry Hosted Agent private-network VNet isolation (with ACA Plan B)",
     "Key Vault asymmetric verification + <= 60s APIM revocation",
-    "Zone 2 cross-tenant BCSC OIDC to Entra Agent ID OBO (with RFC 8693 Plan B)"
+    "Zone 2 cross-tenant BCSC OIDC to Entra Agent ID OBO (with RFC 8693 Plan B)",
+    "Private WAF/APIM/ACA topology, exact-oid identity, and direct-backend bypass denial (ADR-016, WP-02)"
   ],
   "decisions": [
     "Approve STRA-before-TEST gate for synthetic-only 3-day Stage 0 spike (WP-02)",
     "Confirm Foundry Zero-Data-Retention opt-out & AFD edge-PoP residency",
-    "Confirm SME track for 200+ golden utterances across Courts, Housing, Benefits"
+    "Confirm SME track for 200+ golden utterances across Courts, Housing, Benefits",
+    "Name accountable owners for each work-package exit gate and triage ADR-019 to ADR-022"
   ],
   "indigenous_acknowledgment": true
 }

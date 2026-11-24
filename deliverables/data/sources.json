@@ -1,0 +1,89 @@
+{
+  "_comment": "Workbench files (globs, relative to the repo root) that feed each page JSON. A page without an entry uses 'defaults'. Use '$defaults' inside a page list to extend them.",
+  "defaults": [
+    "01-vision.md",
+    "02-architecture.md",
+    "04-open-questions.md",
+    "05-mvp-three-domains.md",
+    "06-architecture-principles.md",
+    "implementation-plan.md",
+    "adrs/README.md",
+    "work-packages/README.md",
+    "architecture/*.md",
+    "architecture/patterns/*.md",
+    "architecture/technologies/*.md",
+    "architecture/architecture-registry.json",
+    "diagrams/*.mmd"
+  ],
+  "pages": {
+    "executive-brief.json": [
+      "01-vision.md",
+      "02-architecture.md",
+      "05-mvp-three-domains.md",
+      "06-architecture-principles.md",
+      "implementation-plan.md",
+      "04-open-questions.md",
+      "adrs/README.md",
+      "work-packages/README.md"
+    ],
+    "executive-deck.json": [
+      "01-vision.md",
+      "02-architecture.md",
+      "05-mvp-three-domains.md",
+      "06-architecture-principles.md",
+      "implementation-plan.md",
+      "04-open-questions.md",
+      "adrs/README.md",
+      "work-packages/README.md"
+    ],
+    "logic-model.json": [
+      "01-vision.md",
+      "02-architecture.md",
+      "05-mvp-three-domains.md",
+      "implementation-plan.md",
+      "work-packages/README.md"
+    ],
+    "architecture-on-a-page.json": [
+      "02-architecture.md",
+      "06-architecture-principles.md",
+      "adrs/README.md",
+      "work-packages/README.md",
+      "diagrams/conceptual-architecture.mmd"
+    ],
+    "architecture-diagrams.json": [
+      "diagrams/*.mmd",
+      "adrs/README.md",
+      "architecture/patterns/*.md"
+    ],
+    "technical-architecture.json": [
+      "architecture/technology-architecture.md",
+      "architecture/architecture-registry.json",
+      "architecture/patterns/*.md",
+      "architecture/security-vision-review.md",
+      "architecture/architecture-hardening-changelog.md",
+      "adrs/README.md",
+      "work-packages/README.md",
+      "research/alz-ai-hub-experiment-2026-11.md",
+      "diagrams/technology-landing-zone.mmd",
+      "diagrams/aca-maf-plan-b-alz-deployment.mmd",
+      "diagrams/microsoft-implementation.mmd"
+    ],
+    "technology-profiles.json": [
+      "architecture/technologies/*.md",
+      "architecture/patterns/*.md",
+      "architecture/architecture-registry.json",
+      "research/alz-ai-hub-experiment-2026-11.md"
+    ],
+    "poc-implementation-plan.json": [
+      "work-packages/*.md",
+      "implementation-plan.md",
+      "04-open-questions.md",
+      "architecture/patterns/aca-maf-plan-b-deployment.md",
+      "research/alz-ai-hub-experiment-2026-11.md",
+      "diagrams/technology-landing-zone.mmd"
+    ],
+    "site.json": [
+      "diagrams/*.mmd"
+    ]
+  }
+}

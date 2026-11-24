@@ -114,7 +114,7 @@
           "title": "Architecture evolution (Small Claims origin to Live POC)",
           "src": "../../diagrams/architecture-evolution.mmd",
           "intro": "Full lineage from the original Small Claims prototype through progressive-disclosure federation to the live Nov 2026 Small Claims V2 MAF 1.0 POC in B.C. Government's TEST Azure Landing Zone.",
-          "points": ["Closes the loop from Small Claims origin to live TEST ALZ POC", "Preserves historical decisions in history/ and ADR-001 to ADR-015", "Proves Know -> Decide -> Reason on portable ACA Plan B"]
+          "points": ["Closes the loop from Small Claims origin to live TEST ALZ POC", "Preserves historical decisions in history/ and {{adr.range}}", "Proves Know -> Decide -> Reason on portable ACA Plan B"]
         }
       ]
     }
