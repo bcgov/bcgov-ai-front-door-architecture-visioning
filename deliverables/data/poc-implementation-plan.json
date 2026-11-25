@@ -69,7 +69,7 @@
         {
           "id": "Step 3",
           "title": "Spoke Private Endpoints & hub DNS",
-          "description": "Deploy Azure AI Search (Zone 1), Azure Blob Storage, Azure Key Vault, Azure Container Registry, and Azure API Management with Private Endpoints. Set private DNS integration to 'No' (ignore_changes = [private_dns_zone_group])—the hub owns privatelink zones.",
+          "description": "Deploy Foundry IQ (Azure AI Search, Zone 1), Azure Blob Storage, Azure Key Vault, Azure Container Registry, and Azure API Management with Private Endpoints. Set private DNS integration to 'No' (ignore_changes = [private_dns_zone_group])—the hub owns privatelink zones.",
           "tag": "Hub-owned DNS",
           "tone": "info",
           "committed": true
@@ -143,6 +143,14 @@
         "No public endpoint and no insecure workaround: keep the Container Apps environment internal with public network access disabled, expose app ingress only on the approved private route, and never use --insecure proxies or disable TLS verification.",
         "Pin everything: full commit SHAs for GitHub Actions and image digests for containers, delivered from a private registry; use scoped federated (OIDC) credentials only.",
         "Fail safe: an AI check that did not run is SKIPPED, never PASS; malformed model output means unavailable."
+      ]
+    },
+    {
+      "heading": "Open questions outside the Stage 0 spike",
+      "bullets": [
+        "Outcome-based capability discovery: the Stage 0 routing check uses agent-style capabilities; whether the manifest also describes content, workflows, forms, and human services is an open design question.",
+        "Shared document-processing platforms (proposed dependency, WP-04 scope): how an asynchronous, human-reviewed service advertises itself, which data path may carry scanned citizen documents, how its current Keycloak and API-key identity is bridged, and residency evidence for its models. Stage 0 uses synthetic data only and does not depend on it.",
+        "Agent-mediated publishing, brand, and service design: treated as an extension of accessible web and assisted service until accountable owners approve a change."
       ]
     }
   ],

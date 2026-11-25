@@ -37,6 +37,12 @@ invocation:
   inputSchema: ./schemas/input.json
   outputSchema: ./schemas/output.json
   timeoutSeconds: 60
+  mode: sync # sync | async-task (task id, status lifecycle, result reference; see contracts-v0 section 3b)
+  # Hosting and conformance (optional; detail lives in the control record)
+  runtime: aca # aca | foundry-hosted | foundry-prompt | copilot-studio | openshift | external
+  agentCardUrl: https://example.gov.bc.ca/.well-known/agent-card.json
+  authAudience: api://example # Entra audience, not a secret
+  zone: zone1 # zone1 | zone2 | zone3
 
 assurance:
   authoritativeSources: []

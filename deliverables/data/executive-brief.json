@@ -53,14 +53,23 @@
     {
       "heading": "Core principles guiding the design",
       "bullets": [
-        "Citizen intent first (Principle 1): Serve both people directly and their authorized personal AI assistants without requiring anyone to know government structure.",
-        "Load only what is needed (Principle 2): Keep routing lightweight and load detailed ministry rules and tools only after the citizen's need is narrowed.",
+        "Outcome-first discovery (Principle 1): People and their authorized personal AI assistants state an outcome without knowing government structure. The front door discovers governed capabilities—authoritative content, deterministic workflows and APIs, forms, specialist agents, and human services—and uses an agent only where reasoning adds value.",
+                "Load only what is needed (Principle 2): Keep routing lightweight (a compact signed capability manifest) and load content, instructions, references, and scoped tools only after the citizen's need is narrowed.",
         "Shared governance, ministry ownership (Principle 3): Central teams set security, privacy, and quality standards; ministries own their service rules and accuracy.",
         "Privacy enforced in systems, not just AI prompts (Principle 4): Public, authenticated citizen, and staff services are strictly separated in infrastructure—and public sessions store no personal information.",
         "Minimize shared data (Principle 5): Pass only the verified facts needed to help the citizen, never full conversation histories by default.",
         "Be honest about uncertainty & deterministic first (Principle 6): Enforce formats, allowed choices, reviewed answers, and hard legal thresholds with standard software rules first (no AI guessing), using generative AI only for genuine ambiguity and asking clarifying questions rather than inventing answers.",
         "People remain part of the service (Principle 7): Preserve warm handoffs to government staff for complex, sensitive, or high-impact cases—plus a reliable static website fallback if AI services degrade.",
         "Grow step by step (Principle 9): Start with bounded pilot services and let new ministries plug in without rebuilding the front door."
+      ]
+    },
+    {
+      "heading": "Forms and documents: discover a shared service, do not rebuild it",
+      "body": "Many citizen outcomes end in a form or a scanned document. Forms are versioned data, not applications: the Front Door should discover a shared form and document processing platform and hand off to it rather than build per-form handling. This is a planned dependency, not an approved one, and the candidate platform is not yet in operational production.",
+      "bullets": [
+        "Court forms alone number 400 to 500, so capture, processing, rules, and integration layers are kept separate and maintained once.",
+        "Long-running document work needs an asynchronous task contract (proposed): submit, check status, human review when needed, and typed results with provenance. Confidence scores alone never approve high-stakes fields.",
+        "Open before any use: how the platform's current identity model is bridged to B.C. Government identity, and evidence of Canadian data residency for the models it uses."
       ]
     },
     {

@@ -25,6 +25,8 @@
 
 ## Registry and protocol design
 
+- **Outcome-based capability discovery:** What shared metadata and interaction model let citizens and the Front Door find authoritative content, deterministic processes/APIs, forms, agents, and human services by desired outcome without treating every route as an agent?
+- **Shared document-processing platforms:** how do asynchronous, human-in-the-loop services (OCR/forms extraction with confidence gating) advertise themselves in the manifest (task/status contract, review route, input channels), and which data path may carry scanned citizen documents? Front Door should discover and hand off, not reimplement per-form handling. See [research/document-processing-platform-lessons.md](research/document-processing-platform-lessons.md). The platform's current identity is Keycloak plus API keys: decide whether Front Door reaches it through an APIM-fronted Entra bridge, and obtain residency evidence for the model deployment it uses.
 - Aligning `contracts/*.yaml` examples to `contracts-v0.md` and reconciling capability ID namespaces.
 - Health, approval, version, rollback, deprecation, and incident states.
 - Contract compatibility with MCP, A2A, OpenAPI, and existing service catalogues.
@@ -57,6 +59,7 @@
 
 ## Service design and inclusion
 
+- **Agent-mediated publishing, brand and service design:** What evidence and governance should guide publishing authoritative content for direct human and agent consumption, maintaining recognizable government attribution through third-party assistants, evolving service-design skills, and measuring outcomes across channels? Treat agent experiences as an extension of accessible web and assisted service until accountable owners approve a change.
 - French and other language requirements.
 - Accessibility and plain-language design.
 - Alternatives for people with low digital access or confidence.

@@ -12,6 +12,7 @@
       "lead": "Citizens experience life events and goals, not ministry org charts.",
       "bullets": [
         "One door means a coherent citizen experience, common trust signals, and reliable routing.",
+        "Outcome-first: the door discovers content, workflows, forms, specialist agents, and human services, and uses an agent only where reasoning adds value.",
         "It does NOT mean one AI model, one central team, or one giant data lake.",
         "Ministries keep ownership of their own rules, approvals, and specialist services."
       ]
@@ -38,7 +39,7 @@
       "left_title": "For citizens and staff",
       "left_bullets": [
         "Plain-language routing without knowing ministry boundaries",
-        "Loads only the specific rules needed for the citizen's request",
+        "Loads only what the selected service needs: content, rules, then scoped tools",
         "Warm handoffs to staff for complex or high-risk cases"
       ],
       "right_title": "Governance and privacy",
@@ -102,6 +103,7 @@
         "Approve the 3-day technical check using synthetic (non-personal) data only.",
         "Confirm zero-data-retention and Canadian data residency for the public pilot.",
         "Confirm ministry subject-matter experts to build initial service test sets.",
+        "Confirm how shared form and document processing platforms are discovered, and how identity and residency are evidenced (proposed).",
         "Name accountable owners for each work-package gate and review the security recommendations (ADR-019 to ADR-022)."
       ]
     }

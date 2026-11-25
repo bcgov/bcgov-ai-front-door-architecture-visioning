@@ -11,6 +11,9 @@
 - [Microsoft implementation hypothesis](microsoft-platform.md)
 - [MCP, agent-to-agent, and capability contracts](mcp-a2a-registry.md)
 - [Privacy, security, quality, and human service](assurance.md)
+- [Shared document-processing (IDP) platform lessons](document-processing-platform-lessons.md) — reusable forms/OCR platform as a discoverable, asynchronous, human-in-the-loop capability; Front Door discovers and hands off rather than rebuilding
+- [`ai-adoption-document-intelligence` lessons](external/ai-adoption-document-intelligence-lessons.md) — summary of the shared platform's source: workflow-as-data, human gate, benchmarking, metering, retention and engine evidence
+- [nr-ai-form lessons](external/nr-ai-form-lessons.md) and [three-repo cross-review](nr-ai-form-review.md) — evidence-based comparison of another ministry's implementation, our POCs and this architecture
 - [Source links](sources.md)
 
 These are research notes, not approved standards. Product details change; validate them against current official documentation before a design decision.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "BC.Gov AI Front Door",
-  "updated_at": "2026-11-21T15:35:00Z",
+  "updated_at": "2026-11-25T00:34:32Z",
   "entries": [
     {
       "id": "TECH-001",
@@ -165,10 +165,10 @@
     },
     {
       "id": "TECH-007",
-      "name": "Azure AI Search (Zone 1)",
+      "name": "Foundry IQ (Azure AI Search, Zone 1)",
       "togaf_domain": "Data",
       "category": "Capability Registry & Vector RAG",
-      "vendor_or_service": "Azure AI Search",
+      "vendor_or_service": "Microsoft Foundry IQ (Azure AI Search)",
       "plane": "Data Plane",
       "status": "target",
       "trust_zones": [
@@ -187,7 +187,7 @@
       "private_endpoint_ips": 1,
       "residency": "Canada Central",
       "owner": "Platform / Data Team",
-      "notes": "Shared Zone 1 service (capability index + domain indexes); split to S2/dedicated by index count"
+      "notes": "Shared Zone 1 service for the capability index and authoritative BC Gov knowledge indexes; Azure AI Search rename requires no resource/API/SDK change. Canada Central supports agentic retrieval, but Microsoft Retriever 1 is not listed there. Keep indexed BC-owned content distinct from Web Knowledge Source (Bing), which sends Customer Data outside Azure compliance/Geo boundaries and needs explicit privacy, legal, security, and service approval."
     },
     {
       "id": "TECH-008",
@@ -410,10 +410,10 @@
     },
     {
       "id": "TECH-017",
-      "name": "Azure AI Search (Zone 2 & Zone 3 Dedicated Services)",
+      "name": "Foundry IQ (Azure AI Search, Zone 2 & Zone 3 Dedicated Services)",
       "togaf_domain": "Data",
       "category": "Vector & Semantic Search",
-      "vendor_or_service": "Azure AI Search",
+      "vendor_or_service": "Microsoft Foundry IQ (Azure AI Search)",
       "plane": "Data Plane",
       "status": "deferred",
       "trust_zones": [
@@ -430,7 +430,7 @@
       "private_endpoint_ips": 2,
       "residency": "Canada Central",
       "owner": "Platform / Data Team",
-      "notes": "Physically separate Search services for Zone 2 (behind deterministic sub proxy) and Zone 3 (1 PE each)"
+      "notes": "Physically separate Search services for Zone 2 (behind deterministic subject-filter proxy) and Zone 3 (1 PE each); remains deferred. Assess source/model network paths and permission enforcement for each service. The Azure AI Search rename does not change the service boundary."
     },
     {
       "id": "TECH-018",
@@ -584,9 +584,76 @@
         "WP-02"
       ],
       "private_endpoint_ips": 0,
-      "residency": "Canada East (GlobalStandard — verify Regional Standard)",
+      "residency": "Canada East (GlobalStandard \u2014 verify Regional Standard)",
       "owner": "OCIO AI Services Hub Team",
       "notes": "Shared Hub APIM (/chat/completions works privately via privatelink); ai_agent.enabled=false; pii-anonymization.xml breaks /responses; confirm Regional Standard, Decision 1.1 & Agent Service roadmap"
+    },
+    {
+      "id": "TECH-024",
+      "name": "Shared Document Processing Platform (consumed capability)",
+      "togaf_domain": "Application",
+      "category": "Document Processing Capability",
+      "vendor_or_service": "CITZ AI Team of Excellence (candidate owner)",
+      "plane": "Domain Capability",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-04"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Platform-owned; verify Canada residency",
+      "owner": "Platform owner (to confirm)",
+      "notes": "Discovered, not built, by Front Door: one maintained headless platform (workflow graphs as data, Temporal durable execution, human gate review, benchmarking, group-scoped metering) for OCR, classification, extraction and downstream integration across 400-500 court forms and wider government. Hybrid hosting: application, Temporal and PostgreSQL on OpenShift, AI services on Azure; production routes allowlist BC Gov source IPs, so verify Azure spoke reachability. Integrate through the workflow-run API and the async task contract. Not yet in operational production; identity is Keycloak and API keys, so an Entra bridge and residency evidence are required"
+    },
+    {
+      "id": "TECH-025",
+      "name": "Azure Document Intelligence",
+      "togaf_domain": "Application",
+      "category": "OCR & Form Extraction Engine",
+      "vendor_or_service": "Microsoft Azure AI",
+      "plane": "Domain Capability",
+      "status": "spike_verify",
+      "trust_zones": [
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-04"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Canada Central/East; verify per feature",
+      "owner": "Document platform owner",
+      "notes": "Engine behind the shared document platform, not called directly by Front Door agents. Prebuilt-read and layout feed LLM pipelines; custom template and neural models need per-form labelling, which limits scale to hundreds of forms; studio training was unavailable in the landing zone. Prefer Entra auth and private endpoint"
+    },
+    {
+      "id": "TECH-026",
+      "name": "Azure Content Understanding (Foundry)",
+      "togaf_domain": "Application",
+      "category": "LLM-based Content Extraction Engine",
+      "vendor_or_service": "Microsoft Foundry",
+      "plane": "Domain Capability",
+      "status": "deferred",
+      "trust_zones": [
+        "Zone 2"
+      ],
+      "adrs": [
+        "ADR-011"
+      ],
+      "work_packages": [
+        "WP-04"
+      ],
+      "private_endpoint_ips": 0,
+      "residency": "Not available in Canada at last report; verify",
+      "owner": "Document platform owner",
+      "notes": "Two-stage managed pipeline (Document Intelligence OCR and layout, then an LLM on the customer's own model deployment), so it shares that model's regional limits and is not a residency shortcut. Not available in Canada at last report. On one 40-form workload a custom OCR plus image-and-text LLM pipeline scored about 2 points higher and about 37% cheaper; re-test on court forms. Engine choice stays behind the platform contract"
     }
   ]
 }

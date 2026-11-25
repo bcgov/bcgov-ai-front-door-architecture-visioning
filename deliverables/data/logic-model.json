@@ -9,7 +9,7 @@
     "title": "Service navigation problem",
     "subtitle": "Why this exists",
     "items": [
-      "Citizens experience life events, but must know which ministry, website, or form owns their issue",
+      "Citizens experience life events, but must know which ministry, website, agent, or form owns their issue",
       "Navigating across multiple programs creates avoidable friction, especially for people with urgent or complex needs"
     ]
   },
@@ -30,7 +30,7 @@
     "items": [
       "Agree on shared ministry handoff standards that pass only minimal needed facts",
       "Verify privacy, security, and identity boundaries before any live citizen pilot",
-      "Publish approved ministry guidance so each service loads only its own rules and tools",
+      "Publish approved ministry guidance so each service loads only its own rules and tools; make content, workflows, forms, agents, and human services discoverable by outcome",
       "Build reliable human escalation and an independent static website fallback"
     ]
   },

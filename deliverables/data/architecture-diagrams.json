@@ -13,7 +13,7 @@
           "title": "Conceptual architecture",
           "src": "../../diagrams/conceptual-architecture.mmd",
           "intro": "One-page conceptual view from Citizen / External Agent through Front Door, domain discovery, and governed MCP/A2A tools.",
-          "points": ["Separates discovery from authorization", "Progressive context loading", "Human escalation preserved"]
+          "points": ["Outcome-first discovery: content, workflows, forms, agents, and human services", "Separates discovery from authorization", "Progressive context loading; human escalation preserved"]
         },
         {
           "slug": "federated-discovery",
@@ -26,7 +26,7 @@
           "slug": "progressive-disclosure",
           "title": "Progressive disclosure",
           "src": "../../diagrams/progressive-disclosure.mmd",
-          "intro": "Four-step context loading chain: manifest -> instructions (SKILL.md) -> authoritative references -> scoped MCP tools.",
+          "intro": "Context loading chain: compact signed capability manifest -> authoritative content or selected agent instructions/skills -> references -> scoped APIs/MCP tools, form route, or human service.",
           "points": ["Keeps orchestrator prompts small and accurate", "Prevents tool confusion across domains", "Enforces least-privilege tool scoping"]
         }
       ]
@@ -39,7 +39,7 @@
           "slug": "data-architecture",
           "title": "Data architecture (TOGAF Phase C — Data)",
           "src": "../../diagrams/data-architecture.mmd",
-          "intro": "Registries, vector DBs (Azure AI Search), Key Vault-signed skill bundles, session state, and Agent 365 telemetry.",
+          "intro": "Registries, vector DBs (Foundry IQ / Azure AI Search), Key Vault-signed skill bundles, session state, and Agent 365 telemetry.",
           "points": ["Zone 1 zero-PII persistence", "Freshness metadata and tombstones", "Runtime discovery separate from Agent 365"]
         },
         {
@@ -87,7 +87,7 @@
     },
     {
       "name": "Live POC & Runtime Patterns (BC Small Claims Assistant V2)",
-      "description": "Proven live in B.C. Government's TEST Azure Landing Zone (small-claims-agent-app V2 in JAG-CSO-Assistant): concrete ACA Plan B + MAF 1.0 deployment and deterministic-first turn sequence.",
+      "description": "Proven live in B.C. Government's TEST Azure Landing Zone (small-claims-agent-app V2 in JAG-CSO-Assistant): concrete ACA Plan B + MAF 1.0 deployment and deterministic-first turn sequence. Related text patterns (no separate diagram) cover a shared orchestrator with headless capabilities and choosing the smallest suitable agent orchestration pattern.",
       "items": [
         {
           "slug": "aca-maf-plan-b-alz-deployment",

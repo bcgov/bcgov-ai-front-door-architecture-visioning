@@ -18,6 +18,14 @@ Every agent/tool invocation maps its result to one terminal or interactive orche
 - `completed` | `needs_clarification` | `escalated` | `refused_policy` | `refused_advice_boundary` | `budget_exceeded` | `dependency_failed` | `revoked`
 - Successful responses include provenance (`source_id`, `source_version`, `effective_from`) and `required_disclaimer_ref` when `legal_information_only: true`.
 
+## 3b. Asynchronous task capability profile (document processing and other long-running work)
+Capabilities that cannot answer within the request budget (OCR, extraction, human review) declare `invocation.mode: async-task` and follow one contract, so Front Door integrates once rather than per pipeline:
+- **Submit:** returns a `task_id` and an idempotency key. Redelivery of the same key is safe. Payloads carry document references, never document bytes.
+- **Status lifecycle:** `accepted` → `running` → `needs_review` → `completed` | `failed`. `needs_review` is a human-in-the-loop state, not an error. Terminal states map to §3 outcomes (`failed` → `dependency_failed`).
+- **Result:** a reference plus typed fields with per-field confidence and provenance (engine and model version, prompt and schema version, quality flags). Results are untrusted per §3a. Confidence alone never gates acceptance of a high-stakes field, because generative extraction can fabricate values with high confidence. The result carries a `reviewPolicyRef` (full human review, ensemble disagreement, or cross-field consistency check) that the platform applies before a result is treated as final.
+- **Callbacks and polling:** callbacks authenticate with Entra workload identity, not shared secrets. A polling endpoint is the fallback, and missed callbacks are reconciled.
+- **Form catalogue:** a form type is registry data (form id, version, extraction profile, rules reference, downstream mapping), not a separate application.
+
 ## 3a. Untrusted result envelope
 
 The proposed `front-door-result/v0` schema applies to specialist A2A results, MCP result adapters and human-escalation summaries. WP-01 must publish an executable JSON Schema with unknown properties rejected at every object level and positive/negative fixtures; prose alone does not close Q10.

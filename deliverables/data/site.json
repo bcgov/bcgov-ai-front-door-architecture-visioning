@@ -42,7 +42,7 @@
     },
     {
       "label": "Azure & Technical Specs",
-      "description": "Detailed Microsoft & Azure service inventory (23 cataloged services), private network IP footprint, and residency verification gates.",
+      "description": "Detailed Microsoft & Azure service inventory ({{tech.count}} cataloged services), private network IP footprint, and residency verification gates.",
       "filename": "technical-architecture.html",
       "type": "executive-brief",
       "input": "technical-architecture.json"

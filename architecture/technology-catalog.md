@@ -6,9 +6,9 @@
 
 | Metric | Count / Value |
 |---|---:|
-| **Total cataloged technologies** | **23** |
-| **By TOGAF BDAT domain** | Application: **9** • Technology: **9** • Data: **4** • Business: **1** |
-| **By lifecycle status** | `target`: **8** • `spike_verify`: **8** • `plan_b`: **1** • `deferred`: **6** |
+| **Total cataloged technologies** | **26** |
+| **By TOGAF BDAT domain** | Application: **12** • Technology: **9** • Data: **4** • Business: **1** |
+| **By lifecycle status** | `target`: **8** • `spike_verify`: **10** • `plan_b`: **1** • `deferred`: **7** |
 | **Total Private Endpoint (PE) IPs (all stages)** | **17** (**12** in Stage 0/1 + **5** in Stage 2+) |
 
 ---
@@ -28,15 +28,18 @@
 | `TECH-016` | **Azure Service Bus (Zone 2+ Consented Escalation)** | Async Escalation | Integration Plane | `deferred` | Zone 2 | 1 | `ADR-006`, `ADR-007` / `WP-05` | Zone 2+ only after explicit consent (Zone 1 uses deep-links + summaries) |
 | `TECH-021` | **Microsoft Copilot Studio (Zone 3 Internal Only)** | Internal Employee Agent | Zone 3 Internal | `deferred` | Zone 3 | 0 | `ADR-005`, `ADR-009` / `WP-06` | Restricted to Zone 3 M365/Teams via 1-Turn Swagger 2.0 connectors |
 | `TECH-022` | **Microsoft Decision 1.1 (Foundry System One Classifier)** | Intent Classification & Hybrid Gating | Orchestration Plane | `spike_verify` | Zone 1, Zone 2 | 0 | `ADR-010`, `ADR-014` / `WP-01A`, `WP-01B`, `WP-02` | Dedicated `/providers/microsoft/v1/systemone` batched API (~123 ms, $0 output tokens); Front Door routing + specialist deterministic/tool/LLM/human gating |
+| `TECH-024` | **Shared Document Processing Platform (consumed capability)** | Document Processing Capability | Domain Capability | `spike_verify` | Zone 2 | 0 | `ADR-009`, `ADR-011` / `WP-04` | Discovered, not built: one maintained headless platform for OCR, classification, extraction, workflow, human review and downstream integration across 400-500 court forms and wider government; async task contract; not yet in operational production; Entra identity and residency evidence required (see `research/document-processing-platform-lessons.md`) |
+| `TECH-025` | **Azure Document Intelligence** | OCR & Form Extraction Engine | Domain Capability | `spike_verify` | Zone 2 | 0 | `ADR-011` / `WP-04` | Engine behind the shared platform, not called directly by Front Door agents; custom models need per-form labelling, which limits scale; studio training unavailable in the landing zone |
+| `TECH-026` | **Azure Content Understanding (Foundry)** | LLM-based Content Extraction Engine | Domain Capability | `deferred` | Zone 2 | 0 | `ADR-011` / `WP-04` | Successor umbrella with schema-based and zero-shot extraction; not available in Canada at last report; directional benchmark favoured custom OCR+LLM on cost, so re-test |
 
 ### Data Domain (TOGAF Phase C — Data)
 
 | ID | Technology / Azure Service | Category | Plane | Status | Trust Zones | PE IPs | Residency | ADRs / WPs | Key Notes |
 |---|---|---|---|---|---|---:|---|---|---|
-| `TECH-007` | **Azure AI Search (Zone 1)** | Capability Registry & Vector RAG | Data Plane | `target` | Zone 1 | 1 | Canada Central | `ADR-004`, `ADR-005`, `ADR-010` / `WP-02`, `WP-03`, `WP-06` | Shared Zone 1 service (`minReplicas>=2-3`); split to S2 before ~20 domains |
+| `TECH-007` | **Foundry IQ (Azure AI Search, Zone 1)** | Capability Registry & Vector RAG | Data Plane | `target` | Zone 1 | 1 | Canada Central | `ADR-004`, `ADR-005`, `ADR-010` / `WP-02`, `WP-03`, `WP-06` | Shared Zone 1 service; Canada Central supports agentic retrieval; Web Knowledge Source (Bing) has separate external data-boundary terms; see [profile](technologies/foundry-iq-azure-ai-search.md) |
 | `TECH-008` | **Azure Storage (Zone 1 Signed Bundles & WORM Fallback)** | Skill Store & Static Fallback | Data Plane | `target` | Zone 1 | 2 | Canada Central / East | `ADR-003`, `ADR-012` / `WP-02`, `WP-03` | 1 PE for Zone 1 signed bundles + 1 PE for WORM static fallback (`$web`) |
 | `TECH-014` | **Azure Cosmos DB (Stage 2+ Registry & Task/Idempotency)** | Transactional State | Data Plane | `deferred` | Zone 1, Zone 2 | 2 | Canada Central / East | `ADR-006`, `ADR-008`, `ADR-011` / `WP-04`–`WP-06` | Separate accounts per zone; `/domain_id` (registry) & `/task_id` (tasks); 2 PE IPs |
-| `TECH-017` | **Azure AI Search (Zone 2 & Zone 3 Dedicated Services)** | Vector & Semantic Search | Data Plane | `deferred` | Zone 2, Zone 3 | 2 | Canada Central | `ADR-005` / `WP-05`, `WP-06` | Separate Search services; Zone 2 wrapped by deterministic `sub` filter proxy |
+| `TECH-017` | **Foundry IQ (Azure AI Search, Zone 2 & Zone 3 Dedicated Services)** | Vector & Semantic Search | Data Plane | `deferred` | Zone 2, Zone 3 | 2 | Canada Central | `ADR-005` / `WP-05`, `WP-06` | Separate Search services; Zone 2 wrapped by deterministic `sub` filter proxy; see [profile](technologies/foundry-iq-azure-ai-search.md) |
 
 ### Technology Domain (TOGAF Phase D — Infrastructure, Identity & Security)
 
@@ -62,6 +65,6 @@
 
 ## 3. Private Endpoint IP Budget Check (`/24` Landing Zone)
 
-- **Stage 0 / Stage 1 PE IPs (`12`):** Foundry (`3`) + Spoke APIM Z1 (`1`) + AI Search Z1 (`1`) + Storage Z1 & WORM Fallback (`2`) + Key Vault Z1 & Security HSM (`2`) + Functions/MCP (`1`) + Content Safety (`1`) + Private ACR (`1`) — *plus any additional PEs created by Foundry "standard setup" (separate Storage/Search/Cosmos if enabled)*.
-- **Stage 2+ Additional PE IPs (`5`):** Cosmos DB (`2`) + Zone 2/3 AI Search (`2`) + Zone 2 Service Bus (`1`).
+- **Stage 0 / Stage 1 PE IPs (`12`):** Foundry (`3`) + Spoke APIM Z1 (`1`) + Foundry IQ / Azure AI Search Z1 (`1`) + Storage Z1 & WORM Fallback (`2`) + Key Vault Z1 & Security HSM (`2`) + Functions/MCP (`1`) + Content Safety (`1`) + Private ACR (`1`) — *plus any additional PEs created by Foundry "standard setup" (separate Storage/Search/Cosmos if enabled)*.
+- **Stage 2+ Additional PE IPs (`5`):** Cosmos DB (`2`) + Zone 2/3 Foundry IQ / Azure AI Search (`2`) + Zone 2 Service Bus (`1`).
 - **Action (`WP-01`):** Because each subnet loses 5 reserved Azure IPs and Foundry/ACA/APIM require dedicated subnets, file for a **second `/24`** before Stage 1 pilot.

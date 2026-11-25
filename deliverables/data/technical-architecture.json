@@ -27,8 +27,8 @@
     },
     {
       "label": "Spike-verify services",
-      "value": "8 Services",
-      "badge": "WP-01A / Stage 0 gates",
+      "value": "10 Services",
+            "badge": "WP-01A / Stage 0 gates + WP-04 document platform",
       "tone": "warning"
     }
   ],
@@ -127,8 +127,8 @@
         },
         {
           "id": "TECH-007",
-          "title": "Azure AI Search (Zone 1)",
-          "description": "Data | Runtime Discovery & RAG | Canada Central | Compact Level-1 semantic shortlisting + authoritative RAG.",
+          "title": "Foundry IQ (Azure AI Search, Zone 1)",
+          "description": "Data | Runtime Discovery & RAG | Canada Central | Compact Level-1 semantic shortlisting + authoritative BC-owned content indexes. The Azure AI Search rename needs no resource, API or SDK change. Indexed BC content stays distinct from Web Knowledge Source (Bing), which sends data outside Azure compliance boundaries and needs explicit approval.",
           "tag": "Target (PE: 1)",
           "tone": "success",
           "committed": true
@@ -213,8 +213,8 @@
         },
         {
           "id": "TECH-017",
-          "title": "Azure AI Search (Zone 2 & Zone 3 Dedicated)",
-          "description": "Data | Isolated Indexes | Canada Central | Physical index isolation across trust zones.",
+          "title": "Foundry IQ (Azure AI Search, Zone 2 & Zone 3 Dedicated)",
+          "description": "Data | Isolated Indexes | Canada Central | Physical index isolation across trust zones; assess source and model network paths per service.",
           "tag": "Deferred Stage 3 (PE: 2)",
           "tone": "neutral",
           "committed": false,
@@ -273,7 +273,43 @@
           "committed": false,
           "missing_evidence": "WP-01A Hub enablement & residency",
           "href": "technology-profiles.html#ai-services-hub"
+        },
+        {
+          "id": "TECH-024",
+          "title": "Shared Document Processing Platform (consumed capability)",
+          "description": "Application | Document Processing Capability | Platform-owned; verify Canada residency | Discovered, not built, by Front Door: one headless platform for OCR, classification, extraction and integration across hundreds of forms, reached through a workflow-run API and the proposed async task contract. Hybrid hosting (OpenShift plus Azure); not yet in operational production; identity is Keycloak and API keys, so an Entra bridge and residency evidence are required.",
+          "tag": "Spike verify (PE: 0)",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Identity bridge, residency evidence, Azure spoke reachability"
+        },
+        {
+          "id": "TECH-025",
+          "title": "Azure Document Intelligence",
+          "description": "Application | OCR & Form Extraction Engine | Canada Central/East; verify per feature | Engine behind the shared document platform, not called directly by Front Door agents. Custom models need per-form labelling, which limits scale to hundreds of forms. Prefer Entra auth and private endpoint.",
+          "tag": "Spike verify (PE: 0)",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "Per-feature regional and private-endpoint verification"
+        },
+        {
+          "id": "TECH-026",
+          "title": "Azure Content Understanding (Foundry)",
+          "description": "Application | LLM-based Content Extraction Engine | Not available in Canada at last report; verify | Two-stage pipeline (Document Intelligence, then an LLM on the team's own model deployment), so not a residency shortcut. Engine choice stays behind the platform contract.",
+          "tag": "Deferred",
+          "tone": "neutral",
+          "committed": false,
+          "missing_evidence": "Canadian availability"
         }
+      ]
+    },
+    {
+      "heading": "Application runtime patterns (guidance, not approvals)",
+      "bullets": [
+        "Shared orchestrator and headless capabilities: one channel-facing application can route to many bounded, headless capabilities, co-hosted or separately deployed. This is a general pattern, not one-size-fits-all; split a capability when trust, ownership, scaling, state or blast-radius needs cannot be met in the shared runtime.",
+        "Unique capability identity, owner, manifest, zone eligibility and evaluation set are kept even when capabilities share a deployable. A2A v1.0 remains the agent-to-agent boundary and MCP over Streamable HTTP (/mcp) via APIM the agent-to-tool boundary; deterministic steps inside a capability are not wrapped as agents.",
+        "Choose the smallest orchestration pattern (single agent, sequential, handoff, concurrent, group chat, dynamic planning) that completes the outcome; the pattern is independent of the hosting platform (MAF on ACA, an approved Foundry host, or Zone 3 Copilot Studio).",
+        "Async task capability profile (proposed, contracts-v0 section 3b): submit with an idempotency key; status accepted, running, needs_review, completed or failed; typed results with provenance; confidence alone never gates high-stakes fields; callbacks use Entra workload identity. The capability manifest gains invocation.mode (sync or async-task) and runtime, agentCardUrl, authAudience and zone fields."
       ]
     },
     {
@@ -286,7 +322,9 @@
         "Do NOT treat a healthy TEST endpoint, an import or smoke test, or a manifest labelled 'approved' as production approval.",
         "Do NOT claim Canadian processing from a Global or DataZone model deployment; Standard and Regional Provisioned deployments use a specified geography, not a single datacentre.",
         "Do NOT claim zero retention from an abuse-monitoring setting alone, or full Private Link and SKU compatibility before the complete gateway chain is proven.",
-        "Contract limits (payload, deadline, retry, token budgets) are proposed local defaults, not Microsoft defaults or measured capacity."
+        "Contract limits (payload, deadline, retry, token budgets) are proposed local defaults, not Microsoft defaults or measured capacity.",
+        "Do NOT claim the shared document processing platform is an approved dependency or in operational production, or that Azure Content Understanding is available in Canada.",
+        "Do NOT use Foundry IQ Web Knowledge Source for citizen-query data without explicit privacy, legal, security and service-owner approval; do not describe all Foundry IQ features as generally available."
       ]
     }
   ],

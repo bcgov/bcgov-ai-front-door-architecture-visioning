@@ -2,17 +2,17 @@
 
 > **Status:** Core working principles for the BC Government AI Front Door architecture. Every proposed component or design trade-off should be evaluated against these principles; they do not by themselves constitute enterprise approval.
 
-## 1. AI-native by design: citizen and external-agent intent first; no wrong door
+## 1. Outcome-first discovery: citizen and external-agent intent first; no wrong door
 
-Design government services natively for AI-mediated interaction—serving both human citizens/businesses and their authorized external AI agents (e.g., Grok, Muse, Duet, Autopilot) without requiring anyone to understand ministries, branches, forms, or systems.
+Design government services so people and their authorized external agents can state an outcome without knowing which ministry, website, agent, form, or system provides it. Discover governed service capabilities, not just agents: authoritative content, deterministic workflows/APIs, web forms, specialist agents, and human services.
 
-**Implication:** Expose governed, machine-readable A2A v1.0 entry points alongside human web/mobile channels, preserve conversational continuity, and measure success by citizen effort, routing correctness, and service outcomes—not channel containment.
+**Implication:** Route to the smallest suitable, authorized capability; use an agent only when reasoning or coordination adds value. Expose governed machine-readable routes alongside accessible web/mobile and human channels, preserve provenance and service-owner accountability, and measure success by citizen effort, routing correctness, and service outcomes—not channel containment.
 
 ## 2. Progressive disclosure is the core scalability mechanism
 
-Keep always-available routing context small and load deeper detail only after each routing boundary narrows: `compact signed manifest → AGENT.md / SKILL.md → applicable references → scoped MCP tools/APIs → execution`.
+Keep always-available routing context small and load only what the selected capability requires: `compact signed capability manifest → authoritative content or selected agent instructions/skills → relevant references → scoped APIs/MCP tools, form route, or human service`.
 
-**Implication:** Parent routers index only declarative discovery metadata (purpose, intents, exclusions, trust zone, protocol) and never load descendant instructions, RAG sources, or tool catalogues until selected.
+**Implication:** Parent routers index only declarative discovery metadata (outcome, purpose, intents, exclusions, trust zone, channel, protocol, and escalation) and never load descendant instructions, RAG sources, or tool catalogues until selected.
 
 ## 3. Centralized governance; federated domain discovery and execution
 

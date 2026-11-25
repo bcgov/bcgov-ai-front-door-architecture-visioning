@@ -128,7 +128,7 @@
       "heading": "4. Microsoft Decision 1.1 (System One) — Switchboard & Evaluator",
       "body": "Announced GA at Microsoft Ignite (November 2026) and post-trained on Gemma 4 26B-A4B, Microsoft-Decision-1.1 is a dedicated decision-scoring model invoked at POST .../providers/microsoft/v1/systemone (NOT OpenAI Chat/Responses). One batched call evaluates multiple noul (binary), choice (multi-class), and score (rubric) questions in ~123ms with $0 output token cost.",
       "bullets": [
-        "Role 1 — Front Door Federated Routing: Ranks Top-5-8 Level-1 capability manifests from Azure AI Search in one ~123ms call, keeping high-confidence turns at 0-1 generative LLM hops.",
+        "Role 1 — Front Door Federated Routing: Ranks Top-5-8 Level-1 capability manifests from Foundry IQ (Azure AI Search) in one ~123ms call, keeping high-confidence turns at 0-1 generative LLM hops.",
         "Role 2 — Pre-Generation Specialist Gating: Classifies bounded natural-language variations (e.g., 'I am filing for Acme Landscaping Ltd.' -> Organization 0.98) and policy/escalation triggers before invoking a frontier LLM.",
         "Role 3 — Post-Generation Output Evaluation: Grades a drafted LLM response before returning it to the citizen (procedural info vs. legal advice, groundedness against references, consistency with step-rules.json, no unsupported promises).",
         "Critical guardrail (Structured != Deterministic): Decision 1.1 is still probabilistic. Enforce calibrated confidence bands (high -> route, medium -> clarify, low / 'Cannot determine' -> abstain/escalate) and keep Trust Zone authorization strictly outside all models."
@@ -169,8 +169,20 @@
       ]
     },
     {
+      "id": "foundry-iq-and-document-processing",
+      "heading": "8. Foundry IQ, Document Processing and Runtime Patterns",
+      "body": "Newer profiles cover search, document processing and how capabilities are co-hosted. None is an approval; each lists what must be verified first.",
+      "bullets": [
+        "Foundry IQ (Azure AI Search): Microsoft's new name for Azure AI Search. The service, endpoints, APIs, SDKs and billing are unchanged, so TECH-007 (Zone 1, target) and TECH-017 (Zones 2 and 3, deferred) stay as they are. Direct indexes remain the baseline; knowledge bases and agentic retrieval are an enhancement to evaluate, and Canada Central supports agentic retrieval but not every feature.",
+        "Web Knowledge Source (Bing) is not a curated BC content index: Customer Data sent to it leaves Azure compliance and geographic boundaries, so it is not used for citizen-query data without explicit privacy, legal, security and service-owner approval.",
+        "Shared document processing platform (TECH-024, spike verify): the Front Door discovers and hands off to one maintained platform for OCR, classification and extraction rather than building per-form handling. It is a planned dependency, not approved, and not yet in operational production; identity (Keycloak and API keys) and residency evidence are open.",
+        "Azure Document Intelligence (TECH-025, spike verify) is the engine behind that platform; Azure Content Understanding (TECH-026, deferred) was not available in Canada at last report. Engine choice stays behind the platform contract.",
+        "Shared orchestrator and headless capabilities, and choosing agent orchestration patterns: general patterns for co-hosting or separating bounded capabilities and for picking the smallest suitable orchestration. They keep A2A v1.0 for agent delegation and MCP via APIM for tools, and are independent of the hosting platform."
+      ]
+    },
+    {
       "id": "glossary",
-      "heading": "8. Plain-Language Glossary of Terms & Acronyms",
+      "heading": "9. Plain-Language Glossary of Terms & Acronyms",
       "body": "Quick reference for acronyms used across the technical architecture, diagrams, and implementation plan.",
       "bullets": [
         "ALZ (Azure Landing Zone): B.C. Government's centrally governed, Protected B-aligned private cloud environment in Microsoft Azure.",
@@ -183,7 +195,7 @@
         "A2A (Agent2Agent v1.0): Open protocol used strictly for structured delegation between one AI agent and another (e.g., Front Door to Small Claims specialist).",
         "MCP (Model Context Protocol): Open standard (over Streamable HTTP /mcp via APIM) used strictly for AI agents to call approved tools and government APIs.",
         "LLM (Large Language Model): A generative AI model (such as GPT-5.6) used for plain-language reasoning, explanation, and synthesis.",
-        "RAG (Retrieval-Augmented Generation): Grounding an AI answer in authoritative government documents retrieved from Azure AI Search rather than relying on model memory.",
+        "RAG (Retrieval-Augmented Generation): Grounding an AI answer in authoritative government documents retrieved from Foundry IQ (Azure AI Search) rather than relying on model memory.",
         "PE (Private Endpoint): A private internal IP address inside the ALZ virtual network so a cloud service (like Storage or Key Vault) is never exposed to the public internet.",
         "Azure Bastion: Managed secure browser/SSH gateway (with Entra MFA) used by engineers to reach private jumpbox VMs without assigning public IP addresses.",
         "BCSC / OIDC (BC Services Card / OpenID Connect): B.C.'s citizen identity login standard used for authenticated Zone 2 services.",
