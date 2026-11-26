@@ -429,6 +429,47 @@ The official overview states that using MAF with third-party servers, agents, co
 
 ---
 
+## 8. .NET 10 Hands-On Evidence (`MicrosoftAgentFramework` Workbench)
+
+While `WP-01B` / Small Claims V2 verified the **Python 3.12** MAF 1.0 stack, earlier hands-on prototyping in `/Users/richardfremmerlid/Projects/MicrosoftAgentFramework` (`net10.0`, C#) validated concrete **.NET 10** MAF patterns that directly inform ministry specialist teams choosing .NET (`Microsoft.Agents.AI`) and refine our Front Door design for skills, handoffs, and Zone 2+ persistence.
+
+### 8.1 .NET 10 GA vs. Preview Packaging (`net10.0`)
+
+| Package | Observed Version | Status & Role |
+|---|---|---|
+| `Microsoft.Agents.AI` | `1.6.1` | GA core (`AIAgent`, `AgentSession`, `AIContextProvider`, `ChatHistoryProvider`, `chatClient.AsAIAgent(...)`) |
+| `Microsoft.Agents.AI.OpenAI` | `1.6.1` | GA OpenAI / Azure OpenAI adapter (`AzureOpenAIClient` + `DefaultAzureCredential`) |
+| `Microsoft.Agents.AI.Workflows` | `1.6.1` | GA typed graph pipelines (`Executor<TInput, TOutput>`, `AddEdge` compile-time type validation) |
+| `Microsoft.Agents.AI.CosmosNoSql` | `1.6.2-preview.260521.1` | **Pre-release** `CosmosChatHistoryProvider` (aligns with Python's pre-release isolation rule: pin and isolate preview persistence packages from GA core) |
+
+### 8.2 Three `SKILL.md` Loading Patterns & Endpoint Compatibility
+
+Hands-on testing across `01_Basics/AgentSkillsExample.cs` and `01_Basics/AgentManifestExample.cs` surfaced a key operational trade-off between tool-based progressive disclosure and direct context injection:
+
+1. **Tool-call `AgentSkillsProvider` has provider-specific friction:** MAF's built-in `AgentSkillsProvider` relies on a `load_skill` tool call, which failed on Gemini's OpenAI-compatible endpoint due to missing `thought_signature` support (even though standard `AIFunctionFactory.Create` function calling worked).
+2. **Dynamic `AIContextProvider` (`SkillMdContextProvider`):** Overriding `ProvideAIContextAsync` / `StoreAIContextAsync` injects `SKILL.md` content as `ChatRole.System` messages before each model invocation without tool calls. It composes cleanly in `AIContextProviders` alongside RAG (`TextSearchProvider` in `SimpleRagExample.cs`), keeping `ChatOptions.Instructions` clean when skills refresh dynamically.
+3. **Static per-agent instruction embedding (`AgentManifestLoader`):** Parsing `*-agent.md` YAML frontmatter (`dependencies: ["skill:X", "agent:Y"]`) and embedding only each agent's declared skills at construction time (with an explicit per-skill character budget, e.g., `15,000` chars) prevents cross-contamination/role bleed, avoids per-turn tool-call overhead, and keeps the system prompt prefix static for **Prompt Caching**.
+
+**Front Door takeaway:** Retain our signed-Blob `AIContextProvider` / `SkillsProvider` target for Stage 2 progressive disclosure, but keep static per-agent instruction embedding as a proven, zero-tool-call fallback if a model gateway or specialist endpoint exhibits tool-call friction.
+
+### 8.3 Declarative Agent Manifests, Typed Classification & Host-Enforced Handoffs
+
+`AgentManifestExample.cs` and `StructuredOutputExample.cs` demonstrate two complementary patterns for enforcing **Principle 4 (trust boundaries outside prompts)** and **Principle 5 (typed, minimal-context handoffs)**:
+
+- **Manifest-to-`AIAgent` isolation:** `AgentManifestLoader` indexes `*-agent.md` manifests, builds one isolated `AIAgent` per manifest (respecting `disable-model-invocation`), and scopes each agent strictly to its declared `dependencies`.
+- **Host-enforced `AllowedHandoffs` + Handoff Envelope:** Rather than relying on free-form LLM manager/Magentic orchestration, the C# host enforces an explicit transition allowlist (`AllowedHandoffs`), validates the handoff target, creates a fresh `AgentSession` for the receiving agent, and passes a structured **handoff envelope** (originating agent, reason, recent transcript, latest user message) so the specialist never starts blind.
+- **Typed routing via `RunAsync<T>`:** `StructuredOutputExample.cs` shows `_mafAgent.RunAsync<IntakeClassification>(message)` returning a strongly typed C# record (including `ExistingVibeCodedPrototypeDetected` and `RecommendedHandoffAgent`), replacing fragile text-marker parsing (`[HANDOFF:name]`) whenever the target model endpoint supports structured JSON output.
+
+### 8.4 Zone 2+ Persistent History & Full Session Serialization (`02_ChatHistory`)
+
+The `02_ChatHistory` workbench validated three concrete Azure persistence patterns using `DefaultAzureCredential` (Managed Identity, zero hardcoded secrets):
+
+1. **`CosmosChatHistoryProvider` (`CosmosDbChatHistoryExample.cs`):** Built-in provider partitioned by `State(conversationId, tenantId, userId)` via `stateInitializer`. Exposes **`MessageTtlSeconds`** (e.g., `86400`s for 24-hour retention), `MaxMessagesToRetrieve`, `MaxBatchSize`, `MaxItemCount`, and input/output message filters—directly supporting Zone 2+ FOIPPA retention minimization.
+2. **Custom `BlobChatHistoryProvider` (`BlobChatHistoryProvider.cs`):** Extends `ChatHistoryProvider` with `ProviderSessionState<State>` to store message timelines at `{tenantId}/users/{userId}/{conversationId}.json`.
+3. **Full `AgentSession` serialization (`BlobSessionStore.cs`):** Uses `agent.SerializeSessionAsync(session, _jsonOptions)` and `agent.DeserializeSessionAsync(doc.RootElement, _jsonOptions)` to persist the *entire* `AgentSession` (including provider state, not just raw chat messages) to Blob Storage for container-restart resilience.
+
+---
+
 ## Sources
 
 - **Microsoft Agent Framework — Overview (Microsoft Learn, updated 2026-10-28):** https://learn.microsoft.com/en-us/agent-framework/overview/?pivots=programming-language-python
