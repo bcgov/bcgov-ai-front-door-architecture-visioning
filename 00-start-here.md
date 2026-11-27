@@ -61,6 +61,7 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 - [Diagrams](diagrams/README.md)
 - [Capability contract examples](contracts/README.md)
 - [Research notes](research/README.md)
+- [Opportunities & strategy intake](strategy/07-idea-inventory.md) — idea inventory (`IDEA-X`) and intake triage under [strategy/](strategy/00-planning-session-status.md)
 - [Historical lineage](history/README.md)
 - Shared source material: local-only, git-ignored `source-material/` (summaries remain in [history/](history/README.md))
 
