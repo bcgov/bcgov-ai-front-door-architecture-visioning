@@ -27,8 +27,8 @@
     },
     {
       "label": "Spike-verify services",
-      "value": "10 Services",
-            "badge": "WP-01A / Stage 0 gates + WP-04 document platform",
+      "value": "11 Services",
+      "badge": "WP-01A / Stage 0 gates + regional ingress + WP-04",
       "tone": "warning"
     }
   ],
@@ -54,7 +54,7 @@
       "heading": "Hardened production target (2026-11-24 review baseline)",
       "bullets": [
         "Production admission is separate from POC connectivity (ADR-016): TEST health checks and platform capability are not security controls. Release evidence is listed in the ACA Plan B pattern.",
-        "Private topology: WAF, then API Management, then Container Apps. Separate the three visibility settings (internal load balancer, environment public access, app external ingress). No public endpoint, no insecure proxy workaround.",
+        "Private topology: approved edge WAF, optional regional Application Gateway WAF v2 for defense in depth, then API Management, then Container Apps. Separate the three visibility settings (internal load balancer, environment public access, app external ingress). No direct public backend, no bypass, and no insecure probe workaround.",
         "Identity separation: deployment, image-pull, runtime, and logical agent identities are distinct. Authorize on the exact object ID, never blueprint-wide, and strip client-supplied identity headers.",
         "Transport and secrets: verified TLS (certificate and hostname), Entra-only PostgreSQL, fail-closed Key Vault, and private delivery pinned to full commit SHAs and image digests.",
         "Application-owned controls (ADR-017): mandatory deterministic gates on every host, strict output validation (unexecuted check is SKIPPED, never PASS), read approvals separated from script execution, and bounded payloads, deadlines, and retries.",
@@ -79,6 +79,16 @@
           "tag": "Target (PE: 0)",
           "tone": "success",
           "committed": true
+        },
+        {
+          "id": "TECH-027",
+          "title": "Azure Application Gateway WAF v2 (Regional Public Ingress)",
+          "description": "Technology | Edge / Ingress | Canada Central (Canada East DR if approved) | Regional defense-in-depth L7 gateway before spoke APIM and private ACA; path/host routing, TLS termination or end-to-end TLS, autoscaling, zone redundancy, HTTP/2/WebSocket, and connection draining. A public-IP backend route requires a Public Cloud UDR service request.",
+          "tag": "Spike verify (PE: 0)",
+          "tone": "warning",
+          "committed": false,
+          "missing_evidence": "UDR/service request, healthy probes, direct-origin blocking, TLS/SNI and backend auth",
+          "href": "technology-profiles.html#gateway-observability-supply-chain"
         },
         {
           "id": "TECH-002",
