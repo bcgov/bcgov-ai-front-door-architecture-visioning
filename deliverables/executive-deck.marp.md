@@ -136,6 +136,7 @@ Citizens experience life events and goals, not ministry org charts.
 ## Immediate decisions needed
 - Approve the 3-day technical check using synthetic (non-personal) data only.
 - Confirm zero-data-retention and Canadian data residency for the public pilot.
+- Approve and verify the regional ingress topology: AFD, Application Gateway WAF v2, APIM, then private ACA; include DRS 2.2, bot protection, healthy probes, direct-origin blocking, and the Public Cloud UDR service request.
 - Confirm ministry subject-matter experts to build initial service test sets.
 - Confirm how shared form and document processing platforms are discovered, and how identity and residency are evidenced (proposed).
 - Name accountable owners for each work-package gate and review the security recommendations (ADR-019 to ADR-022).

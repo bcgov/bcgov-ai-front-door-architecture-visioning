@@ -6,9 +6,9 @@
 
 | Metric | Count / Value |
 |---|---:|
-| **Total cataloged technologies** | **26** |
-| **By TOGAF BDAT domain** | Application: **12** • Technology: **9** • Data: **4** • Business: **1** |
-| **By lifecycle status** | `target`: **8** • `spike_verify`: **10** • `plan_b`: **1** • `deferred`: **7** |
+| **Total cataloged technologies** | **27** |
+| **By TOGAF BDAT domain** | Application: **12** • Technology: **10** • Data: **4** • Business: **1** |
+| **By lifecycle status** | `target`: **8** • `spike_verify`: **11** • `plan_b`: **1** • `deferred`: **7** |
 | **Total Private Endpoint (PE) IPs (all stages)** | **17** (**12** in Stage 0/1 + **5** in Stage 2+) |
 
 ---
@@ -46,6 +46,7 @@
 | ID | Technology / Azure Service | Category | Plane | Status | Trust Zones | PE IPs | Residency | ADRs / WPs | Key Notes |
 |---|---|---|---|---|---|---:|---|---|---|
 | `TECH-001` | **Azure Front Door Premium + WAF + DDoS** | Edge & Load Balancing | Edge / Ingress | `target` | Zone 1, Zone 2 | 0 | Global Edge PoP (FOIPPA check) | `ADR-005`, `ADR-012`, `ADR-013` / `WP-01`, `WP-03`, `WP-04` | Private Link to spoke APIM/ACA/WORM fallback; 10s probes; Tier A/B routes |
+| `TECH-027` | **Azure Application Gateway WAF v2 (Regional Public Ingress)** | Regional Edge & Load Balancing | Edge / Ingress | `spike_verify` | Zone 1, Zone 2 | 0 | Canada Central; Canada East DR if approved | `ADR-005`, `ADR-012`, `ADR-013` / `WP-01`–`WP-04` | Defense-in-depth regional L7 ingress before spoke APIM/private ACA; WAF + DRS 2.2, request-body inspection and bot protection; dedicated subnet; public-IP backend routing needs a Public Cloud-team UDR service request; verify direct-bypass prevention and probes |
 | `TECH-009` | **Azure Key Vault (Zone 1 & Isolated Security HSM)** | Cryptographic Trust | Control / Security | `target` | Zone 1 | 2 | Canada Central | `ADR-012` / `WP-01`, `WP-01A`, `WP-03` | 1 PE for Zone 1 secrets + 1 PE for isolated Platform Security HSM signing/CRL; `Enforce-GR-KeyVault` requires 90-day expiry |
 | `TECH-011` | **Microsoft Entra Agent ID** | Agent Identity | Identity / Control | `spike_verify` | Zone 1, Zone 2, Zone 3 | 0 | Canada / Entra Tenant | `ADR-005`, `ADR-015` / `WP-02`, `WP-05` | 1 Blueprint per zone + distinct `AgentIdentity` per domain (`Q5`) |
 | `TECH-012` | **Entra External ID + BC Services Card (OIDC)** | Citizen Identity | Identity / Control | `deferred` | Zone 2 | 0 | Canada / External Tenant | `ADR-005`, `ADR-015` / `WP-05` | Deferred to `WP-05` 2-day identity spike (cross-tenant OBO vs. RFC 8693 Plan B) |

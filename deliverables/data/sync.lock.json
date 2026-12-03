@@ -38,29 +38,29 @@
       }
     },
     "executive-brief.json": {
-      "stamped": "2026-11-24",
-      "commit": "f0c0738059aa442bee1b243a45059caf174ebcef",
+      "stamped": "2026-12-03",
+      "commit": "1a23610f533887b95600b2ebc55b7a7cd04a6643",
       "sources": {
         "01-vision.md": "e16daf9c7b0bf8138181cd6ace73dde199ae91d2053ec44a219b2b8e6df2cc2f",
         "02-architecture.md": "4767fa6e141ab424ca16d0c2861ef855c9a9607824c3abecacf652fc620dc436",
         "05-mvp-three-domains.md": "1950824168933bd6b50a3a34c4bc44f6b78022290886ed6529ba4fba93f363f9",
         "06-architecture-principles.md": "823a200b2e727721fd424a25afc6a68a8349b10dfa6b525109810bd7cc73dcf9",
         "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
-        "04-open-questions.md": "f9c222082e0f9b2debf3e0e79006002b2332cacab58d88cc7c20178a24626c06",
+        "04-open-questions.md": "2bdd2d8f879c83a86ea48015bdd9008453ea0867bd4958bd08d5b1edd1544c47",
         "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
         "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5"
       }
     },
     "executive-deck.json": {
-      "stamped": "2026-11-24",
-      "commit": "f0c0738059aa442bee1b243a45059caf174ebcef",
+      "stamped": "2026-12-03",
+      "commit": "1a23610f533887b95600b2ebc55b7a7cd04a6643",
       "sources": {
         "01-vision.md": "e16daf9c7b0bf8138181cd6ace73dde199ae91d2053ec44a219b2b8e6df2cc2f",
         "02-architecture.md": "4767fa6e141ab424ca16d0c2861ef855c9a9607824c3abecacf652fc620dc436",
         "05-mvp-three-domains.md": "1950824168933bd6b50a3a34c4bc44f6b78022290886ed6529ba4fba93f363f9",
         "06-architecture-principles.md": "823a200b2e727721fd424a25afc6a68a8349b10dfa6b525109810bd7cc73dcf9",
         "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
-        "04-open-questions.md": "f9c222082e0f9b2debf3e0e79006002b2332cacab58d88cc7c20178a24626c06",
+        "04-open-questions.md": "2bdd2d8f879c83a86ea48015bdd9008453ea0867bd4958bd08d5b1edd1544c47",
         "adrs/README.md": "402bae6584a1b48a2bbfbc8c95f6b4340f984301f2196142e58af688151f7753",
         "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5"
       }
@@ -77,8 +77,8 @@
       }
     },
     "poc-implementation-plan.json": {
-      "stamped": "2026-11-24",
-      "commit": "f0c0738059aa442bee1b243a45059caf174ebcef",
+      "stamped": "2026-12-03",
+      "commit": "1a23610f533887b95600b2ebc55b7a7cd04a6643",
       "sources": {
         "work-packages/README.md": "0acf2250f5cf408baabee1e1741e9cbf254c586ad817b916d9f45218dca6f7c5",
         "work-packages/wp-01a-alz-ai-hub-enablement.md": "71e5964fde5ca8e9f219d8804eb1f9fd4b543eb1ec85abf46fe36ed73c86d239",
@@ -86,7 +86,7 @@
         "work-packages/wp-01c-security-baseline.md": "0cdf90a84b8f31ece7f6608350a9013b5007b59d38c9b29a4859799f7b08261e",
         "work-packages/wp-03a-assurance-and-operations.md": "578638b60e2309cb6c7b834b109b23da521e5099d251a6cfce8a4d63e3542f02",
         "implementation-plan.md": "5c75952dd6d0daa8b6ea13523fddfec1918fcfb34dc9fdc051ab0bb89db7088d",
-        "04-open-questions.md": "f9c222082e0f9b2debf3e0e79006002b2332cacab58d88cc7c20178a24626c06",
+        "04-open-questions.md": "2bdd2d8f879c83a86ea48015bdd9008453ea0867bd4958bd08d5b1edd1544c47",
         "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
         "research/alz-ai-hub-experiment-2026-11.md": "dec74d4d2cc06044fb6f32f32a701ef113ac361ad53f1ce471b75f349141ec14",
         "diagrams/technology-landing-zone.mmd": "f69d0024e49404b43e32fad1fdb05a34ec2a7e65ef32c87dbc83e1493d287127"
@@ -111,11 +111,11 @@
       }
     },
     "technical-architecture.json": {
-      "stamped": "2026-11-24",
-      "commit": "f0c0738059aa442bee1b243a45059caf174ebcef",
+      "stamped": "2026-12-03",
+      "commit": "1a23610f533887b95600b2ebc55b7a7cd04a6643",
       "sources": {
-        "architecture/technology-architecture.md": "32eedd32a8cc77c3f991344a33787078c8356d9cbffe7735452bde213e18da78",
-        "architecture/architecture-registry.json": "e9a638863644e4c8b752d5978e7057fe597f833a3993f47635c0baf3b8171da5",
+        "architecture/technology-architecture.md": "67116b3dd635fb8af34969ad49794f5ed03f11994043736a2ba14b1589035250",
+        "architecture/architecture-registry.json": "77ac55fb74e7ba72630d0626d2439c7b0bd15ac1e0bac5d964699342aa575b4d",
         "architecture/patterns/aca-maf-plan-b-deployment.md": "9048f07d4354e3272d16b34367f2338a53495b3dbc64c0a639966df47cb59db0",
         "architecture/patterns/choosing-agent-orchestration-patterns.md": "4767a21896f8dbec28eae12e954915ac307e610f2c502912552f9efcb2a715c5",
         "architecture/patterns/know-decide-reason-pattern.md": "a6aa0fdfec2624a1060ada4a9aa75ca3c6c32e0c24c244b9896a189a2ba27827",
@@ -133,8 +133,8 @@
       }
     },
     "technology-profiles.json": {
-      "stamped": "2026-11-24",
-      "commit": "f0c0738059aa442bee1b243a45059caf174ebcef",
+      "stamped": "2026-12-03",
+      "commit": "1a23610f533887b95600b2ebc55b7a7cd04a6643",
       "sources": {
         "architecture/technologies/azure-api-management-ai-gateway.md": "404db69032aa2e03ad76fc2fb7a78955e077e442d4153d2f267a6808d8dbb620",
         "architecture/technologies/azure-monitor-opentelemetry-observability.md": "a2e0be38220c08bd07cf1454792e1a770a7375bc36ef38d9d585b2f3a37f279d",
@@ -151,7 +151,7 @@
         "architecture/patterns/maf-specialist-workflow-sequence.md": "a1920de0f7aa150f63794ff9fa5b7e2863d2334826ac6bbf42ba135b8d21e6e7",
         "architecture/patterns/README.md": "7a1cb186e7abcf59eb9d56b6373f11fc69afb6405c15ca2b5a5647190858e17e",
         "architecture/patterns/shared-orchestrator-headless-capabilities.md": "bc0055b58441499f3242a7620c8422ee7243490cb4bac7075c1a6cf90acecfd7",
-        "architecture/architecture-registry.json": "e9a638863644e4c8b752d5978e7057fe597f833a3993f47635c0baf3b8171da5",
+        "architecture/architecture-registry.json": "77ac55fb74e7ba72630d0626d2439c7b0bd15ac1e0bac5d964699342aa575b4d",
         "research/alz-ai-hub-experiment-2026-11.md": "dec74d4d2cc06044fb6f32f32a701ef113ac361ad53f1ce471b75f349141ec14"
       }
     }

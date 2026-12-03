@@ -138,6 +138,12 @@
       "impact": "Required privacy guardrail before serving public citizens"
     },
     {
+      "decision": "Approve the regional ingress topology and Application Gateway WAF v2 verification",
+      "owner": "Platform / Edge / Security Teams",
+      "target_date": "Before WP-02 closes",
+      "impact": "Proves whether AFD to Application Gateway to APIM to private ACA is required, including DRS 2.2, healthy probes, direct-origin blocking, and the Public Cloud UDR service request"
+    },
+    {
       "decision": "Name accountable owners for each work-package exit gate (service, privacy, security, records, platform)",
       "owner": "Program leadership",
       "target_date": "Before WP-02",
