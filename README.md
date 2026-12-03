@@ -4,7 +4,7 @@
 >
 > **Core hypothesis:** **Centralized governance, federated discovery, progressive disclosure.**
 
-Architecture workbench for a unified AI-native front door to BC Government services, enabling citizens and authorized external AI agents to state an outcome without needing to know which ministry, branch, website, form, or system owns it.
+Architecture workbench for a secure, scalable, federated AI-assisted front door to BC Government services. It covers discovery and execution across authoritative knowledge, specialist agents, guided form completion, deterministic APIs/workflows, MCP tools, and human service.
 
 ## Start Here
 
@@ -15,7 +15,7 @@ Architecture workbench for a unified AI-native front door to BC Government servi
 - **[adrs/README.md](adrs/README.md)** — Architecture Decision Records (`ADR-001`–`ADR-015`)
 - **[06-architecture-principles.md](06-architecture-principles.md)** — Nine core architectural principles
 - **[implementation-plan.md](implementation-plan.md)** — TOGAF ADM delivery stages and [work-packages/](work-packages/README.md) (`WP-01`–`WP-06`)
-- **[05-mvp-three-domains.md](05-mvp-three-domains.md)** — Initial 3-domain MVP (Courts, Housing/RTB, Benefits/SDPR)
+- **[05-mvp-three-domains.md](05-mvp-three-domains.md)** — Secure federated capability MVP plan (Small Claims seed; other services selected using evidence)
 - **[04-open-questions.md](04-open-questions.md)** — Open privacy, legal, licensing, and technical questions
 - **[diagrams/](diagrams/README.md)** — Ten editable Mermaid diagrams
 - **[contracts/](contracts/README.md)** — Capability manifest and typed handoff examples

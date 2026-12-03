@@ -3,7 +3,7 @@
   "org_trail": "Government of British Columbia • Architecture Workbench",
   "status": "Target workbench (WP-01B ACA/MAF verified in TEST; hardened target proposed)",
   "date": "2026-11-24",
-  "hypothesis": "Outcome-first discovery of governed capabilities (content, workflows, forms, agents, human services; an agent only where reasoning adds value), centralized governance, federated discovery, progressive disclosure — [Know -> Decide -> Reason](technology-profiles.html#know-decide-reason) (Deterministic -> [Decision 1.1](technology-profiles.html#decision-1-1) -> [MAF 1.0](technology-profiles.html#maf-1-0) Agent).",
+  "hypothesis": "Outcome-first discovery of governed capabilities (authoritative content, AI specialists, guided forms, deterministic APIs/workflows, MCP tools, and human services), centralized governance, federated discovery, progressive disclosure — [Know -> Decide -> Reason](technology-profiles.html#know-decide-reason) (Deterministic -> [Decision 1.1](technology-profiles.html#decision-1-1) -> [MAF 1.0](technology-profiles.html#maf-1-0) Agent).",
   "invariants": "Deterministic by default; A2A v1.0 for agent delegation; MCP over Streamable HTTP (/mcp) via APIM; trust zones enforced in infrastructure, never prompts; runtime discovery separate from Agent 365. Production admission is separate from POC connectivity (ADR-016); rules enforced in software with bounded execution (ADR-017).",
   "planes": [
     {
@@ -12,7 +12,8 @@
       "items": [
         "BC.Gov Web App ([ACA](technology-profiles.html#hosting-profiles))",
         "External A2A / MCP Ingress",
-        "Azure Front Door + WAF + WORM Static Fallback"
+        "Azure Front Door + optional regional Application Gateway WAF v2",
+        "Verified private APIM/ACA origin + WORM static fallback"
       ]
     },
     {
@@ -97,7 +98,7 @@
     },
     {
       "id": "WP-02 (Gate)",
-      "summary": "3-day Stage 0 spike (Q1-Q6) + private topology and identity proof",
+      "summary": "3-day Stage 0 secure capability-discovery spike (Q1-Q6) + private topology and identity proof",
       "committed": false,
       "href": "poc-implementation-plan.html"
     },
@@ -132,12 +133,13 @@
     "Foundry Hosted Agent private-network VNet isolation (with ACA Plan B)",
     "Key Vault asymmetric verification + <= 60s APIM revocation",
     "Zone 2 cross-tenant BCSC OIDC to Entra Agent ID OBO (with RFC 8693 Plan B)",
-    "Private WAF/APIM/ACA topology, exact-oid identity, and direct-backend bypass denial (ADR-016, WP-02)"
+    "AFD/Application Gateway/APIM/private ACA topology, exact-oid identity, and direct-backend bypass denial (ADR-016, WP-02)",
+    "Capability onboarding and multi-type discovery: content, agents, forms, deterministic workflows, MCP tools and human services"
   ],
   "decisions": [
     "Approve STRA-before-TEST gate for synthetic-only 3-day Stage 0 spike (WP-02)",
     "Confirm Foundry Zero-Data-Retention opt-out & AFD edge-PoP residency",
-    "Confirm SME track for 200+ golden utterances across Courts, Housing, Benefits",
+    "Select the smallest evidence-backed capability set and SME track; Small Claims is the seed, not a three-ministry commitment",
     "Name accountable owners for each work-package exit gate and triage ADR-019 to ADR-022"
   ],
   "indigenous_acknowledgment": true

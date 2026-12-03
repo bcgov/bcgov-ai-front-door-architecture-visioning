@@ -91,7 +91,7 @@
       "table_rows": [
         [
           "Phase 0",
-          "Small Claims private-cloud prototype verified live; AI Hub & 3-day routing check (synthetic)",
+          "Small Claims private-cloud prototype verified live; synthetic secure-capability discovery, A2A, MCP and form proof",
           "AI Hub & security check"
         ],
         [
@@ -115,6 +115,7 @@
       "layout": "decisions",
       "heading": "Immediate decisions needed",
       "bullets": [
+        "Select the smallest evidence-backed capability set: Small Claims is the demonstrated seed; historical ministry examples are not an approved portfolio.",
         "Approve the 3-day technical check using synthetic (non-personal) data only.",
         "Confirm zero-data-retention and Canadian data residency for the public pilot.",
         "Approve and verify the regional ingress topology: AFD, Application Gateway WAF v2, APIM, then private ACA; include DRS 2.2, bot protection, healthy probes, direct-origin blocking, and the Public Cloud UDR service request.",

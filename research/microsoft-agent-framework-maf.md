@@ -332,7 +332,7 @@ In our November 2026 experiment ([alz-ai-hub-experiment-2026-11.md](alz-ai-hub-e
    - `clients/`: Factory returning `AzureOpenAIChatClient` (targeting Hub `/chat/completions` in spike) with a config toggle for `AzureOpenAIResponsesClient`.
    - `hosts/`: `aca_app.py` (FastAPI + `A2AExecutor` + `GET /bcgovhealthcheck` on port 8080) and a thin `foundry_app.py` (`from_agent_framework(agent).run()` on port 8088) smoke-tested locally to prove adapter-only portability.
 2. **Build a thin Signed-Blob `AIContextProvider`:** Do not rely on raw local `FileAgentSkillsProvider` for production-path testing; wrap MAF's `AIContextProvider` to fetch `AGENT.md`/`SKILL.md` from private Blob Storage, verify the Key Vault asymmetric signature, and check the revocation list before injecting instructions.
-3. **Verify A2A v1.0 & MCP `_meta` telemetry end-to-end:** Exercise `A2AAgent` → `A2AExecutor` across the Front Door and 3 leaf agents (Courts, Housing, Benefits) and `MCPStreamableHTTPTool` → spoke APIM `/mcp` → mocked Azure Functions, confirming W3C trace propagation with `enable_sensitive_data=False`.
+3. **Verify A2A v1.0 & MCP `_meta` telemetry end-to-end:** Exercise `A2AAgent` → `A2AExecutor` across the Front Door and the Small Claims plus evidence-selected comparison specialists, and `MCPStreamableHTTPTool` → spoke APIM `/mcp` → mocked Azure Functions, confirming W3C trace propagation with `enable_sensitive_data=False`.
 
 ### 6.4 Gaps & Open Risks to Track
 

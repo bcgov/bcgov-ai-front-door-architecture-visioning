@@ -2,9 +2,12 @@
 
 ## Decisions needed for the first architecture review
 
-- Confirm the three MVP domains: research recommends **Courts / Small Claims**, **Housing / Residential Tenancy**, and **Benefits / Income Assistance** (anchoring Courts and proving deterministic rules + Zone 2 escalation).
-- Is the MVP informational, transactional, or a deliberate mix (recommended: Zone 1 public read-only first, then authenticated pilot)?
-- What is the smallest end-to-end citizen outcome that proves routing, delegation, action, evidence, and human escalation?
+- **Frame the MVP as a platform and operating-model proof, not a ministry-domain selection:** prove secure, scalable, federated discovery and execution across authoritative knowledge, form assistance, deterministic APIs/workflows, A2A specialists, MCP tools, and human service. Courts / Small Claims is one evidence-backed seed; Housing / Residential Tenancy and Benefits / Income Assistance are historical examples, **not researched or approved recommendations**.
+- **Select the smallest representative capability set using evidence:** compare candidates by citizen need/volume, accountable owner and SMEs, authoritative content, bounded form/workflow, deterministic and AI-assisted steps, human escalation, measurable outcomes, privacy/security suitability, and whether the set demonstrates materially different discovery and execution paths. Record the evidence and decision; the historical three-domain diagram is not a portfolio ranking.
+- **Define the interaction boundary:** begin with Zone 1 public read-only knowledge and prefilled/downloadable form assistance; prove a non-destructive deterministic action before any write to a system of record; keep authenticated citizen transactions, delegated authority, and personal-data writes gated to Zone 2 evidence. Generating a form, validating a field, checking a fee, or estimating a deadline is not the same as submitting it.
+- What is the smallest end-to-end citizen outcome that proves discovery of content, agents, forms, MCP tools and human routes; deterministic and AI-assisted handoff; policy enforcement; evidence; failure handling; and human escalation?
+- **Can the discovery and registry model scale incrementally?** Prove versioned capability onboarding, signed publication/revocation, semantic shortlisting, least-context loading, cache/registry partitioning, tenancy/isolation, and removal without redesigning a central prompt or redeploying every domain.
+- **Can the public ingress and private workload chain meet BC Gov ALZ controls?** Prove AFD, regional Application Gateway WAF v2, APIM, Private Link/VNet, internal ACA/Foundry routing, WAF DRS 2.2, managed identity, no-direct-bypass enforcement, healthy probes/UDRs, DDoS/rate limits, and private backend dependencies under measured load and failure conditions.
 - Who owns the BC.Gov Front Door product, runtime registry contract, and cross-government service standards?
 
 ## Microsoft/platform architecture review questions

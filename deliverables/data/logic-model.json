@@ -30,7 +30,7 @@
     "items": [
       "Agree on shared ministry handoff standards that pass only minimal needed facts",
       "Verify privacy, security, and identity boundaries before any live citizen pilot",
-      "Publish approved ministry guidance so each service loads only its own rules and tools; make content, workflows, forms, agents, and human services discoverable by outcome",
+      "Publish approved capability manifests so content, guided forms, deterministic workflows/APIs, agents, MCP tools, and human services can be discovered by outcome and loaded only when selected",
       "Build reliable human escalation and an independent static website fallback"
     ]
   },
@@ -40,7 +40,7 @@
     "subtitle": "What we produce",
     "items": [
       "One trusted BC.Gov Front Door serving citizens and authorized AI assistants",
-      "Governed ministry services with clear legal disclaimers and citations",
+      "Governed capability registrations with clear owners, legal disclaimers, citations, version/revocation state, and protocol boundaries",
       "Automated accuracy, fairness, and safety checks before updates go live",
       "Warm handoff to government staff so citizens never have to repeat their story"
     ]
