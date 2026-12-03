@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Develop and test the vision, conceptual architecture, technical options, and implementation path for a unified AI-native front door to BC Government services.
+Develop and test a secure, scalable, federated AI-assisted service platform for BC Government: one discoverable front door for authoritative knowledge, specialist agents, deterministic APIs/workflows, guided form completion, MCP tools, and human service.
 
 The citizen should be able to state a goal without knowing the responsible ministry, branch, website, form, or system. The front door should identify the right governed capability, progressively load only the context needed, delegate safely, and preserve human support for complex or high-risk cases.
 
@@ -32,7 +32,7 @@ The authoritative principle set is in [Architecture principles](06-architecture-
 
 | Concern | Target option | Architectural role |
 |---|---|---|
-| Public & agent experience | BC.Gov Web App (Azure Container Apps) + External A2A Ingress + Azure Front Door / WAF / DDoS | Entry point for human citizens and external AI agents (e.g., Grok, Muse, Duet, Autopilot) |
+| Public & agent experience | BC.Gov Web App (Azure Container Apps) + External A2A Ingress + Azure Front Door and optional regional Application Gateway WAF v2 | Approved Layer-7 ingress, DDoS/WAF defence in depth, and entry for human citizens and external AI agents (e.g., Grok, Muse, Duet, Autopilot) |
 | Front-door runtime | **MAF 1.0 on Azure Container Apps (Plan B, proven in TEST ALZ)**; Foundry Hosted Agent is an optional later host (`WP-01A` gate) | Hybrid orchestration (rules + semantic shortlisting + LLM fallback) |
 | Domain & specialist agents | **MAF 1.0 specialists on ACA today**; Foundry Hosted Agents for stateful specialists and Prompt Agents only once Hub/policy gates clear; delegation via A2A v1.0 | Governed specialist execution (Copilot Studio restricted to Zone 3 internal) |
 | Runtime discovery | Git → asymmetrically signed Blob bundles → Azure AI Search | Compact Level-1 semantic shortlisting + signed revocation list (Cosmos DB added in Stage 2+) |
@@ -56,7 +56,7 @@ This target architecture is synthesized in [external/bc_gov_ai_front_door_archit
 - [Architecture decisions](adrs/README.md)
 - [Implementation plan](implementation-plan.md) & [TOGAF work packages](work-packages/README.md)
 - [Open questions](04-open-questions.md)
-- [Three-domain MVP](05-mvp-three-domains.md)
+- [Secure federated capability MVP](05-mvp-three-domains.md)
 - [Architecture principles](06-architecture-principles.md)
 - [Diagrams](diagrams/README.md)
 - [Capability contract examples](contracts/README.md)

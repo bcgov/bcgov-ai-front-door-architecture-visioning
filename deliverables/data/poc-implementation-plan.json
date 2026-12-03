@@ -149,7 +149,7 @@
       "heading": "Open questions outside the Stage 0 spike",
       "bullets": [
         "Regional ingress defense in depth (TECH-027): determine whether the approved chain is AFD to Application Gateway WAF v2 to APIM to private ACA. Verify DRS 2.2, request-body inspection, bot protection, direct-origin blocking, TLS/SNI, HTTP/2 and WebSocket, healthy probes and the Public Cloud UDR service request required for a public-IP backend route. APIM remains the API, A2A and MCP control point.",
-        "Outcome-based capability discovery: the Stage 0 routing check uses agent-style capabilities; whether the manifest also describes content, workflows, forms, and human services is an open design question.",
+        "Secure multi-type capability discovery: the Stage 0 proof must discover and govern authoritative content, agents, AI-assisted forms, deterministic APIs/workflows, MCP tools, and human services. Small Claims is the evidence-backed seed; additional services must be selected with documented owner, content, workflow, escalation, privacy, security, and outcome evidence.",
         "Shared document-processing platforms (proposed dependency, WP-04 scope): how an asynchronous, human-reviewed service advertises itself, which data path may carry scanned citizen documents, how its current Keycloak and API-key identity is bridged, and residency evidence for its models. Stage 0 uses synthetic data only and does not depend on it.",
         "Agent-mediated publishing, brand, and service design: treated as an extension of accessible web and assisted service until accountable owners approve a change."
       ]

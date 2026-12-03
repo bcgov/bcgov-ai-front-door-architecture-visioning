@@ -8,14 +8,16 @@ Maps citizen and external-agent journeys, federated business domains, service va
 - **Domain service owners and SMEs:** Ministry teams accountable for capability manifests, rules, authoritative content, evaluation sets, and escalation routes.
 - **Human service staff:** Court Registry, Clicklaw, Justice Access Centres, Residential Tenancy Branch, and SDPR contact centres receiving warm handoffs with minimized context summaries.
 
-## Federated business domains (Initial 3-domain MVP & organic growth)
-New ministries and service areas onboard incrementally by registering capabilities under shared manifest and evaluation contracts:
+## Federated business domain candidates (selection pending)
+New ministries and service areas onboard incrementally by registering capabilities under shared manifest and evaluation contracts. The registry describes outcomes and capability types, not “agents” only: authoritative content, AI specialist, deterministic form/workflow, API, MCP tool, form redirect, or human service.
 
 | Domain (`id` prefix) | Ministry / Branch Owner | Initial Scope & Deterministic Boundaries | Trust Zone | Human Escalation Route |
 |---|---|---|---|---|
 | **Courts** (`bc.gov.courts`) | Ministry of Attorney General — Court Services Branch | **Provincial Court:** Small Claims (`$5,001–$35,000`), Family (FLA), Traffic/Tickets, Criminal; **Supreme Court:** Probate & Estates (P1–P25 forms), Civil (`> $35,000`), Divorce/Property; **Court of Appeal**; plus deterministic boundary routing to **CRT** (Small Claims `<= $5,000`, strata, MVA) and **RTB**. Civil/probate/family connect to **CEIS / Court Services Online (CSO)**; criminal connects to **JUSTIN**. | Zone 1 (Public Read-Only) | Court Registry / Clicklaw / Justice Access Centre |
 | **Housing / Residential Tenancy** (`bc.gov.housing`) | Ministry of Housing — Residential Tenancy Branch | Eviction notice timelines, rent-increase rules, security deposit disputes (clarifies RTB vs. Small Claims overlap) | Zone 1 (Public Read-Only) | RTB Information Officers / Service BC |
 | **Benefits / Income Assistance** (`bc.gov.benefits`) | Ministry of Social Development and Poverty Reduction (SDPR) | Public eligibility triage and navigation first; demonstrates sensitive-topic escalation and **Zone 2** auth boundary | Zone 1 Triage → Zone 2 Pilot | SDPR Contact Centre / Employment & Assistance Workers |
+
+The Courts / Small Claims row is the evidence-backed seed. Housing and Benefits are illustrative candidate domains from earlier discussions, not researched recommendations or approved pilot scope. Their owners, service evidence, content, human route, volume, outcomes, and privacy/security suitability must be verified before selection.
 
 ## Outcome-first service discovery
 

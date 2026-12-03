@@ -349,21 +349,24 @@ attestation:
 
 ---
 
-## 10. Recommended MVP: 3-Day Prototype vs. Production Pilot
+## 10. Candidate Secure Federated Capability MVP
 
-Select **three distinct domains** to prove federation without boiling the ocean:
-1. **Courts / Small Claims** (anchored on existing Small Claims work, plus CRT boundary check).
-2. **Housing / Residential Tenancy** (high citizen volume, clear deterministic rules on eviction/rent increases).
-3. **Benefits / Income Assistance** (demonstrates sensitive-topic escalation and Zone 2 auth boundary).
+Select the minimum number of distinct services needed to prove a secure, scalable platform—not to select ministries in advance. The proof should cover discovery and execution across authoritative knowledge, AI-assisted form filling, deterministic APIs/workflows, A2A agents, MCP tools, and human escalation. The earlier three-domain set was a scenario for comparison, not an evidence-based ranking:
+
+1. **Courts / Small Claims** is the evidence-backed seed because it has prior Small Claims work and a known CRT boundary.
+2. **Housing / Residential Tenancy** is an illustrative candidate for cross-domain routing and deterministic rules; citizen volume, owner readiness, and operational evidence remain unverified.
+3. **Benefits / Income Assistance** is an illustrative candidate for sensitive-topic escalation and a possible Zone 2 boundary; it requires comparative selection and service-owner evidence.
+
+Document candidate need, service volume, accountable owners/SMEs, authoritative content, bounded workflows, human escalation, measurable outcomes, and privacy/security suitability before choosing the remaining domains.
 
 ### Three-Day Architectural / Demo Prototype
 * **Goal:** Prove progressive disclosure, semantic shortlisting, and A2A handoff end-to-end.
-* **Components:** Single Foundry project (Canada Central), 1 Front Door Hosted Agent (Python/MAF), 3 Prompt Agents (Courts, Housing, Benefits), local/Cosmos JSON manifest store + Azure AI Search index, 1 APIM instance wrapping 2 mocked Azure Functions MCP servers (`estimate_filing_fee`, `check_rtb_deadline`).
+* **Components:** Single Foundry project (Canada Central), 1 Front Door Hosted Agent (Python/MAF), Small Claims plus the minimum number of evidence-selected comparison Prompt Agents, local/Cosmos JSON manifest store + Azure AI Search index, 1 APIM instance wrapping mocked Azure Functions MCP servers appropriate to the selected scenarios.
 * **Mocked:** BCSC authentication (simulated claims), human escalation (logs to console/mock ticket), ministry backend databases.
 * **Demo Success Criteria:** Citizen asks an ambiguous question (*"landlord kept my $6,000 deposit"*) → Front Door shortlists Housing + Courts → clarifies jurisdiction → delegates to specialist → loads `SKILL.md` on demand → invokes only the relevant MCP tool.
 
 ### Responsible Production Pilot (Zone 1 Public Read-Only First)
-* **Scope:** Public-facing (Zone 1) guidance and form/fee assistance for **Small Claims** and **Residential Tenancy**; **Benefits** limited to public eligibility triage + warm handoff.
+* **Scope:** Public-facing (Zone 1) guidance and form/fee assistance begins with **Small Claims**. Add other services only after they are evidence-selected and their owners, content, human escalation, privacy and security gates are documented.
 * **Production Integrations:** Real authoritative BC.Gov web/PDF RAG pipelines; real APIM MCP gateways; real Service Bus escalation to human contact centers; Entra Agent ID with separate blueprints per domain; Defender for Cloud AI threat protection; OpenTelemetry tracing to Azure Monitor.
 * **Evaluation & Security Gates:**
   * **Routing Evaluation Set:** 200+ golden citizen utterances (including adversarial prompts, out-of-scope queries, and boundary cases like $4,900 vs. $5,100 claims) requiring >95% routing precision and 0% unauthorized tool invocation.

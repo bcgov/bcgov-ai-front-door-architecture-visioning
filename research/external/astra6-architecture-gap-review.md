@@ -9,7 +9,9 @@ The principal weakness is treating several distinct properties as interchangeabl
 - Managed agent hosting does not establish application-level recovery, retry safety, or regional failover.
 - WAF protection does not establish a model-token spending limit.
 
-Proceed with the three-domain **Zone 1 prototype**, followed by a tightly bounded public pilot. Before expanding, establish enforceable execution budgets, an explicit resource-isolation matrix, content lifecycle controls, and measured platform compatibility.
+> **Current interpretation (2026-12-03):** This review describes a multi-domain proof scenario, but it did not establish Courts, Housing, and Benefits as the evidence-selected service portfolio. Treat the minimum evidence-selected capability set as the current scope; preserve Small Claims as the demonstrated seed and apply the selection gate in [05-mvp-three-domains.md](../../05-mvp-three-domains.md).
+
+Proceed with a multi-capability **Zone 1 prototype**, followed by a tightly bounded public pilot. Before expanding, establish enforceable execution budgets, an explicit resource-isolation matrix, content lifecycle controls, and measured platform compatibility.
 
 This review uses only the supplied material. Statements about current Foundry features, regional availability, A2A support, APIM policies, and networking combinations remain **deployment assumptions requiring validation**, rather than verified platform guarantees.
 

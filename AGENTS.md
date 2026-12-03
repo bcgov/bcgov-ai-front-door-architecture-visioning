@@ -28,7 +28,7 @@ Documentation-only repository; validate syntax and links before finalizing edits
 ## On-Demand Skills & Reference Index
 - Read [06-architecture-principles.md](06-architecture-principles.md) when evaluating new design proposals or trade-offs.
 - Read [04-open-questions.md](04-open-questions.md) when scoping architecture reviews, privacy/legal checks, or research tasks.
-- Read [05-mvp-three-domains.md](05-mvp-three-domains.md) when planning the 3-day prototype or Zone 1 production pilot.
+- Read [05-mvp-three-domains.md](05-mvp-three-domains.md) when planning the secure federated capability proof, 3-day compatibility spike, or Zone 1 production pilot.
 - Read [research/external/bc_gov_ai_front_door_architecture_research.md](research/external/bc_gov_ai_front_door_architecture_research.md) when verifying Microsoft/Azure service capabilities and constraints.
 - Read [research/alz-ai-hub-experiment-2026-11.md](research/alz-ai-hub-experiment-2026-11.md) when checking empirical BC Gov Azure Landing Zone, AI Services Hub, and ACA Plan B constraints.
 

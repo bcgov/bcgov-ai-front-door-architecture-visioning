@@ -73,7 +73,7 @@ To avoid loading every ministry's instructions, forms, and tools into top-level 
 | [02-architecture.md](02-architecture.md) | Executive architecture hub & links to TOGAF BDAT views |
 | [adrs/README.md](adrs/README.md) | Architecture Decision Records (`ADR-001` through `ADR-015`) |
 | [04-open-questions.md](04-open-questions.md) | Open privacy, legal, licensing, and technical spike questions |
-| [05-mvp-three-domains.md](05-mvp-three-domains.md) | Initial 3-domain MVP scope (Courts, Housing/RTB, Benefits/SDPR) |
+| [05-mvp-three-domains.md](05-mvp-three-domains.md) | Secure federated capability MVP (discovery, A2A/MCP, guided forms, deterministic action, ALZ security and scale; service scope selected by evidence) |
 | [06-architecture-principles.md](06-architecture-principles.md) | Nine authoritative architectural principles |
 | [architecture/](architecture) | TOGAF BDAT domain docs, `contracts-v0.md`, `technology-catalog.md`, `architecture-registry.json` |
 | [diagrams/](diagrams) | Ten editable Mermaid (`.mmd`) architecture and sequence diagrams |

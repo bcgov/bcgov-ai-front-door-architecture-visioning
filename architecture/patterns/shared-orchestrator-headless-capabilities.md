@@ -2,7 +2,7 @@
 
 > **Status:** General target pattern, not a requirement to deploy every capability together.
 >
-> **Related guidance:** [Application architecture](../application-architecture.md#agent-implementation-and-runtime-selection) • [Federated business domains](../business-architecture.md#federated-business-domains-initial-3-domain-mvp--organic-growth) • [A2A and MCP contracts](../contracts-v0.md)
+> **Related guidance:** [Application architecture](../application-architecture.md#agent-implementation-and-runtime-selection) • [Federated business domain candidates](../business-architecture.md#federated-business-domain-candidates-selection-pending) • [A2A and MCP contracts](../contracts-v0.md)
 
 ## 1. Pattern
 

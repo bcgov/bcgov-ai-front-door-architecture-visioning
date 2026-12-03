@@ -127,13 +127,14 @@ Citizens experience life events and goals, not ministry org charts.
 
 | Stage | Focus | Approval gate |
 | --- | --- | --- |
-| Phase 0 | Small Claims private-cloud prototype verified live; AI Hub & 3-day routing check (synthetic) | AI Hub & security check |
+| Phase 0 | Small Claims private-cloud prototype verified live; synthetic secure-capability discovery, A2A, MCP and form proof | AI Hub & security check |
 | Stage 1 | Public read-only guidance pilot + static website fallback | Privacy & zero-retention sign-off; named owners |
 | Stage 2 | Guided ministry tasks & governed external AI assistants | Stage 2 privacy & cost tracking |
 | Stage 3 | Signed-in citizen services (BC Services Card) + staff handoff | Identity, legal, & AIA sign-off |
 ---
 
 ## Immediate decisions needed
+- Select the smallest evidence-backed capability set: Small Claims is the demonstrated seed; historical ministry examples are not an approved portfolio.
 - Approve the 3-day technical check using synthetic (non-personal) data only.
 - Confirm zero-data-retention and Canadian data residency for the public pilot.
 - Approve and verify the regional ingress topology: AFD, Application Gateway WAF v2, APIM, then private ACA; include DRS 2.2, bot protection, healthy probes, direct-origin blocking, and the Public Cloud UDR service request.

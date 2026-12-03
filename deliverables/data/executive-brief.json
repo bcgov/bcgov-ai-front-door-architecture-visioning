@@ -53,7 +53,7 @@
     {
       "heading": "Core principles guiding the design",
       "bullets": [
-        "Outcome-first discovery (Principle 1): People and their authorized personal AI assistants state an outcome without knowing government structure. The front door discovers governed capabilities—authoritative content, deterministic workflows and APIs, forms, specialist agents, and human services—and uses an agent only where reasoning adds value.",
+        "Outcome-first discovery (Principle 1): People and their authorized personal AI assistants state an outcome without knowing government structure. The front door discovers governed capabilities—authoritative content, deterministic workflows and APIs, AI-assisted form drafting and validation, specialist agents, MCP tools, and human services—and uses an agent only where reasoning adds value.",
                 "Load only what is needed (Principle 2): Keep routing lightweight (a compact signed capability manifest) and load content, instructions, references, and scoped tools only after the citizen's need is narrowed.",
         "Shared governance, ministry ownership (Principle 3): Central teams set security, privacy, and quality standards; ministries own their service rules and accuracy.",
         "Privacy enforced in systems, not just AI prompts (Principle 4): Public, authenticated citizen, and staff services are strictly separated in infrastructure—and public sessions store no personal information.",
@@ -68,7 +68,7 @@
       "body": "Many citizen outcomes end in a form or a scanned document. Forms are versioned data, not applications: the Front Door should discover a shared form and document processing platform and hand off to it rather than build per-form handling. This is a planned dependency, not an approved one, and the candidate platform is not yet in operational production.",
       "bullets": [
         "Court forms alone number 400 to 500, so capture, processing, rules, and integration layers are kept separate and maintained once.",
-        "Long-running document work needs an asynchronous task contract (proposed): submit, check status, human review when needed, and typed results with provenance. Confidence scores alone never approve high-stakes fields.",
+        "Long-running document work needs an asynchronous task contract (proposed): submit, check status, human review when needed, and typed results with provenance. Generating or prefilling a form is distinct from submission; system-of-record writes need separate authorization and approval. Confidence scores alone never approve high-stakes fields.",
         "Open before any use: how the platform's current identity model is bridged to B.C. Government identity, and evidence of Canadian data residency for the models it uses."
       ]
     },
@@ -88,7 +88,7 @@
         {
           "id": "Phase 0",
           "title": "Live cloud prototype & 3-day Front Door check",
-          "description": "A Small Claims guided-intake prototype built with [Microsoft Agent Framework](technology-profiles.html#maf-1-0) is already running inside B.C. Government's private cloud ([Azure Landing Zone](technology-profiles.html#azure-landing-zone)), answering clear rule checks in under 0.15 seconds without calling an AI model. Next: confirm shared [AI Services Hub](technology-profiles.html#ai-services-hub) capabilities (Canadian-resident models, [Decision 1.1](technology-profiles.html#decision-1-1), [Foundry Hosted Agents](technology-profiles.html#hosting-profiles)) and run a 3-day multi-ministry routing check using synthetic data.",
+          "description": "A Small Claims guided-intake prototype built with [Microsoft Agent Framework](technology-profiles.html#maf-1-0) is already running inside B.C. Government's private cloud ([Azure Landing Zone](technology-profiles.html#azure-landing-zone)), answering clear rule checks in under 0.15 seconds without calling an AI model. Next: confirm shared [AI Services Hub](technology-profiles.html#ai-services-hub) capabilities and run a synthetic 3-day secure-capability proof across discovery, A2A, MCP tools, guided forms, deterministic workflows and human routes. Small Claims is the demonstrated seed; other services require evidence-based selection.",
           "tag": "Prototype live / Cloud check active",
           "tone": "success",
           "committed": true,
@@ -125,6 +125,12 @@
     }
   ],
   "decisions_needed": [
+    {
+      "decision": "Select the smallest evidence-backed capability set for the architecture proof",
+      "owner": "Service owners / Architecture & Product Leads",
+      "target_date": "Before Stage 0 test",
+      "impact": "Prevents illustrative services from becoming an unvalidated three-ministry commitment and ensures knowledge, form, deterministic, agent, MCP and human paths are represented"
+    },
     {
       "decision": "Approve the 3-day technical compatibility check using synthetic data only",
       "owner": "Architecture & Security Leads",

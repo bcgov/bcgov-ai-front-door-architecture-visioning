@@ -21,7 +21,7 @@ Architecture-level work packages aligned to [implementation-plan.md](../implemen
 
 ## WP-02: Stage 0 Private-Network Compatibility Spike (3 Days)
 - **TOGAF ADM:** Phase B / C / D Validation
-- **Scope:** Deploy minimal Zone 1 stack in Canada Central using **synthetic/non-PII data only** (1 Front Door Hosted Agent or validated **ACA Plan B** container with swappable adapter seam per [Nov 2026 ALZ experiment](../research/alz-ai-hub-experiment-2026-11.md), 3 leaf Prompt/Container Agents for Courts/Housing/Benefits with pre-loaded verified `SKILL.md`, Git → signed Blob → 1 Zone 1 AI Search service, 1 spoke APIM, mocked Azure Functions MCP servers). Exercise `Q1–Q6` end-to-end.
+- **Scope:** Deploy the minimal Zone 1 stack in Canada Central using **synthetic/non-PII data only** (1 Front Door Hosted Agent or validated **ACA Plan B** container with swappable adapter seam per [Nov 2026 ALZ experiment](../research/alz-ai-hub-experiment-2026-11.md), Small Claims plus the minimum number of evidence-selected comparison Prompt/Container Agents, pre-loaded verified `SKILL.md`, Git → signed Blob → 1 Zone 1 AI Search service, 1 spoke APIM, mocked Azure Functions MCP servers, and form/deterministic workflow fixtures). Exercise `Q1–Q6` end-to-end and prove discovery across content, agent, form, deterministic API/workflow, MCP tool, and human-service capability types.
 - **Exit Criteria:** **STRA-before-TEST** gate passed for cross-cloud spike; go/no-go decision recorded for `Q1–Q6`; Plan B (ACA) confirmed if Foundry Agent Service remains blocked; 50–80 utterance smoke test passes.
 
 ## WP-03: Stage 1 Zone 1 Public Pilot & Independent Static Fallback
